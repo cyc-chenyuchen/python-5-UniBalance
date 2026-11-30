@@ -1,73 +1,5 @@
 [
   {
-    "record_id": "0bd84728acb513becf6246078b69ec4d",
-    "created_at": "2026-11-24T08:20:21.268697+00:00",
-    "scenario_id": "campus_custom",
-    "scenario_title": "中午時段餐廳人潮擁擠改善方案",
-    "proposal": "中午時段餐廳人潮擁擠",
-    "plan_id": "plan_2",
-    "plan_title": "推動餐廳預訂與取餐系統",
-    "plan_strategy": "數位分流",
-    "plan_description": "開發線上點餐系統，讓學生預約時間快取餐點。",
-    "plan_reason": "減少人群聚集時間，提升整體用餐效率。",
-    "plan_effects": {
-      "budget_remaining": -15,
-      "problem_improvement": 10,
-      "satisfaction": 8,
-      "fairness": 4
-    },
-    "initial_metrics": {
-      "budget_remaining": 75,
-      "problem_improvement": 75,
-      "satisfaction": 75,
-      "fairness": 75
-    },
-    "final_metrics": {
-      "budget_remaining": 49,
-      "problem_improvement": 97,
-      "satisfaction": 90,
-      "fairness": 84
-    },
-    "metric_labels": {
-      "budget_remaining": "剩餘預算",
-      "problem_improvement": "問題改善",
-      "satisfaction": "學生滿意度",
-      "fairness": "公平性"
-    },
-    "actions": [
-      {
-        "round": 1,
-        "event": "第一階段：宿舍區周邊販賣點試營運",
-        "action_index": 1,
-        "action_id": "r1_a2",
-        "action_text": "設立流動餐車",
-        "action_effects": {
-          "budget_remaining": -8,
-          "problem_improvement": 7,
-          "satisfaction": 3,
-          "fairness": 2
-        }
-      },
-      {
-        "round": 2,
-        "event": "第二階段：優化線上點餐與分流政策",
-        "action_index": 0,
-        "action_id": "r2_a1",
-        "action_text": "推廣快取專用窗口",
-        "action_effects": {
-          "budget_remaining": -3,
-          "problem_improvement": 5,
-          "satisfaction": 4,
-          "fairness": 3
-        }
-      }
-    ],
-    "total_score": 80,
-    "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
-    "review": "本次採用「推動餐廳預訂與取餐系統」。在「第二階段：優化線上點餐與分流政策」中，玩家選擇了「推廣快取專用窗口」；完成模擬後，問題改善為 97，總分為 80 分。",
-    "review_note": "回顧焦點由 AI 選擇，回顧文字由本機已存紀錄整理。"
-  },
-  {
     "record_id": "d61118faad332d47e60bed400e27363d",
     "created_at": "2026-11-24T08:30:23.334483+00:00",
     "scenario_id": "campus_custom",
@@ -10200,6 +10132,892 @@
       "next_year_population": 9848,
       "next_year_satisfaction": 85,
       "risk": "財政與資源緩衝偏低，建議先投資韌性"
+    }
+  },
+  {
+    "record_id": "2b076e2d0bee52dac32c4bcf51510f2d",
+    "created_at": "2026-11-30T14:26:39.136026+00:00",
+    "scenario_id": "campus_decade",
+    "scenario_title": "宿舍前道路改善五年策略",
+    "proposal": "宿舍前道路磁磚不平整，常常積水且腳踏車行駛顛簸。",
+    "plan_title": "全面鋪設瀝青與增設排水溝",
+    "plan_strategy": "基礎設施徹底翻新",
+    "plan_description": "將不平整的磁磚全部打除，重新鋪設耐磨靜音瀝青，並在兩側加裝高效能排水溝以解決積水問題。",
+    "plan_reason": "徹底解決路面顛簸與積水根源，提供最平穩舒適的行車與步行體驗，大幅提升環境品質。",
+    "plan_effects": {
+      "budget_remaining": -20,
+      "problem_improvement": 20,
+      "satisfaction": 10,
+      "fairness": 5
+    },
+    "initial_metrics": {
+      "budget_remaining": 43,
+      "problem_improvement": 65,
+      "satisfaction": 83,
+      "fairness": 66
+    },
+    "final_metrics": {
+      "budget_remaining": 25,
+      "problem_improvement": 100,
+      "satisfaction": 91,
+      "fairness": 100
+    },
+    "metric_labels": {
+      "budget_remaining": "財政健康",
+      "problem_improvement": "問題改善",
+      "satisfaction": "教職員生滿意度",
+      "fairness": "公平性"
+    },
+    "total_score": 63,
+    "comment": "五年校務仍有改善空間，可優先補足低分指標並維持教職員生參與。",
+    "years": 5,
+    "campus_profile": {
+      "id": "metro_commuter",
+      "name": "都會通勤校園",
+      "description": "通勤學生多，尖峰服務需求高；人力與公平性需要優先照顧。",
+      "treasury_delta": -90,
+      "population_delta": {
+        "students": 1200,
+        "faculty": 0,
+        "staff": 20
+      },
+      "resource_delta": {
+        "energy": -4,
+        "water": -3,
+        "staffing": -6
+      },
+      "metric_delta": {
+        "satisfaction": -3,
+        "fairness": -2
+      },
+      "resident_delta": {
+        "students": {
+          "stress": 6
+        }
+      }
+    },
+    "story_arc": {
+      "id": "story_zhou_mingzhe",
+      "title": "陳土扁的三學期支線",
+      "resident_id": "zhou_mingzhe",
+      "resident_name": "陳土扁",
+      "resident_role": "教授",
+      "group": "faculty",
+      "concern": "教學與研究負荷",
+      "goal": "建立跨院合作的永續研究團隊",
+      "stage": 3,
+      "next_stage": 0,
+      "support_score": 32,
+      "ending": "co_created",
+      "ending_text": "陳土扁與校方一起推進了「建立跨院合作的永續研究團隊」。這條支線沒有停在群組的「收到」。",
+      "last_beat": "第 3 幕完成：陳土扁與校方一起推進了「建立跨院合作的永續研究團隊」。這條支線沒有停在群組的「收到」。"
+    },
+    "history": [
+      {
+        "year": 1,
+        "semester": 1,
+        "event": "宿舍前道路磁磚因長期受雨水侵蝕而嚴重不平整，導致腳踏車行駛時劇烈顛簸，通勤學生頻頻抱怨，需立即處理。",
+        "resident": "豬哥暗",
+        "role": "通勤學生",
+        "resident_trust": 62,
+        "resident_stress": 59,
+        "response": "全面刨除老舊磁磚並重新鋪設高耐磨抗滑瀝青，徹底解決積水與顛簸問題。",
+        "follow_up": "道路平整後通勤效率大增，有效降低學生雨天摔車風險，長期滿意度顯著提升。",
+        "delayed_effects": {
+          "problem_improvement": 7,
+          "fairness": 4,
+          "treasury": -35
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：校務群組的驚嘆號依然很忙，但至少有了處理方向。 財政有節，校務不劫。",
+        "settled_consequences": [],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +8、滿意度 +4、公平性 +3",
+        "next_event": "宿舍前道路整修工程即將展開，教授陳土扁憂心大型施工機具進出將直接封鎖系館旁的小徑，嚴重干擾跨院研究團隊的實驗儀器搬運與日常教學。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +8、滿意度 +4、公平性 +3，接續浮現「宿舍前道路整修工程即將展開，教授陳土扁憂心大型施工機具進出將直接封鎖系館旁的小徑，嚴重干擾跨院研究團隊的實驗儀器搬運與日常教學。」；選擇後續回響：道路平整後通勤效率大增，有效降低學生雨天摔車風險，長期滿意度顯著提升。",
+        "metrics": {
+          "budget_remaining": 43,
+          "problem_improvement": 74,
+          "satisfaction": 84,
+          "fairness": 70
+        }
+      },
+      {
+        "year": 1,
+        "semester": 2,
+        "event": "宿舍前道路整修工程即將展開，教授陳土扁憂心大型施工機具進出將直接封鎖系館旁的小徑，嚴重干擾跨院研究團隊的實驗儀器搬運與日常教學。",
+        "resident": "陳土扁",
+        "role": "教授",
+        "resident_trust": 62,
+        "resident_stress": 54,
+        "response": "協調包商調整施工時段並開設臨時便道，全力保障研究團隊儀器搬運與通行。",
+        "follow_up": "妥善的動線規劃讓研究團隊順利過渡期，建立良好的產學協調默契。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 3,
+          "treasury": -20
+        },
+        "story_beat": {
+          "stage": 1,
+          "support_change": 9,
+          "message": "第 1 幕完成：陳土扁願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：主線進度條動了，角色目標沒有繼續在待辦清單裡吃灰。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "宿舍前道路磁磚因長期受雨水侵蝕而嚴重不平整，導致腳踏車行駛時劇烈顛簸，通勤學生頻頻抱怨，需立即處理。",
+            "resident": "豬哥暗",
+            "description": "道路平整後通勤效率大增，有效降低學生雨天摔車風險，長期滿意度顯著提升。",
+            "effects": {
+              "problem_improvement": 7,
+              "fairness": 4,
+              "treasury": -35
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +6、滿意度 +4、公平性 +3",
+        "next_event": "承接前次宿舍前道路整修工程與便道開設，教授陳土扁指出大型機具持續在系館旁作業，震動與噪音已導致精密實驗數據出現微幅干擾，跨院研究團隊的進度面臨延宕風險。",
+        "annual_challenge": "財政韌性",
+        "challenge_completed": false,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +6、滿意度 +4、公平性 +3，接續浮現「承接前次宿舍前道路整修工程與便道開設，教授陳土扁指出大型機具持續在系館旁作業，震動與噪音已導致精密實驗數據出現微幅干擾，跨院研究團隊的進度面臨延宕風險。」；選擇後續回響：妥善的動線規劃讓研究團隊順利過渡期，建立良好的產學協調默契。；第 1 幕完成：陳土扁願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。；年度挑戰「財政韌性」未完成；「宿舍前道路磁磚因長期受雨水侵蝕而嚴重不平整，導致腳踏車行駛時劇烈顛簸，通勤學生頻頻抱怨，需立即處理。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 42,
+          "problem_improvement": 88,
+          "satisfaction": 84,
+          "fairness": 78
+        }
+      },
+      {
+        "year": 2,
+        "semester": 1,
+        "event": "承接前次宿舍前道路整修工程與便道開設，教授陳土扁指出大型機具持續在系館旁作業，震動與噪音已導致精密實驗數據出現微幅干擾，跨院研究團隊的進度面臨延宕風險。",
+        "resident": "陳土扁",
+        "role": "教授",
+        "resident_trust": 66,
+        "resident_stress": 51,
+        "response": "斥資加裝高規格減震緩衝設施並全面調整施工時段避開實驗尖峰",
+        "follow_up": "減震設施有效保護了精密設備，研究團隊對校方的應變能力給予高度肯定。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 3,
+          "treasury": -30
+        },
+        "story_beat": {
+          "stage": 2,
+          "support_change": 10,
+          "message": "第 2 幕完成：試辦結果讓陳土扁的目標有了新方向。進度條終於動了，先別急著截圖慶祝。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：角色成長中，這次不是只解鎖「已讀」成就。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "宿舍前道路整修工程即將展開，教授陳土扁憂心大型施工機具進出將直接封鎖系館旁的小徑，嚴重干擾跨院研究團隊的實驗儀器搬運與日常教學。",
+            "resident": "陳土扁",
+            "description": "妥善的動線規劃讓研究團隊順利過渡期，建立良好的產學協調默契。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 3,
+              "treasury": -20
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +8、滿意度 +4、公平性 +3",
+        "next_event": "在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁正式提出跨院永續研究團隊的成立計畫，希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +8、滿意度 +4、公平性 +3，接續浮現「在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁正式提出跨院永續研究團隊的成立計畫，希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分。」；選擇後續回響：減震設施有效保護了精密設備，研究團隊對校方的應變能力給予高度肯定。；第 2 幕完成：試辦結果讓陳土扁的目標有了新方向。進度條終於動了，先別急著截圖慶祝。；「宿舍前道路整修工程即將展開，教授陳土扁憂心大型施工機具進出將直接封鎖系館旁的小徑，嚴重干擾跨院研究團隊的實驗儀器搬運與日常教學。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 41,
+          "problem_improvement": 100,
+          "satisfaction": 85,
+          "fairness": 85
+        }
+      },
+      {
+        "year": 2,
+        "semester": 2,
+        "event": "在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁正式提出跨院永續研究團隊的成立計畫，希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分。",
+        "resident": "陳土扁",
+        "role": "教授",
+        "resident_trust": 71,
+        "resident_stress": 44,
+        "response": "全額提撥專款支持跨院永續研究團隊並將道路周邊改造為戶外實作基地",
+        "follow_up": "跨院永續研究團隊順利成立，成為校園產學合作的亮點示範基地。",
+        "delayed_effects": {
+          "problem_improvement": 8,
+          "fairness": 5,
+          "treasury": -40
+        },
+        "story_beat": {
+          "stage": 3,
+          "support_change": 13,
+          "message": "第 3 幕完成：陳土扁與校方一起推進了「建立跨院合作的永續研究團隊」。這條支線沒有停在群組的「收到」。",
+          "ending": "co_created"
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：群組的「收到」沒有變成大結局，支線還在更新。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "承接前次宿舍前道路整修工程與便道開設，教授陳土扁指出大型機具持續在系館旁作業，震動與噪音已導致精密實驗數據出現微幅干擾，跨院研究團隊的進度面臨延宕風險。",
+            "resident": "陳土扁",
+            "description": "減震設施有效保護了精密設備，研究團隊對校方的應變能力給予高度肯定。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 3,
+              "treasury": -30
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +9、滿意度 +5、公平性 +4",
+        "next_event": "在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分，讓學生能直接在鋪平的道路周遭進行永續交通與環境監測實驗。",
+        "annual_challenge": "公平校園",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +9、滿意度 +5、公平性 +4，接續浮現「在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分，讓學生能直接在鋪平的道路周遭進行永續交通與環境監測實驗。」；選擇後續回響：跨院永續研究團隊順利成立，成為校園產學合作的亮點示範基地。；第 3 幕完成：陳土扁與校方一起推進了「建立跨院合作的永續研究團隊」。這條支線沒有停在群組的「收到」。；年度挑戰「公平校園」完成，獲得 30 點基金獎勵；「承接前次宿舍前道路整修工程與便道開設，教授陳土扁指出大型機具持續在系館旁作業，震動與噪音已導致精密實驗數據出現微幅干擾，跨院研究團隊的進度面臨延宕風險。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 40,
+          "problem_improvement": 100,
+          "satisfaction": 86,
+          "fairness": 95
+        }
+      },
+      {
+        "year": 3,
+        "semester": 1,
+        "event": "在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分，讓學生能直接在鋪平的道路周遭進行永續交通與環境監測實驗。",
+        "resident": "陳土扁",
+        "role": "教授",
+        "resident_trust": 78,
+        "resident_stress": 41,
+        "response": "全額提撥專款支持跨院永續研究團隊，並將道路周邊改造為戶外實作基地",
+        "follow_up": "道路周邊順利轉型為戶外實作基地，大幅提升跨院研究的能見度與學生參與度。",
+        "delayed_effects": {
+          "problem_improvement": 7,
+          "fairness": 5,
+          "treasury": -35
+        },
+        "story_beat": null,
+        "event_rule_result": "協商取得公平共識：焦點角色信任額外 +2。",
+        "campus_reaction": "校園匿名板熱帖：協商桌上沒有秒讀不回，已經是一種進展。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁正式提出跨院永續研究團隊的成立計畫，希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分。",
+            "resident": "陳土扁",
+            "description": "跨院永續研究團隊順利成立，成為校園產學合作的亮點示範基地。",
+            "effects": {
+              "problem_improvement": 8,
+              "fairness": 5,
+              "treasury": -40
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +9、滿意度 +5、公平性 +4",
+        "next_event": "突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +9、滿意度 +5、公平性 +4，接續浮現「突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。」；選擇後續回響：道路周邊順利轉型為戶外實作基地，大幅提升跨院研究的能見度與學生參與度。；「在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁正式提出跨院永續研究團隊的成立計畫，希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 37,
+          "problem_improvement": 100,
+          "satisfaction": 86,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 3,
+        "semester": 2,
+        "event": "突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。",
+        "resident": "豬哥暗",
+        "role": "通勤學生",
+        "resident_trust": 66,
+        "resident_stress": 55,
+        "response": "緊急委託專業包商全面開挖並重建排水系統與強化地基，徹底止損",
+        "follow_up": "迅速修復塌陷處並強化排水，徹底根絕道路積水隱患，維護通勤安全。",
+        "delayed_effects": {
+          "problem_improvement": 8,
+          "fairness": 4,
+          "treasury": -45
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：通知都擠在同一週，我真的會謝；先排出優先順序再加新任務。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分，讓學生能直接在鋪平的道路周遭進行永續交通與環境監測實驗。",
+            "resident": "陳土扁",
+            "description": "道路周邊順利轉型為戶外實作基地，大幅提升跨院研究的能見度與學生參與度。",
+            "effects": {
+              "problem_improvement": 7,
+              "fairness": 5,
+              "treasury": -35
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +10、滿意度 +4、公平性 +3",
+        "next_event": "突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。",
+        "annual_challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +10、滿意度 +4、公平性 +3，接續浮現「突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。」；選擇後續回響：迅速修復塌陷處並強化排水，徹底根絕道路積水隱患，維護通勤安全。；年度挑戰「問題突破」完成，獲得 30 點基金獎勵；「在宿舍前道路整修與跨院研究團隊協調的最後階段，教授陳土扁希望校方能將道路整修帶來的周邊空間升級，納入為跨學科實作場域的一部分，讓學生能直接在鋪平的道路周遭進行永續交通與環境監測實驗。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 36,
+          "problem_improvement": 100,
+          "satisfaction": 87,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 4,
+        "semester": 1,
+        "event": "突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。",
+        "resident": "豬哥暗",
+        "role": "通勤學生",
+        "resident_trust": 70,
+        "resident_stress": 52,
+        "response": "緊急委託專業包商全面開挖並重建排水系統與強化地基，徹底止損",
+        "follow_up": "迅速重建排水系統並強化地基，徹底根絕道路積水隱患，維護通勤安全。",
+        "delayed_effects": {
+          "problem_improvement": 8,
+          "fairness": 4,
+          "treasury": -45
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：消防栓今天有出場，還好不是只負責背景。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。",
+            "resident": "豬哥暗",
+            "description": "迅速修復塌陷處並強化排水，徹底根絕道路積水隱患，維護通勤安全。",
+            "effects": {
+              "problem_improvement": 8,
+              "fairness": 4,
+              "treasury": -45
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +10、滿意度 +4、公平性 +3",
+        "next_event": "校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +10、滿意度 +4、公平性 +3，接續浮現「校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。」；選擇後續回響：迅速重建排水系統並強化地基，徹底根絕道路積水隱患，維護通勤安全。；「突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 32,
+          "problem_improvement": 100,
+          "satisfaction": 88,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 4,
+        "semester": 2,
+        "event": "校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 56,
+        "resident_stress": 43,
+        "response": "編列專款全面更新維護工具並增補前線技術人力",
+        "follow_up": "工具與人力到位後，維護團隊處理道路與排水突發問題的效率大幅提升。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 4,
+          "treasury": -30
+        },
+        "story_beat": null,
+        "event_rule_result": "協商取得公平共識：焦點角色信任額外 +2。",
+        "campus_reaction": "校園匿名板熱帖：我以為兩邊需求全對上了，結果差點全錯；先把期待寫清楚。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。",
+            "resident": "豬哥暗",
+            "description": "迅速重建排水系統並強化地基，徹底根絕道路積水隱患，維護通勤安全。",
+            "effects": {
+              "problem_improvement": 8,
+              "fairness": 4,
+              "treasury": -45
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +7、滿意度 +4、公平性 +4",
+        "next_event": "校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。",
+        "annual_challenge": "安心學期",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +7、滿意度 +4、公平性 +4，接續浮現「校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。」；選擇後續回響：工具與人力到位後，維護團隊處理道路與排水突發問題的效率大幅提升。；年度挑戰「安心學期」完成，獲得 30 點基金獎勵；「突發意外：大雨過後，宿舍前剛整修完畢的道路旁一處老舊排水孔因土石流失突然塌陷，造成通行受阻並再度引發局部積水，威脅到通勤學生的安全。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 32,
+          "problem_improvement": 100,
+          "satisfaction": 89,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 5,
+        "semester": 1,
+        "event": "校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 62,
+        "resident_stress": 39,
+        "response": "編列專款全面更新維護工具並增補前線技術人力",
+        "follow_up": "更新工具與補足人力後，前線維護團隊處理道路與排水突發危機的效率大幅提升。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 4,
+          "treasury": -35
+        },
+        "story_beat": null,
+        "event_rule_result": "協商取得公平共識：焦點角色信任額外 +2。",
+        "campus_reaction": "校園匿名板熱帖：「先這樣」今天多附了一份具體後續事項。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。",
+            "resident": "糾結倫",
+            "description": "工具與人力到位後，維護團隊處理道路與排水突發問題的效率大幅提升。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 4,
+              "treasury": -30
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +8、滿意度 +4、公平性 +5",
+        "next_event": "突發意外：宿舍前道路旁的一處地下老舊管線在午後突然爆裂，大量湧出的自來水迅速蔓延至剛修復的路面與人行道，造成通勤學生通行困難。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +8、滿意度 +4、公平性 +5，接續浮現「突發意外：宿舍前道路旁的一處地下老舊管線在午後突然爆裂，大量湧出的自來水迅速蔓延至剛修復的路面與人行道，造成通勤學生通行困難。」；選擇後續回響：更新工具與補足人力後，前線維護團隊處理道路與排水突發危機的效率大幅提升。；「校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 30,
+          "problem_improvement": 100,
+          "satisfaction": 90,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 5,
+        "semester": 2,
+        "event": "突發意外：宿舍前道路旁的一處地下老舊管線在午後突然爆裂，大量湧出的自來水迅速蔓延至剛修復的路面與人行道，造成通勤學生通行困難。",
+        "resident": "豬哥暗",
+        "role": "通勤學生",
+        "resident_trust": 74,
+        "resident_stress": 49,
+        "response": "緊急委託水利包商全面開挖並更換老舊管線與路基",
+        "follow_up": "徹底更換老舊管線後，消除了宿舍前道路再次因管線破裂積水的隱患。",
+        "delayed_effects": {
+          "problem_improvement": 8,
+          "fairness": 4,
+          "treasury": -50
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：緊急會議終於不只是在聊天室打「收到」。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。",
+            "resident": "糾結倫",
+            "description": "更新工具與補足人力後，前線維護團隊處理道路與排水突發危機的效率大幅提升。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 4,
+              "treasury": -35
+            }
+          },
+          {
+            "origin_event": "突發意外：宿舍前道路旁的一處地下老舊管線在午後突然爆裂，大量湧出的自來水迅速蔓延至剛修復的路面與人行道，造成通勤學生通行困難。",
+            "resident": "豬哥暗",
+            "description": "徹底更換老舊管線後，消除了宿舍前道路再次因管線破裂積水的隱患。",
+            "effects": {
+              "problem_improvement": 8,
+              "fairness": 4,
+              "treasury": -50
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +9、滿意度 +5、公平性 +4",
+        "next_event": "5年校務成果已完成",
+        "annual_challenge": "幸福校園",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算，五年改革進入成果盤點；選擇後續回響：徹底更換老舊管線後，消除了宿舍前道路再次因管線破裂積水的隱患。；年度挑戰「幸福校園」完成，獲得 30 點基金獎勵；「校園服務人員糾結倫針對宿舍前道路崩塌事件提出反映，指出維護工具老舊且人力不足，導致面對突發排水危機時難以第一時間有效應變。」的後續影響已結算；「突發意外：宿舍前道路旁的一處地下老舊管線在午後突然爆裂，大量湧出的自來水迅速蔓延至剛修復的路面與人行道，造成通勤學生通行困難。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 25,
+          "problem_improvement": 100,
+          "satisfaction": 91,
+          "fairness": 100
+        }
+      }
+    ],
+    "yearly": [
+      {
+        "year": 1,
+        "satisfaction": 84,
+        "population": 11418,
+        "treasury": 498,
+        "score": 59,
+        "challenge": "財政韌性",
+        "challenge_completed": false,
+        "challenge_reward": 0
+      },
+      {
+        "year": 2,
+        "satisfaction": 86,
+        "population": 11516,
+        "treasury": 486,
+        "score": 64,
+        "challenge": "公平校園",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 3,
+        "satisfaction": 87,
+        "population": 11614,
+        "treasury": 434,
+        "score": 64,
+        "challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 4,
+        "satisfaction": 89,
+        "population": 11712,
+        "treasury": 382,
+        "score": 64,
+        "challenge": "安心學期",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 5,
+        "satisfaction": 91,
+        "population": 11810,
+        "treasury": 300,
+        "score": 63,
+        "challenge": "幸福校園",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      }
+    ],
+    "challenges": [
+      {
+        "id": "fiscal_resilience",
+        "title": "財政韌性",
+        "description": "本年度結束時校務基金至少保有 500 點。",
+        "rule": "treasury",
+        "year": 1,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "fair_access",
+        "title": "公平校園",
+        "description": "本年度結束時公平性達到 68。",
+        "rule": "fairness",
+        "year": 2,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "solve_root_cause",
+        "title": "問題突破",
+        "description": "本年度結束時問題改善度達到 60。",
+        "rule": "problem",
+        "year": 3,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "healthy_semester",
+        "title": "安心學期",
+        "description": "本年度結束時教職員生平均壓力不高於 52。",
+        "rule": "stress",
+        "year": 4,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "popular_campus",
+        "title": "幸福校園",
+        "description": "本年度結束時教職員生滿意度達到 70。",
+        "rule": "satisfaction",
+        "year": 5,
+        "completed": true,
+        "reward": 30
+      }
+    ],
+    "titles": [
+      {
+        "id": "campus_favorite",
+        "name": "人氣校長",
+        "icon": "💖",
+        "description": "教職員生滿意度達到 78。",
+        "earned_turn": 0
+      },
+      {
+        "id": "equity_champion",
+        "name": "公平推手",
+        "icon": "⚖️",
+        "description": "公平性達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "problem_solver",
+        "name": "問題終結者",
+        "icon": "🧩",
+        "description": "問題改善度達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "story_companion",
+        "name": "人物主線最佳拍檔",
+        "icon": "📖",
+        "description": "完成三幕人物主線，並累積至少 18 點合作支持。",
+        "earned_turn": 4
+      },
+      {
+        "id": "trusted_leader",
+        "name": "傾聽者",
+        "icon": "👂",
+        "description": "教職員生平均信任達到 58。",
+        "earned_turn": 7
+      },
+      {
+        "id": "challenge_collector",
+        "name": "挑戰收藏家",
+        "icon": "🧭",
+        "description": "完成至少三項年度挑戰。",
+        "earned_turn": 8
+      },
+      {
+        "id": "satisfaction_expert",
+        "name": "滿意度推手",
+        "icon": "😊",
+        "description": "教職員生平均滿意度達到 90。",
+        "earned_turn": 9
+      }
+    ],
+    "averages": {
+      "resource_stock": 63.7,
+      "satisfaction": 90.9,
+      "trust": 60.0,
+      "stress": 50.0
+    },
+    "population": {
+      "students": 10600,
+      "faculty": 780,
+      "staff": 430
+    },
+    "resources": {
+      "energy": 64,
+      "water": 69,
+      "staffing": 58
+    },
+    "buildings": {
+      "library": 0,
+      "housing": 0,
+      "wellbeing": 0
+    },
+    "building_labels": {
+      "library": "學習空間",
+      "housing": "宿舍",
+      "wellbeing": "健康支持中心"
+    },
+    "policies": {},
+    "policy_labels": {
+      "scholarships": "助學支持",
+      "workload": "簡政減負",
+      "accessibility": "無障礙與多語服務",
+      "conservation": "節能節水",
+      "training": "服務人力培訓",
+      "matching_fund": "校友與企業配捐",
+      "research_partnership": "研究合作與技轉",
+      "extension_program": "推廣教育與場地合作"
+    },
+    "treasury": 300,
+    "residents": [
+      {
+        "id": "lin_muqing",
+        "name": "蕭述一",
+        "role": "大學生",
+        "group": "students",
+        "concern": "課業與生活平衡",
+        "personality": "熱心、容易替別人操心",
+        "goal": "成立讓新生安心求助的同儕社群",
+        "portrait": "portrait-lin-muqing.svg",
+        "satisfaction": 83,
+        "trust": 42,
+        "stress": 44
+      },
+      {
+        "id": "chen_yian",
+        "name": "蕭述二",
+        "role": "研究生",
+        "group": "students",
+        "concern": "研究資源與空間",
+        "personality": "安靜、做事有條理",
+        "goal": "完成研究並爭取海外交流機會",
+        "portrait": "portrait-chen-yian.svg",
+        "satisfaction": 86,
+        "trust": 50,
+        "stress": 53
+      },
+      {
+        "id": "zhou_mingzhe",
+        "name": "陳土扁",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "教學與研究負荷",
+        "personality": "嚴謹、願意提攜後輩",
+        "goal": "建立跨院合作的永續研究團隊",
+        "portrait": "portrait-zhou-mingzhe.svg",
+        "satisfaction": 100,
+        "trust": 78,
+        "stress": 41
+      },
+      {
+        "id": "xu_yawen",
+        "name": "習迈乎",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "研究支持與合作",
+        "personality": "好奇、擅長傾聽",
+        "goal": "設計更多學生參與的實作課程",
+        "portrait": "portrait-xu-yawen.svg",
+        "satisfaction": 93,
+        "trust": 66,
+        "stress": 65
+      },
+      {
+        "id": "wang_sihan",
+        "name": "紅仁勳",
+        "role": "行政人員",
+        "group": "staff",
+        "concern": "行政流程與人力",
+        "personality": "細心、喜歡把事情安排妥當",
+        "goal": "讓校園行政服務更簡單又友善",
+        "portrait": "portrait-wang-sihan.svg",
+        "satisfaction": 92,
+        "trust": 42,
+        "stress": 38
+      },
+      {
+        "id": "zhang_jiahao",
+        "name": "糾結倫",
+        "role": "校園服務人員",
+        "group": "staff",
+        "concern": "服務品質與工作條件",
+        "personality": "爽朗、遇到問題就想動手處理",
+        "goal": "改善校園維護工具與安全設備",
+        "portrait": "portrait-zhang-jiahao.svg",
+        "satisfaction": 86,
+        "trust": 62,
+        "stress": 39
+      },
+      {
+        "id": "li_chengen",
+        "name": "豬哥暗",
+        "role": "通勤學生",
+        "group": "students",
+        "concern": "交通與校園安全",
+        "personality": "務實、重視時間安排",
+        "goal": "組成安全通勤倡議小組",
+        "portrait": "portrait-li-chengen.svg",
+        "satisfaction": 98,
+        "trust": 74,
+        "stress": 49
+      },
+      {
+        "id": "huang_kexin",
+        "name": "李奧納多皮卡丘",
+        "role": "國際學生",
+        "group": "students",
+        "concern": "友善環境與資訊取得",
+        "personality": "勇於嘗試、喜歡認識新朋友",
+        "goal": "籌辦讓不同文化交流的校園活動",
+        "portrait": "portrait-huang-kexin.svg",
+        "satisfaction": 89,
+        "trust": 66,
+        "stress": 71
+      }
+    ],
+    "forecast": {
+      "next_year_population": 11908,
+      "next_year_satisfaction": 94,
+      "risk": "目前趨勢穩定，可逐步擴大長期建設"
+    },
+    "practice_brief": {
+      "concern": "宿舍前道路磁磚不平整，常常積水且腳踏車行駛顛簸。",
+      "focus_metric": "budget_remaining",
+      "focus_label": "財政健康",
+      "simulated_value": 25,
+      "indicators": [
+        "直接成效：由受影響者與執行單位共同選定一項能反映此問題的指標，例如處理時間、完成率、服務可及率或重複通報量。",
+        "公平護欄：比較相關群體取得服務的比例、等候時間或結果差距，並保護少數群體隱私。",
+        "可持續性：記錄一次性與年度經常成本、維運需求、人力負荷及資金用途限制。"
+      ],
+      "data_to_collect": "試辦前的問題基準、受影響群體的需求、現行流程與服務量，以及完整成本和可用資金限制。",
+      "steps": [
+        {
+          "title": "先確認問題與基準",
+          "description": "把「宿舍前道路磁磚不平整，常常積水且腳踏車行駛顛簸。」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
+        },
+        {
+          "title": "共同設計小規模試辦",
+          "description": "邀請受影響的學生、教職員及執行單位共同定義方案，指定校內負責單位、所需人力、經費與試辦範圍。"
+        },
+        {
+          "title": "檢視結果再決定是否擴大",
+          "description": "用相同口徑比較試辦前後與不同群體的結果；預先設定改善目標及不利影響的停止條件，再決定擴大、修正或停止。"
+        }
+      ],
+      "guardrails": [
+        "遊戲中最低的模擬指標只用來提出討論問題，不能直接當作現實校園的優先順序。",
+        "模擬分數是遊戲假設，不是本校的實際基準或效果預測。",
+        "以彙整資料評估差異，遵循校內研究倫理與個資規範，避免蒐集不必要的敏感資料。",
+        "試辦需同時檢查服務品質、群體差距、工作負荷及完整生命週期成本。"
+      ]
     }
   }
 ]
