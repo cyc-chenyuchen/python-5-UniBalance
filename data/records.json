@@ -759,5 +759,86 @@
     "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
     "review": "本次採用「中庭戶外遮雨晒衣棚增設計畫」。在「第一回合：討論晒衣棚選址時，部分一樓住戶抗議恐影響採光與隱私。」中，玩家選擇了「調整選址並退縮棟距，減少對一樓住戶的影響」；完成模擬後，問題改善為 100，總分為 83 分。",
     "review_note": "回顧焦點由 AI 選擇，回顧文字由本機已存紀錄整理。"
+  },
+  {
+    "record_id": "3a4238a3a77b36a4dc8e21144fc3bebc",
+    "created_at": "2026-11-30T08:51:09.782746+00:00",
+    "scenario_id": "campus_custom",
+    "scenario_title": "教學大樓區增設簡易保健站",
+    "proposal": "學校沒有保健室，只有衛保組那裏可以處理傷口或是生病相關的事情，很不方便。",
+    "plan_id": "plan_1",
+    "plan_title": "教學大樓區增設簡易保健箱與休息床位",
+    "plan_strategy": "資源分散配置",
+    "plan_description": "在教學大樓區設立簡易保健站，配備常用藥品與休息床位，減少學生奔波。",
+    "plan_reason": "由於校地廣大，衛保組距離教學大樓太遠，增設據點能即時處理傷口。",
+    "plan_effects": {
+      "budget_remaining": -15,
+      "problem_improvement": 18,
+      "satisfaction": 8,
+      "fairness": 5
+    },
+    "initial_metrics": {
+      "budget_remaining": 75,
+      "problem_improvement": 75,
+      "satisfaction": 75,
+      "fairness": 75
+    },
+    "final_metrics": {
+      "budget_remaining": 45,
+      "problem_improvement": 100,
+      "satisfaction": 95,
+      "fairness": 88
+    },
+    "metric_labels": {
+      "budget_remaining": "剩餘預算",
+      "problem_improvement": "問題改善",
+      "satisfaction": "學生滿意度",
+      "fairness": "公平性"
+    },
+    "actions": [
+      {
+        "round": 1,
+        "event": "第一回合：評估教學大樓區設置簡易保健站的可行性與空間規劃。",
+        "action_index": 0,
+        "action_id": "r1_a1",
+        "action_text": "騰出空教室作為簡易保健休息室並配置床位",
+        "action_effects": {
+          "budget_remaining": -5,
+          "problem_improvement": 6,
+          "satisfaction": 3,
+          "fairness": 2
+        }
+      },
+      {
+        "round": 2,
+        "event": "第二回合：招募並安排護理人員或志工進駐新設據點。",
+        "action_index": 0,
+        "action_id": "r2_a1",
+        "action_text": "聘請兼職護理師輪流駐守教學大樓保健站",
+        "action_effects": {
+          "budget_remaining": -8,
+          "problem_improvement": 8,
+          "satisfaction": 5,
+          "fairness": 3
+        }
+      },
+      {
+        "round": 3,
+        "event": "第三回合：檢視運行成效並優化藥品補給與使用流程。",
+        "action_index": 1,
+        "action_id": "r3_a2",
+        "action_text": "舉辦全校師生急救常識宣導與使用說明會",
+        "action_effects": {
+          "budget_remaining": -2,
+          "problem_improvement": 4,
+          "satisfaction": 4,
+          "fairness": 3
+        }
+      }
+    ],
+    "total_score": 82,
+    "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
+    "review": "本次採用「教學大樓區增設簡易保健箱與休息床位」。在「第一回合：評估教學大樓區設置簡易保健站的可行性與空間規劃。」中，玩家選擇了「騰出空教室作為簡易保健休息室並配置床位」；完成模擬後，問題改善為 100，總分為 82 分。",
+    "review_note": "回顧焦點由 AI 選擇，回顧文字由本機已存紀錄整理。"
   }
 ]
