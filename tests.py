@@ -39,6 +39,7 @@ from campus_simulation import (
     new_campaign,
     next_story_arc_context,
     resident_profiles,
+    refresh_campaign_metrics,
     story_arc_for_seed,
 )
 from simulation import apply_effects, calculate_total_score, make_comment, run_round_choice
@@ -1352,6 +1353,18 @@ class CampusCampaignTests(unittest.TestCase):
             plans["scenario_title"],
             seed=seed,
         )
+
+    def test_financial_health_reaches_zero_only_when_treasury_is_zero(self):
+        campaign = self._new_test_campaign()
+
+        for treasury, expected_health in ((0, 0), (5, 1), (850, 71), (1200, 100)):
+            with self.subTest(treasury=treasury):
+                campaign["treasury"] = treasury
+                refresh_campaign_metrics(campaign)
+                self.assertEqual(
+                    campaign["metrics"]["budget_remaining"],
+                    expected_health,
+                )
 
     def test_campus_dashboard_shows_current_average_values(self):
         campaign = self._new_test_campaign()

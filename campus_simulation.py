@@ -523,7 +523,10 @@ def refresh_campaign_metrics(state):
     state["metrics"]["satisfaction"] = _bounded(
         sum(satisfaction_values) / len(satisfaction_values)
     )
-    state["metrics"]["budget_remaining"] = _bounded(state["treasury"] / 12)
+    financial_health = _bounded(state["treasury"] / 12)
+    state["metrics"]["budget_remaining"] = (
+        max(1, financial_health) if state["treasury"] > 0 else 0
+    )
 
 
 def _average_resident_metric(state, metric):
