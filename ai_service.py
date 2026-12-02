@@ -613,6 +613,19 @@ def generate_campaign_events(
             proposal, recent_history, campus_state, batch_size, opening, next_decision
         )
 
+    story_arc = campus_state.get("story_arc")
+    required_story_stages = _expected_campaign_story_stages(
+        story_arc, batch_size, opening
+    )
+    required_story_roles = [
+        {
+            "story_stage": stage,
+            "resident_id": story_arc.get("resident_id"),
+            "group": story_arc.get("group"),
+            "event_type": "character_story",
+        } if stage and isinstance(story_arc, dict) else None
+        for stage in required_story_stages
+    ]
     action_schema = {
         "type": "OBJECT",
         "properties": {
@@ -699,7 +712,9 @@ def generate_campaign_events(
         "若 opening=true、story_arc.next_stage 為 1 且 batch_size 至少 2，第一個事件是玩家起始議題 story_stage=0，"
         "第二個事件是第一幕 story_stage=1。非 opening 時，next_stage 為 1、2 或 3，"
         "就從該幕起連續安排可放進本批的主線幕次，例如 2 個事件可依序是 2、3；"
-        "user data 中的 required_story_stages 是逐事件的權威順序，events[i].story_stage 必須完全相同。"
+        "user data 中的 required_story_stages 與 required_story_roles 是逐事件的權威契約；"
+        "events[i].story_stage 必須符合 required_story_stages，若 required_story_roles[i] 非 null，"
+        "resident_id、group、event_type、story_stage 必須完全符合該物件。"
         "主線事件的 resident_id 必須是 story_arc.resident_id，event_type 必須是 character_story。"
         "若 story_arc.next_stage 為 0，或 opening 沒有安排第一幕，所有事件 story_stage 都填 0。"
         "主線要承接角色 concern 與 goal，三幕逐步發展，讓玩家決策改變合作結果。"
@@ -738,10 +753,7 @@ def generate_campaign_events(
             ],
             "unrelated_campus_events_allowed": False,
             "include_unexpected_event": any(
-                stage == 0
-                for stage in _expected_campaign_story_stages(
-                    campus_state.get("story_arc"), batch_size, opening
-                )
+                stage == 0 for stage in required_story_stages
             ),
             "unexpected_event_requirements": [
                 "起因出乎意料，且不是玩家近期決策的必然後果",
@@ -754,9 +766,8 @@ def generate_campaign_events(
         "recent_history": recent_history[-CAMPAIGN_HISTORY_CONTEXT_TURNS:],
         "campus_state": campus_state,
         "next_decision": next_decision,
-        "required_story_stages": _expected_campaign_story_stages(
-            campus_state.get("story_arc"), batch_size, opening
-        ),
+        "required_story_stages": required_story_stages,
+        "required_story_roles": required_story_roles,
     }
     user_prompt = json.dumps(prompt_data, ensure_ascii=False)
     data = _request_gemini(
@@ -777,14 +788,37 @@ def generate_campaign_events(
         error_message = str(error)
         if not any(
             marker in error_message
-            for marker in ("人物故事線順序不符", "事件特殊規則格式錯誤")
+            for marker in (
+                "人物故事線順序不符",
+                "人物故事主角或類型不符",
+                "指定的教職員生不存在或類型不符",
+                "事件特殊規則格式錯誤",
+            )
         ):
             raise
 
         correction_data = dict(prompt_data)
+        story_arc = campus_state.get("story_arc")
+        story_characters = campus_state.get("characters", [])
+        if isinstance(story_arc, dict):
+            story_resident = next(
+                (
+                    character for character in story_characters
+                    if isinstance(character, dict)
+                    and character.get("id") == story_arc.get("resident_id")
+                ),
+                None,
+            )
+            if story_resident:
+                correction_data["required_story_resident"] = {
+                    "resident_id": story_resident["id"],
+                    "group": story_resident["group"],
+                }
         correction_data["format_correction"] = error_message + (
             "請修正上述格式問題；story_stage 必須符合 required_story_stages，"
-            "人物主線由指定主角敘述，且每個事件至少有一個符合其玩法門檻的決策選項。"
+            "事件的 resident_id 與 group 必須對應 campus_state.characters 中同一位角色；"
+            "所有主線事件的 resident_id 與 group 必須完全符合 required_story_resident，"
+            "event_type 必須是 character_story；且每個事件至少有一個符合其玩法門檻的決策選項。"
         )
         corrected = _request_gemini(
             system_prompt,

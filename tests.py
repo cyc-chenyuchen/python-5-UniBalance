@@ -919,6 +919,7 @@ class CampaignAiGenerationTests(unittest.TestCase):
         )
         self.assertEqual(user_prompt["campus_state"], state)
         self.assertEqual(user_prompt["next_decision"], next_decision)
+        self.assertEqual(user_prompt["required_story_roles"], [None, None])
         self.assertEqual(
             user_prompt["continuity_contract"]["primary_issue"],
             "圖書館座位不足",
@@ -1112,6 +1113,69 @@ class CampaignAiGenerationTests(unittest.TestCase):
         retry_prompt = json.loads(request.call_args_list[1].args[1])
         self.assertEqual(retry_prompt["required_story_stages"], [2, 3])
         self.assertIn("格式錯誤", retry_prompt["format_correction"])
+
+    def test_api_retries_when_story_protagonist_or_type_is_wrong(self):
+        characters = resident_profiles()
+        protagonist = next(
+            character for character in characters
+            if character["id"] != "lin_muqing"
+        )
+        invalid_payload = self._event_payload()
+        corrected_payload = self._event_payload()
+        for event, stage in zip(invalid_payload["events"], (2, 3)):
+            event["event_type"] = "character_story"
+            event["story_stage"] = stage
+        for event, stage in zip(corrected_payload["events"], (2, 3)):
+            event["event_type"] = "character_story"
+            event["story_stage"] = stage
+            event["resident_id"] = protagonist["id"]
+            event["group"] = protagonist["group"]
+        state = {
+            "characters": characters,
+            "story_arc": {
+                "next_stage": 2,
+                "resident_id": protagonist["id"],
+                "group": protagonist["group"],
+            },
+        }
+
+        with (
+            patch.dict(os.environ, {"DEMO_MODE": "0"}),
+            patch(
+                "ai_service._request_gemini",
+                side_effect=[invalid_payload, corrected_payload],
+            ) as request,
+        ):
+            events = generate_campaign_events("改善校園服務", [], state)
+
+        self.assertEqual([event["story_stage"] for event in events], [2, 3])
+        self.assertTrue(all(
+            event["resident_id"] == protagonist["id"]
+            and event["event_type"] == "character_story"
+            for event in events
+        ))
+        self.assertEqual(request.call_count, 2)
+        retry_prompt = json.loads(request.call_args_list[1].args[1])
+        self.assertEqual(
+            retry_prompt["required_story_roles"],
+            [
+                {
+                    "story_stage": stage,
+                    "resident_id": protagonist["id"],
+                    "group": protagonist["group"],
+                    "event_type": "character_story",
+                }
+                for stage in (2, 3)
+            ],
+        )
+        self.assertEqual(
+            retry_prompt["required_story_resident"],
+            {"resident_id": protagonist["id"], "group": protagonist["group"]},
+        )
+        self.assertIn(
+            "人物故事主角或類型不符",
+            retry_prompt["format_correction"],
+        )
 
     def test_api_retries_once_when_event_rules_have_no_playable_success(self):
         invalid_payload = self._event_payload()
