@@ -1404,6 +1404,38 @@ class CampusCampaignTests(unittest.TestCase):
             self.assertIn(label, page)
         self.assertIn('class="interactive-campus-map"', page)
 
+    def test_campaign_result_shows_failure_copy_only_below_success_threshold(self):
+        campaign = self._new_test_campaign()
+        flow_id = "campus-result-failure-copy-test"
+        GAMES[flow_id] = {"campaign": campaign}
+        self.addCleanup(GAMES.pop, flow_id, None)
+        with self.client.session_transaction() as session:
+            session["flow_id"] = flow_id
+
+        campaign["metrics"] = {
+            "budget_remaining": 0,
+            "problem_improvement": 0,
+            "satisfaction": 0,
+            "fairness": 0,
+        }
+        campaign["resources"] = {"energy": 0, "water": 0, "staffing": 0}
+        record = make_campaign_record(campaign)
+        GAMES[flow_id]["result"] = record
+        response = self.client.get("/campus/result")
+        self.assertIn("恭喜解鎖：會議紀錄比成果還厚".encode("utf-8"), response.data)
+
+        campaign["metrics"] = {
+            "budget_remaining": 100,
+            "problem_improvement": 100,
+            "satisfaction": 100,
+            "fairness": 100,
+        }
+        campaign["resources"] = {"energy": 100, "water": 100, "staffing": 100}
+        campaign["buildings"] = {"library": 3, "housing": 3, "wellbeing": 3}
+        GAMES[flow_id]["result"] = make_campaign_record(campaign)
+        response = self.client.get("/campus/result")
+        self.assertNotIn("恭喜解鎖：會議紀錄比成果還厚".encode("utf-8"), response.data)
+
     def test_real_world_brief_keeps_weakest_simulated_metric_as_a_discussion_signal(self):
         campaign = self._new_test_campaign()
         campaign["metrics"].update({

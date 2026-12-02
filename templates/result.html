@@ -13,6 +13,13 @@
     <div class="score-value"><span data-count-up="{{ record.total_score }}" data-count-start="0">{{ record.total_score }}</span><small>總分</small></div>
     <p>{{ record.comment }}</p>
   </div>
+  {% if record.total_score < 60 %}
+  <section class="game-panel result-failure-callout" role="status">
+    <p class="game-kicker">這局先別急著頒獎</p>
+    <h2>校務模擬器表示：本局先寄了</h2>
+    <p>分數還在努力追上及格線，幾項指標可能正在互相等對方先改善。別擔心，這只是模擬；看看下方決策時間軸，下一局再來逆轉勝！</p>
+  </section>
+  {% endif %}
 
   <section class="result-section">
     <h2>最終指標</h2>

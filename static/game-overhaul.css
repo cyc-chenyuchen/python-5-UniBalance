@@ -469,6 +469,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .result-medal > small { font-size: 15px; }
 .result-summary-note { display: flex; grid-column: 1 / -1; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #d9ddcf; border-radius: 10px; background: rgba(255,253,248,.68); color: #626b57; font-size: 15px; }
 .result-summary-note span { color: #b39563; }
+.result-failure-callout { padding: 18px 22px; border-color: #dfc7b9; background: linear-gradient(115deg,#fbf2ec,#fffdf8); }
+.result-failure-callout .game-kicker { margin-bottom: 4px; color: #986d58; }
+.result-failure-callout h2 { margin: 0 0 5px; color: #765545; font-size: clamp(20px,2.4vw,27px); }
+.result-failure-callout p:last-child { margin: 0; color: #75685f; font-size: 15px; line-height: 1.7; }
 .story-ending-banner { display: grid; grid-template-columns: 66px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 15px 19px; background: linear-gradient(110deg,#f7eeee,#fffdf8); }
 .story-ending-banner > img { width: 62px; height: 65px; border: 1px solid #d9cfd0; border-radius: 15px; background: #f2eee5; object-fit: cover; }
 .story-ending-banner .game-kicker { margin-bottom: 4px; font-size: 15px; }

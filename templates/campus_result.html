@@ -18,6 +18,14 @@
     <div class="result-summary-note"><span aria-hidden="true">✦</span>{{ record.comment }}</div>
   </section>
 
+  {% if record.total_score < 70 %}
+  <section class="result-failure-callout game-panel" role="status">
+    <p class="game-kicker">這局先別急著頒獎</p>
+    <h2>恭喜解鎖：會議紀錄比成果還厚</h2>
+    <p>本局分數還沒達標，校務指標正在排隊開檢討會。別擔心，現實校園沒有被你弄垮——這只是模擬；下方年表就是你的復盤攻略。</p>
+  </section>
+  {% endif %}
+
   {% if record.story_arc is defined %}
   <section class="story-ending-banner game-panel">
     {% set result_story_resident = (record.residents|selectattr("id", "equalto", record.story_arc.resident_id)|list|first) %}
