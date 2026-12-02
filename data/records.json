@@ -1,73 +1,5 @@
 [
   {
-    "record_id": "d61118faad332d47e60bed400e27363d",
-    "created_at": "2026-11-24T08:30:23.334483+00:00",
-    "scenario_id": "campus_custom",
-    "scenario_title": "宿舍冰箱不足改善計畫",
-    "proposal": "宿舍冰箱不夠",
-    "plan_id": "plan_1",
-    "plan_title": "公共走廊增設冰箱",
-    "plan_strategy": "空間分散配置",
-    "plan_description": "於各樓層公共走廊增設大型共用冰箱，方便同學就近存放食材。",
-    "plan_reason": "走廊空間充足且鄰近寢室，能最直接解決存放距離遠的問題。",
-    "plan_effects": {
-      "budget_remaining": -15,
-      "problem_improvement": 15,
-      "satisfaction": 5,
-      "fairness": 2
-    },
-    "initial_metrics": {
-      "budget_remaining": 75,
-      "problem_improvement": 75,
-      "satisfaction": 75,
-      "fairness": 75
-    },
-    "final_metrics": {
-      "budget_remaining": 51,
-      "problem_improvement": 100,
-      "satisfaction": 85,
-      "fairness": 83
-    },
-    "metric_labels": {
-      "budget_remaining": "剩餘預算",
-      "problem_improvement": "問題改善",
-      "satisfaction": "學生滿意度",
-      "fairness": "公平性"
-    },
-    "actions": [
-      {
-        "round": 1,
-        "event": "冰箱投入使用後，部分同學反映通道空間受到影響。",
-        "action_index": 0,
-        "action_id": "r1_a1",
-        "action_text": "調整冰箱擺放位置以擴大走道空間",
-        "action_effects": {
-          "budget_remaining": -5,
-          "problem_improvement": 4,
-          "satisfaction": 3,
-          "fairness": 2
-        }
-      },
-      {
-        "round": 2,
-        "event": "期末考期間冰箱使用量激增，出現清理不及的衛生問題。",
-        "action_index": 1,
-        "action_id": "r2_a2",
-        "action_text": "實施每週強制清空與消毒作業",
-        "action_effects": {
-          "budget_remaining": -4,
-          "problem_improvement": 8,
-          "satisfaction": 2,
-          "fairness": 4
-        }
-      }
-    ],
-    "total_score": 80,
-    "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
-    "review": "本次採用「公共走廊增設冰箱」。在「冰箱投入使用後，部分同學反映通道空間受到影響。」中，玩家選擇了「調整冰箱擺放位置以擴大走道空間」；完成模擬後，問題改善為 100，總分為 80 分。",
-    "review_note": "回顧焦點由 AI 選擇，回顧文字由本機已存紀錄整理。"
-  },
-  {
     "record_id": "16b0981ab0309d5f48aa02dccb8aaef4",
     "created_at": "2026-11-24T08:38:29.422306+00:00",
     "scenario_id": "campus_custom",
@@ -11002,6 +10934,907 @@
         {
           "title": "先確認問題與基準",
           "description": "把「宿舍前道路磁磚不平整，常常積水且腳踏車行駛顛簸。」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
+        },
+        {
+          "title": "共同設計小規模試辦",
+          "description": "邀請受影響的學生、教職員及執行單位共同定義方案，指定校內負責單位、所需人力、經費與試辦範圍。"
+        },
+        {
+          "title": "檢視結果再決定是否擴大",
+          "description": "用相同口徑比較試辦前後與不同群體的結果；預先設定改善目標及不利影響的停止條件，再決定擴大、修正或停止。"
+        }
+      ],
+      "guardrails": [
+        "遊戲中最低的模擬指標只用來提出討論問題，不能直接當作現實校園的優先順序。",
+        "模擬分數是遊戲假設，不是本校的實際基準或效果預測。",
+        "以彙整資料評估差異，遵循校內研究倫理與個資規範，避免蒐集不必要的敏感資料。",
+        "試辦需同時檢查服務品質、群體差距、工作負荷及完整生命週期成本。"
+      ]
+    }
+  },
+  {
+    "record_id": "b757406425bc7f00050f5c79583aae16",
+    "created_at": "2026-12-02T10:20:37.542253+00:00",
+    "scenario_id": "campus_decade",
+    "scenario_title": "學生宿舍漲價爭議與財務永續",
+    "proposal": "宿舍為甚麼要漲價?",
+    "plan_title": "分級調漲搭配弱勢補貼方案",
+    "plan_strategy": "依房型條件合理漲價並提供補助",
+    "plan_description": "針對翻新後的高級宿舍適度調漲收費，同時設立專款補助經濟弱勢學生，確保漲價合理性並兼顧社會正義。",
+    "plan_reason": "能有效改善宿舍財務與設施品質，透過補貼維護公平性，但過程需溝通以降低抗拒。",
+    "plan_effects": {
+      "budget_remaining": -5,
+      "problem_improvement": 18,
+      "satisfaction": -4,
+      "fairness": 6
+    },
+    "initial_metrics": {
+      "budget_remaining": 58,
+      "problem_improvement": 67,
+      "satisfaction": 69,
+      "fairness": 67
+    },
+    "final_metrics": {
+      "budget_remaining": 58,
+      "problem_improvement": 100,
+      "satisfaction": 76,
+      "fairness": 100
+    },
+    "metric_labels": {
+      "budget_remaining": "財政健康",
+      "problem_improvement": "問題改善",
+      "satisfaction": "教職員生滿意度",
+      "fairness": "公平性"
+    },
+    "total_score": 67,
+    "comment": "五年校務仍有改善空間，可優先補足低分指標並維持教職員生參與。",
+    "years": 5,
+    "campus_profile": {
+      "id": "innovation_campus",
+      "name": "新興創意校園",
+      "description": "新學院與社團快速成長；機會多，但服務量能仍在追趕。",
+      "treasury_delta": -100,
+      "population_delta": {
+        "students": 600,
+        "faculty": 40,
+        "staff": 0
+      },
+      "resource_delta": {
+        "energy": 5,
+        "water": 5,
+        "staffing": -4
+      },
+      "metric_delta": {
+        "problem_improvement": 4,
+        "satisfaction": 4,
+        "fairness": -2
+      },
+      "resident_delta": {
+        "students": {
+          "stress": 4
+        },
+        "staff": {
+          "stress": 3
+        }
+      }
+    },
+    "story_arc": {
+      "id": "story_wang_sihan",
+      "title": "紅仁勳的三學期支線",
+      "resident_id": "wang_sihan",
+      "resident_name": "紅仁勳",
+      "resident_role": "行政人員",
+      "group": "staff",
+      "concern": "行政流程與人力",
+      "goal": "讓校園行政服務更簡單又友善",
+      "stage": 3,
+      "next_stage": 0,
+      "support_score": 27,
+      "ending": "co_created",
+      "ending_text": "紅仁勳與校方一起推進了「讓校園行政服務更簡單又友善」。這條支線沒有停在群組的「收到」。",
+      "last_beat": "第 3 幕完成：紅仁勳與校方一起推進了「讓校園行政服務更簡單又友善」。這條支線沒有停在群組的「收到」。"
+    },
+    "history": [
+      {
+        "year": 1,
+        "semester": 1,
+        "event": "針對宿舍為什麼要漲價的質疑，行政部門突然接到包商通知，因原物料上漲與管線老舊，宿舍修繕預算面臨嚴重缺口，直接衝擊住宿費用的定價合理性。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 44,
+        "resident_stress": 41,
+        "response": "分階段微幅調漲宿舍費，並由校方補貼低收入學生",
+        "follow_up": "兼顧財務永續與弱勢照顧，獲得多數學生理解。",
+        "delayed_effects": {
+          "problem_improvement": 4,
+          "fairness": 3,
+          "treasury": -15
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：消防栓今天有出場，還好不是只負責背景。 財政有節，校務不劫。",
+        "settled_consequences": [],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +5、滿意度 +1、公平性 +4",
+        "next_event": "面對宿舍漲價帶來的行政壓力，行政人員紅仁勳正忙著整理繁瑣的宿舍成本試算表，希望能找出兼顧服務品質與預算的平衡點。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +5、滿意度 +1、公平性 +4，接續浮現「面對宿舍漲價帶來的行政壓力，行政人員紅仁勳正忙著整理繁瑣的宿舍成本試算表，希望能找出兼顧服務品質與預算的平衡點。」；選擇後續回響：兼顧財務永續與弱勢照顧，獲得多數學生理解。",
+        "metrics": {
+          "budget_remaining": 59,
+          "problem_improvement": 73,
+          "satisfaction": 69,
+          "fairness": 72
+        }
+      },
+      {
+        "year": 1,
+        "semester": 2,
+        "event": "面對宿舍漲價帶來的行政壓力，行政人員紅仁勳正忙著整理繁瑣的宿舍成本試算表，希望能找出兼顧服務品質與預算的平衡點。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 44,
+        "resident_stress": 39,
+        "response": "委外辦理宿舍成本公聽會與帳目會計師查核",
+        "follow_up": "外部專家介入提升了公信力，讓漲價原因更具說服力。",
+        "delayed_effects": {
+          "problem_improvement": 4,
+          "fairness": 2,
+          "treasury": -12
+        },
+        "story_beat": {
+          "stage": 1,
+          "support_change": 6,
+          "message": "第 1 幕完成：紅仁勳願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：主線進度條動了，角色目標沒有繼續在待辦清單裡吃灰。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "針對宿舍為什麼要漲價的質疑，行政部門突然接到包商通知，因原物料上漲與管線老舊，宿舍修繕預算面臨嚴重缺口，直接衝擊住宿費用的定價合理性。",
+            "resident": "蕭述一",
+            "description": "兼顧財務永續與弱勢照顧，獲得多數學生理解。",
+            "effects": {
+              "problem_improvement": 4,
+              "fairness": 3,
+              "treasury": -15
+            }
+          }
+        ],
+        "development": "拓展推廣教育與場地合作",
+        "category": "財政",
+        "benefit": "增加推廣課程與場地合作收入，但會占用校園人力並需留意使用公平",
+        "cause": "這項決策使問題改善 +5、滿意度 +2、公平性 +2",
+        "next_event": "承接前次宿舍成本公聽會的會計師查核結果，行政人員紅仁勳正帶領團隊審視繁瑣的宿舍維修帳目與長期攤提表，CPU燒掉的繁雜流程讓她苦思如何向學生清楚交代漲價的必要結構。",
+        "annual_challenge": "信任社群",
+        "challenge_completed": false,
+        "challenge_reward": 0,
+        "butterfly": "拓展推廣教育與場地合作使增加推廣課程與場地合作收入，但會占用校園人力並需留意使用公平；這項決策使問題改善 +5、滿意度 +2、公平性 +2，接續浮現「承接前次宿舍成本公聽會的會計師查核結果，行政人員紅仁勳正帶領團隊審視繁瑣的宿舍維修帳目與長期攤提表，CPU燒掉的繁雜流程讓她苦思如何向學生清楚交代漲價的必要結構。」；選擇後續回響：外部專家介入提升了公信力，讓漲價原因更具說服力。；第 1 幕完成：紅仁勳願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。；年度挑戰「信任社群」未完成；「針對宿舍為什麼要漲價的質疑，行政部門突然接到包商通知，因原物料上漲與管線老舊，宿舍修繕預算面臨嚴重缺口，直接衝擊住宿費用的定價合理性。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 57,
+          "problem_improvement": 83,
+          "satisfaction": 69,
+          "fairness": 76
+        }
+      },
+      {
+        "year": 2,
+        "semester": 1,
+        "event": "承接前次宿舍成本公聽會的會計師查核結果，行政人員紅仁勳正帶領團隊審視繁瑣的宿舍維修帳目與長期攤提表，CPU燒掉的繁雜流程讓她苦思如何向學生清楚交代漲價的必要結構。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 48,
+        "resident_stress": 37,
+        "response": "投入額外經費建置線上宿舍成本公開透明專區，簡化查詢介面",
+        "follow_up": "資訊公開大幅降低疑慮，讓宿舍漲價的爭議順利獲得行政與學生的雙向理解。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 3,
+          "treasury": -20
+        },
+        "story_beat": {
+          "stage": 2,
+          "support_change": 9,
+          "message": "第 2 幕完成：試辦結果讓紅仁勳的目標有了新方向。進度條終於動了，先別急著截圖慶祝。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：主線進度條動了，角色目標沒有繼續在待辦清單裡吃灰。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "面對宿舍漲價帶來的行政壓力，行政人員紅仁勳正忙著整理繁瑣的宿舍成本試算表，希望能找出兼顧服務品質與預算的平衡點。",
+            "resident": "紅仁勳",
+            "description": "外部專家介入提升了公信力，讓漲價原因更具說服力。",
+            "effects": {
+              "problem_improvement": 4,
+              "fairness": 2,
+              "treasury": -12
+            }
+          }
+        ],
+        "development": "執行已核定的校友與企業配捐",
+        "category": "財政",
+        "benefit": "已核定配捐挹注可用基金；需要人力維繫捐助關係，且本局最多辦理兩次",
+        "cause": "這項決策使問題改善 +7、滿意度 +4、公平性 +3",
+        "next_event": "隨著宿舍成本與漲價合理性逐步釐清，紅仁勳迎來最後階段的主線挑戰：推動宿舍服務品質升級與長效財務機制的完美收尾。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "執行已核定的校友與企業配捐使已核定配捐挹注可用基金；需要人力維繫捐助關係，且本局最多辦理兩次；這項決策使問題改善 +7、滿意度 +4、公平性 +3，接續浮現「隨著宿舍成本與漲價合理性逐步釐清，紅仁勳迎來最後階段的主線挑戰：推動宿舍服務品質升級與長效財務機制的完美收尾。」；選擇後續回響：資訊公開大幅降低疑慮，讓宿舍漲價的爭議順利獲得行政與學生的雙向理解。；第 2 幕完成：試辦結果讓紅仁勳的目標有了新方向。進度條終於動了，先別急著截圖慶祝。；「面對宿舍漲價帶來的行政壓力，行政人員紅仁勳正忙著整理繁瑣的宿舍成本試算表，希望能找出兼顧服務品質與預算的平衡點。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 59,
+          "problem_improvement": 94,
+          "satisfaction": 70,
+          "fairness": 82
+        }
+      },
+      {
+        "year": 2,
+        "semester": 2,
+        "event": "隨著宿舍成本與漲價合理性逐步釐清，紅仁勳迎來最後階段的主線挑戰：推動宿舍服務品質升級與長效財務機制的完美收尾。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 53,
+        "resident_stress": 31,
+        "response": "正式定案長效宿舍永續基金與學生代表參與審查制度",
+        "follow_up": "確立長遠制度，讓宿舍財務與服務品質進入良性循環。",
+        "delayed_effects": {
+          "problem_improvement": 7,
+          "fairness": 5,
+          "treasury": -18
+        },
+        "story_beat": {
+          "stage": 3,
+          "support_change": 12,
+          "message": "第 3 幕完成：紅仁勳與校方一起推進了「讓校園行政服務更簡單又友善」。這條支線沒有停在群組的「收到」。",
+          "ending": "co_created"
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：主線進度條動了，角色目標沒有繼續在待辦清單裡吃灰。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "承接前次宿舍成本公聽會的會計師查核結果，行政人員紅仁勳正帶領團隊審視繁瑣的宿舍維修帳目與長期攤提表，CPU燒掉的繁雜流程讓她苦思如何向學生清楚交代漲價的必要結構。",
+            "resident": "紅仁勳",
+            "description": "資訊公開大幅降低疑慮，讓宿舍漲價的爭議順利獲得行政與學生的雙向理解。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 3,
+              "treasury": -20
+            }
+          }
+        ],
+        "development": "建立研究合作與技轉服務",
+        "category": "財政",
+        "benefit": "投入研究支援與技轉量能，逐學期增加少量間接成本回收",
+        "cause": "這項決策使問題改善 +8、滿意度 +5、公平性 +4",
+        "next_event": "隨著宿舍長效永續基金與學生代表審查制度正式定案，行政人員紅仁勳正忙於統整各宿舍的硬體修繕進度與回饋，但突如其來的強降雨導致舊宿舍區管道湧現臨時漏水問題，打亂了原本的排程。",
+        "annual_challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "建立研究合作與技轉服務使投入研究支援與技轉量能，逐學期增加少量間接成本回收；這項決策使問題改善 +8、滿意度 +5、公平性 +4，接續浮現「隨著宿舍長效永續基金與學生代表審查制度正式定案，行政人員紅仁勳正忙於統整各宿舍的硬體修繕進度與回饋，但突如其來的強降雨導致舊宿舍區管道湧現臨時漏水問題，打亂了原本的排程。」；選擇後續回響：確立長遠制度，讓宿舍財務與服務品質進入良性循環。；第 3 幕完成：紅仁勳與校方一起推進了「讓校園行政服務更簡單又友善」。這條支線沒有停在群組的「收到」。；年度挑戰「問題突破」完成，獲得 30 點基金獎勵；「承接前次宿舍成本公聽會的會計師查核結果，行政人員紅仁勳正帶領團隊審視繁瑣的宿舍維修帳目與長期攤提表，CPU燒掉的繁雜流程讓她苦思如何向學生清楚交代漲價的必要結構。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 58,
+          "problem_improvement": 100,
+          "satisfaction": 71,
+          "fairness": 92
+        }
+      },
+      {
+        "year": 3,
+        "semester": 1,
+        "event": "隨著宿舍長效永續基金與學生代表審查制度正式定案，行政人員紅仁勳正忙於統整各宿舍的硬體修繕進度與回饋，但突如其來的強降雨導致舊宿舍區管道湧現臨時漏水問題，打亂了原本的排程。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 57,
+        "resident_stress": 29,
+        "response": "動支應急預算全面封堵漏水並加派緊急修繕人力",
+        "follow_up": "迅速解決漏水危機，保障住宿安全，維持宿舍漲價後的服務品質承諾。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 3,
+          "treasury": -30
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：規則一要線上、規則二又交紙本，承辦人的 CPU 快燒掉；先統一流程。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "隨著宿舍成本與漲價合理性逐步釐清，紅仁勳迎來最後階段的主線挑戰：推動宿舍服務品質升級與長效財務機制的完美收尾。",
+            "resident": "紅仁勳",
+            "description": "確立長遠制度，讓宿舍財務與服務品質進入良性循環。",
+            "effects": {
+              "problem_improvement": 7,
+              "fairness": 5,
+              "treasury": -18
+            }
+          }
+        ],
+        "development": "暫緩非必要支出，優先守住基本服務",
+        "category": "財政",
+        "benefit": "短期財務壓力下降，但教職員生服務承受代價",
+        "cause": "這項決策使問題改善 +8、滿意度 +3、公平性 +3",
+        "next_event": "為落實宿舍漲價後的實質回饋，大學生蕭述一向校方提議由學生自主發起「宿舍公共空間共創工作坊」，希望將部分修繕空間改造成有利於同儕交流與安心求助的互助角落。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "暫緩非必要支出，優先守住基本服務使短期財務壓力下降，但教職員生服務承受代價；這項決策使問題改善 +8、滿意度 +3、公平性 +3，接續浮現「為落實宿舍漲價後的實質回饋，大學生蕭述一向校方提議由學生自主發起「宿舍公共空間共創工作坊」，希望將部分修繕空間改造成有利於同儕交流與安心求助的互助角落。」；選擇後續回響：迅速解決漏水危機，保障住宿安全，維持宿舍漲價後的服務品質承諾。；「隨著宿舍成本與漲價合理性逐步釐清，紅仁勳迎來最後階段的主線挑戰：推動宿舍服務品質升級與長效財務機制的完美收尾。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 57,
+          "problem_improvement": 100,
+          "satisfaction": 72,
+          "fairness": 99
+        }
+      },
+      {
+        "year": 3,
+        "semester": 2,
+        "event": "為落實宿舍漲價後的實質回饋，大學生蕭述一向校方提議由學生自主發起「宿舍公共空間共創工作坊」，希望將部分修繕空間改造成有利於同儕交流與安心求助的互助角落。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 49,
+        "resident_stress": 40,
+        "response": "全面資助學生共創工作坊並提供專業設計指導",
+        "follow_up": "大幅提升學生對宿舍環境改造的參與感與滿意度，落實漲價後的價值回饋。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 4,
+          "treasury": -25
+        },
+        "story_beat": null,
+        "event_rule_result": "把握限時機會：校務基金獲得 20 點紅利。",
+        "campus_reaction": "校園匿名板熱帖：基金與機會的相遇，至少有留下會議紀錄。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "隨著宿舍長效永續基金與學生代表審查制度正式定案，行政人員紅仁勳正忙於統整各宿舍的硬體修繕進度與回饋，但突如其來的強降雨導致舊宿舍區管道湧現臨時漏水問題，打亂了原本的排程。",
+            "resident": "紅仁勳",
+            "description": "迅速解決漏水危機，保障住宿安全，維持宿舍漲價後的服務品質承諾。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 3,
+              "treasury": -30
+            }
+          }
+        ],
+        "development": "拓展推廣教育與場地合作",
+        "category": "財政",
+        "benefit": "增加推廣課程與場地合作收入，但會占用校園人力並需留意使用公平",
+        "cause": "這項決策使問題改善 +6、滿意度 +5、公平性 +4",
+        "next_event": "宿舍公共空間共創工作坊如火如荼展開，但因部分學生希望將空間改為完全自主的休閒娛樂室，與校方原先規劃的宿舍學業互助與安心求助角落產生落差，大學生蕭述一為此向校方反映協調需求。",
+        "annual_challenge": "幸福校園",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "拓展推廣教育與場地合作使增加推廣課程與場地合作收入，但會占用校園人力並需留意使用公平；這項決策使問題改善 +6、滿意度 +5、公平性 +4，接續浮現「宿舍公共空間共創工作坊如火如荼展開，但因部分學生希望將空間改為完全自主的休閒娛樂室，與校方原先規劃的宿舍學業互助與安心求助角落產生落差，大學生蕭述一為此向校方反映協調需求。」；選擇後續回響：大幅提升學生對宿舍環境改造的參與感與滿意度，落實漲價後的價值回饋。；年度挑戰「幸福校園」完成，獲得 30 點基金獎勵；「隨著宿舍長效永續基金與學生代表審查制度正式定案，行政人員紅仁勳正忙於統整各宿舍的硬體修繕進度與回饋，但突如其來的強降雨導致舊宿舍區管道湧現臨時漏水問題，打亂了原本的排程。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 57,
+          "problem_improvement": 100,
+          "satisfaction": 73,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 4,
+        "semester": 1,
+        "event": "宿舍公共空間共創工作坊如火如荼展開，但因部分學生希望將空間改為完全自主的休閒娛樂室，與校方原先規劃的宿舍學業互助與安心求助角落產生落差，大學生蕭述一為此向校方反映協調需求。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 55,
+        "resident_stress": 38,
+        "response": "採納學生意見調整設計，增設多功能休閒與討論區",
+        "follow_up": "兼顧休閒與互助功能，大幅提高學生對宿舍空間改造的認同與滿意度。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 4,
+          "treasury": -18
+        },
+        "story_beat": null,
+        "event_rule_result": "協商取得公平共識：焦點角色信任額外 +2。",
+        "campus_reaction": "校園匿名板熱帖：我以為兩邊需求全對上了，結果差點全錯；先把期待寫清楚。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "為落實宿舍漲價後的實質回饋，大學生蕭述一向校方提議由學生自主發起「宿舍公共空間共創工作坊」，希望將部分修繕空間改造成有利於同儕交流與安心求助的互助角落。",
+            "resident": "蕭述一",
+            "description": "大幅提升學生對宿舍環境改造的參與感與滿意度，落實漲價後的價值回饋。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 4,
+              "treasury": -25
+            }
+          }
+        ],
+        "development": "建立研究合作與技轉服務",
+        "category": "財政",
+        "benefit": "投入研究支援與技轉量能，逐學期增加少量間接成本回收",
+        "cause": "這項決策使問題改善 +6、滿意度 +4、公平性 +4",
+        "next_event": "在宿舍空間改造施工期間，包商無預警回報因舊宿舍區地下管線老舊複雜，若要加裝工作坊所需的獨立用電與照明設備，將面臨額外的技術瓶頸與預算缺口，直接影響宿舍漲價後的承諾落實。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "建立研究合作與技轉服務使投入研究支援與技轉量能，逐學期增加少量間接成本回收；這項決策使問題改善 +6、滿意度 +4、公平性 +4，接續浮現「在宿舍空間改造施工期間，包商無預警回報因舊宿舍區地下管線老舊複雜，若要加裝工作坊所需的獨立用電與照明設備，將面臨額外的技術瓶頸與預算缺口，直接影響宿舍漲價後的承諾落實。」；選擇後續回響：兼顧休閒與互助功能，大幅提高學生對宿舍空間改造的認同與滿意度。；「為落實宿舍漲價後的實質回饋，大學生蕭述一向校方提議由學生自主發起「宿舍公共空間共創工作坊」，希望將部分修繕空間改造成有利於同儕交流與安心求助的互助角落。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 55,
+          "problem_improvement": 100,
+          "satisfaction": 74,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 4,
+        "semester": 2,
+        "event": "在宿舍空間改造施工期間，包商無預警回報因舊宿舍區地下管線老舊複雜，若要加裝工作坊所需的獨立用電與照明設備，將面臨額外的技術瓶頸與預算缺口，直接影響宿舍漲價後的承諾落實。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 50,
+        "resident_stress": 53,
+        "response": "僅修繕局部故障線路並限制工作坊高耗能設備使用",
+        "follow_up": "節省了部分經費，但未來設備擴充仍會受到電力限制。",
+        "delayed_effects": {
+          "problem_improvement": 3,
+          "fairness": 0,
+          "treasury": -15
+        },
+        "story_beat": null,
+        "event_rule_result": "止損未達門檻：問題改善額外 -2，焦點角色壓力 +2。",
+        "campus_reaction": "校園匿名板熱帖：緊急會議終於不只是在聊天室打「收到」。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "宿舍公共空間共創工作坊如火如荼展開，但因部分學生希望將空間改為完全自主的休閒娛樂室，與校方原先規劃的宿舍學業互助與安心求助角落產生落差，大學生蕭述一為此向校方反映協調需求。",
+            "resident": "蕭述一",
+            "description": "兼顧休閒與互助功能，大幅提高學生對宿舍空間改造的認同與滿意度。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 4,
+              "treasury": -18
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +4、滿意度 +1、公平性 +0",
+        "next_event": "針對宿舍公共空間共創工作坊因管線老舊引發的電力瓶頸，行政人員紅仁勳指出，若不徹底更新該區總迴路，後續將無法支援學生期待的各類微型活動與學習設備，這會讓當初因宿舍漲價而承諾的回饋打折。",
+        "annual_challenge": "安心學期",
+        "challenge_completed": false,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +4、滿意度 +1、公平性 +0，接續浮現「針對宿舍公共空間共創工作坊因管線老舊引發的電力瓶頸，行政人員紅仁勳指出，若不徹底更新該區總迴路，後續將無法支援學生期待的各類微型活動與學習設備，這會讓當初因宿舍漲價而承諾的回饋打折。」；選擇後續回響：節省了部分經費，但未來設備擴充仍會受到電力限制。；年度挑戰「安心學期」未完成；「宿舍公共空間共創工作坊如火如荼展開，但因部分學生希望將空間改為完全自主的休閒娛樂室，與校方原先規劃的宿舍學業互助與安心求助角落產生落差，大學生蕭述一為此向校方反映協調需求。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 58,
+          "problem_improvement": 100,
+          "satisfaction": 74,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 5,
+        "semester": 1,
+        "event": "針對宿舍公共空間共創工作坊因管線老舊引發的電力瓶頸，行政人員紅仁勳指出，若不徹底更新該區總迴路，後續將無法支援學生期待的各類微型活動與學習設備，這會讓當初因宿舍漲價而承諾的回饋打折。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 61,
+        "resident_stress": 27,
+        "response": "動支高額經費全面重拉地下總迴路與智慧電網配電",
+        "follow_up": "彻底解決電力瓶頸，確保宿舍漲價後的各項空間承諾得以全面兌現。",
+        "delayed_effects": {
+          "problem_improvement": 7,
+          "fairness": 4,
+          "treasury": -35
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：校務群組的驚嘆號依然很忙，但至少有了處理方向。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "在宿舍空間改造施工期間，包商無預警回報因舊宿舍區地下管線老舊複雜，若要加裝工作坊所需的獨立用電與照明設備，將面臨額外的技術瓶頸與預算缺口，直接影響宿舍漲價後的承諾落實。",
+            "resident": "糾結倫",
+            "description": "節省了部分經費，但未來設備擴充仍會受到電力限制。",
+            "effects": {
+              "problem_improvement": 3,
+              "fairness": 0,
+              "treasury": -15
+            }
+          }
+        ],
+        "development": "暫緩非必要支出，優先守住基本服務",
+        "category": "財政",
+        "benefit": "短期財務壓力下降，但教職員生服務承受代價",
+        "cause": "這項決策使問題改善 +9、滿意度 +4、公平性 +3",
+        "next_event": "大學生蕭述一針對宿舍漲價後的空間使用公平性提出質疑，認為部分宿舍樓層因硬體條件較差，在共創工作坊與公共空間的分配上相對吃虧，要求校方提出更具體的回饋與資源重分配方案。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "暫緩非必要支出，優先守住基本服務使短期財務壓力下降，但教職員生服務承受代價；這項決策使問題改善 +9、滿意度 +4、公平性 +3，接續浮現「大學生蕭述一針對宿舍漲價後的空間使用公平性提出質疑，認為部分宿舍樓層因硬體條件較差，在共創工作坊與公共空間的分配上相對吃虧，要求校方提出更具體的回饋與資源重分配方案。」；選擇後續回響：彻底解決電力瓶頸，確保宿舍漲價後的各項空間承諾得以全面兌現。；「在宿舍空間改造施工期間，包商無預警回報因舊宿舍區地下管線老舊複雜，若要加裝工作坊所需的獨立用電與照明設備，將面臨額外的技術瓶頸與預算缺口，直接影響宿舍漲價後的承諾落實。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 57,
+          "problem_improvement": 100,
+          "satisfaction": 75,
+          "fairness": 99
+        }
+      },
+      {
+        "year": 5,
+        "semester": 2,
+        "event": "大學生蕭述一針對宿舍漲價後的空間使用公平性提出質疑，認為部分宿舍樓層因硬體條件較差，在共創工作坊與公共空間的分配上相對吃虧，要求校方提出更具體的回饋與資源重分配方案。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 61,
+        "resident_stress": 37,
+        "response": "投入額外經費優先補強老舊宿舍樓層的公共與學習設施",
+        "follow_up": "大幅提升資源分配的公平性，化解學生對宿舍漲價的疑慮。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 5,
+          "treasury": -25
+        },
+        "story_beat": null,
+        "event_rule_result": "協商取得公平共識：焦點角色信任額外 +2。",
+        "campus_reaction": "校園匿名板熱帖：協商桌上沒有秒讀不回，已經是一種進展。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "針對宿舍公共空間共創工作坊因管線老舊引發的電力瓶頸，行政人員紅仁勳指出，若不徹底更新該區總迴路，後續將無法支援學生期待的各類微型活動與學習設備，這會讓當初因宿舍漲價而承諾的回饋打折。",
+            "resident": "紅仁勳",
+            "description": "彻底解決電力瓶頸，確保宿舍漲價後的各項空間承諾得以全面兌現。",
+            "effects": {
+              "problem_improvement": 7,
+              "fairness": 4,
+              "treasury": -35
+            }
+          },
+          {
+            "origin_event": "大學生蕭述一針對宿舍漲價後的空間使用公平性提出質疑，認為部分宿舍樓層因硬體條件較差，在共創工作坊與公共空間的分配上相對吃虧，要求校方提出更具體的回饋與資源重分配方案。",
+            "resident": "蕭述一",
+            "description": "大幅提升資源分配的公平性，化解學生對宿舍漲價的疑慮。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 5,
+              "treasury": -25
+            }
+          }
+        ],
+        "development": "暫緩非必要支出，優先守住基本服務",
+        "category": "財政",
+        "benefit": "短期財務壓力下降，但教職員生服務承受代價",
+        "cause": "這項決策使問題改善 +6、滿意度 +4、公平性 +5",
+        "next_event": "5年校務成果已完成",
+        "annual_challenge": "永續校園",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "暫緩非必要支出，優先守住基本服務使短期財務壓力下降，但教職員生服務承受代價，五年改革進入成果盤點；選擇後續回響：大幅提升資源分配的公平性，化解學生對宿舍漲價的疑慮。；年度挑戰「永續校園」完成，獲得 30 點基金獎勵；「針對宿舍公共空間共創工作坊因管線老舊引發的電力瓶頸，行政人員紅仁勳指出，若不徹底更新該區總迴路，後續將無法支援學生期待的各類微型活動與學習設備，這會讓當初因宿舍漲價而承諾的回饋打折。」的後續影響已結算；「大學生蕭述一針對宿舍漲價後的空間使用公平性提出質疑，認為部分宿舍樓層因硬體條件較差，在共創工作坊與公共空間的分配上相對吃虧，要求校方提出更具體的回饋與資源重分配方案。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 58,
+          "problem_improvement": 100,
+          "satisfaction": 76,
+          "fairness": 100
+        }
+      }
+    ],
+    "yearly": [
+      {
+        "year": 1,
+        "satisfaction": 69,
+        "population": 10773,
+        "treasury": 679,
+        "score": 59,
+        "challenge": "信任社群",
+        "challenge_completed": false,
+        "challenge_reward": 0
+      },
+      {
+        "year": 2,
+        "satisfaction": 71,
+        "population": 10806,
+        "treasury": 694,
+        "score": 65,
+        "challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 3,
+        "satisfaction": 73,
+        "population": 10839,
+        "treasury": 681,
+        "score": 66,
+        "challenge": "幸福校園",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 4,
+        "satisfaction": 74,
+        "population": 10872,
+        "treasury": 690,
+        "score": 67,
+        "challenge": "安心學期",
+        "challenge_completed": false,
+        "challenge_reward": 0
+      },
+      {
+        "year": 5,
+        "satisfaction": 76,
+        "population": 10970,
+        "treasury": 693,
+        "score": 67,
+        "challenge": "永續校園",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      }
+    ],
+    "challenges": [
+      {
+        "id": "trusted_community",
+        "title": "信任社群",
+        "description": "本年度結束時教職員生平均信任達到 58。",
+        "rule": "trust",
+        "year": 1,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "solve_root_cause",
+        "title": "問題突破",
+        "description": "本年度結束時問題改善度達到 60。",
+        "rule": "problem",
+        "year": 2,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "popular_campus",
+        "title": "幸福校園",
+        "description": "本年度結束時教職員生滿意度達到 70。",
+        "rule": "satisfaction",
+        "year": 3,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "healthy_semester",
+        "title": "安心學期",
+        "description": "本年度結束時教職員生平均壓力不高於 52。",
+        "rule": "stress",
+        "year": 4,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "green_campus",
+        "title": "永續校園",
+        "description": "本年度結束時平均資源存量達到 60。",
+        "rule": "resources",
+        "year": 5,
+        "completed": true,
+        "reward": 30
+      }
+    ],
+    "titles": [
+      {
+        "id": "green_guardian",
+        "name": "永續守護者",
+        "icon": "🌿",
+        "description": "平均資源存量達到 70。",
+        "earned_turn": 0
+      },
+      {
+        "id": "fiscal_guardian",
+        "name": "財政守門員",
+        "icon": "🪙",
+        "description": "校務基金維持在 700 點以上。",
+        "earned_turn": 1
+      },
+      {
+        "id": "equity_champion",
+        "name": "公平推手",
+        "icon": "⚖️",
+        "description": "公平性達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "problem_solver",
+        "name": "問題終結者",
+        "icon": "🧩",
+        "description": "問題改善度達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "policy_integrator",
+        "name": "政策整合推手",
+        "icon": "🧵",
+        "description": "至少三種校園政策各推動一級。",
+        "earned_turn": 4
+      },
+      {
+        "id": "story_companion",
+        "name": "人物主線最佳拍檔",
+        "icon": "📖",
+        "description": "完成三幕人物主線，並累積至少 18 點合作支持。",
+        "earned_turn": 4
+      },
+      {
+        "id": "trusted_leader",
+        "name": "傾聽者",
+        "icon": "👂",
+        "description": "教職員生平均信任達到 58。",
+        "earned_turn": 9
+      },
+      {
+        "id": "challenge_collector",
+        "name": "挑戰收藏家",
+        "icon": "🧭",
+        "description": "完成至少三項年度挑戰。",
+        "earned_turn": 10
+      }
+    ],
+    "averages": {
+      "resource_stock": 66.3,
+      "satisfaction": 75.8,
+      "trust": 58.8,
+      "stress": 52.2
+    },
+    "population": {
+      "students": 9740,
+      "faculty": 820,
+      "staff": 410
+    },
+    "resources": {
+      "energy": 73,
+      "water": 77,
+      "staffing": 49
+    },
+    "buildings": {
+      "library": 0,
+      "housing": 0,
+      "wellbeing": 0
+    },
+    "building_labels": {
+      "library": "學習空間",
+      "housing": "宿舍",
+      "wellbeing": "健康支持中心"
+    },
+    "policies": {
+      "extension_program": 2,
+      "matching_fund": 1,
+      "research_partnership": 2
+    },
+    "policy_labels": {
+      "scholarships": "助學支持",
+      "workload": "簡政減負",
+      "accessibility": "無障礙與多語服務",
+      "conservation": "節能節水",
+      "training": "服務人力培訓",
+      "matching_fund": "校友與企業配捐",
+      "research_partnership": "研究合作與技轉",
+      "extension_program": "推廣教育與場地合作"
+    },
+    "treasury": 693,
+    "residents": [
+      {
+        "id": "lin_muqing",
+        "name": "蕭述一",
+        "role": "大學生",
+        "group": "students",
+        "concern": "課業與生活平衡",
+        "personality": "熱心、容易替別人操心",
+        "goal": "成立讓新生安心求助的同儕社群",
+        "portrait": "portrait-lin-muqing.svg",
+        "satisfaction": 78,
+        "trust": 61,
+        "stress": 37
+      },
+      {
+        "id": "chen_yian",
+        "name": "蕭述二",
+        "role": "研究生",
+        "group": "students",
+        "concern": "研究資源與空間",
+        "personality": "安靜、做事有條理",
+        "goal": "完成研究並爭取海外交流機會",
+        "portrait": "portrait-chen-yian.svg",
+        "satisfaction": 71,
+        "trust": 50,
+        "stress": 51
+      },
+      {
+        "id": "zhou_mingzhe",
+        "name": "陳土扁",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "教學與研究負荷",
+        "personality": "嚴謹、願意提攜後輩",
+        "goal": "建立跨院合作的永續研究團隊",
+        "portrait": "portrait-zhou-mingzhe.svg",
+        "satisfaction": 70,
+        "trust": 58,
+        "stress": 56
+      },
+      {
+        "id": "xu_yawen",
+        "name": "習迈乎",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "研究支持與合作",
+        "personality": "好奇、擅長傾聽",
+        "goal": "設計更多學生參與的實作課程",
+        "portrait": "portrait-xu-yawen.svg",
+        "satisfaction": 73,
+        "trust": 66,
+        "stress": 65
+      },
+      {
+        "id": "wang_sihan",
+        "name": "紅仁勳",
+        "role": "行政人員",
+        "group": "staff",
+        "concern": "行政流程與人力",
+        "personality": "細心、喜歡把事情安排妥當",
+        "goal": "讓校園行政服務更簡單又友善",
+        "portrait": "portrait-wang-sihan.svg",
+        "satisfaction": 98,
+        "trust": 61,
+        "stress": 27
+      },
+      {
+        "id": "zhang_jiahao",
+        "name": "糾結倫",
+        "role": "校園服務人員",
+        "group": "staff",
+        "concern": "服務品質與工作條件",
+        "personality": "爽朗、遇到問題就想動手處理",
+        "goal": "改善校園維護工具與安全設備",
+        "portrait": "portrait-zhang-jiahao.svg",
+        "satisfaction": 71,
+        "trust": 50,
+        "stress": 53
+      },
+      {
+        "id": "li_chengen",
+        "name": "豬哥暗",
+        "role": "通勤學生",
+        "group": "students",
+        "concern": "交通與校園安全",
+        "personality": "務實、重視時間安排",
+        "goal": "組成安全通勤倡議小組",
+        "portrait": "portrait-li-chengen.svg",
+        "satisfaction": 71,
+        "trust": 58,
+        "stress": 60
+      },
+      {
+        "id": "huang_kexin",
+        "name": "李奧納多皮卡丘",
+        "role": "國際學生",
+        "group": "students",
+        "concern": "友善環境與資訊取得",
+        "personality": "勇於嘗試、喜歡認識新朋友",
+        "goal": "籌辦讓不同文化交流的校園活動",
+        "portrait": "portrait-huang-kexin.svg",
+        "satisfaction": 74,
+        "trust": 66,
+        "stress": 69
+      }
+    ],
+    "forecast": {
+      "next_year_population": 11068,
+      "next_year_satisfaction": 79,
+      "risk": "目前趨勢穩定，可逐步擴大長期建設"
+    },
+    "practice_brief": {
+      "concern": "宿舍為甚麼要漲價?",
+      "focus_metric": "budget_remaining",
+      "focus_label": "財政健康",
+      "simulated_value": 58,
+      "indicators": [
+        "直接成效：由受影響者與執行單位共同選定一項能反映此問題的指標，例如處理時間、完成率、服務可及率或重複通報量。",
+        "公平護欄：比較相關群體取得服務的比例、等候時間或結果差距，並保護少數群體隱私。",
+        "可持續性：記錄一次性與年度經常成本、維運需求、人力負荷及資金用途限制。"
+      ],
+      "data_to_collect": "試辦前的問題基準、受影響群體的需求、現行流程與服務量，以及完整成本和可用資金限制。",
+      "steps": [
+        {
+          "title": "先確認問題與基準",
+          "description": "把「宿舍為甚麼要漲價?」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
         },
         {
           "title": "共同設計小規模試辦",
