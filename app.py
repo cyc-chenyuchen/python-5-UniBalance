@@ -953,4 +953,6 @@ def _utc_now():
 
 
 if __name__ == "__main__":
+    mode = "離線示範" if os.environ.get("DEMO_MODE") == "1" else "Gemini API"
+    print(f"啟動模式：{mode}")
     app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
