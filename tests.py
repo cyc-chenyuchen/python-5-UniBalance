@@ -1900,6 +1900,17 @@ class CampusCampaignTests(unittest.TestCase):
         page = response.get_data(as_text=True)
         self.assertEqual(page.count("<textarea"), 1)
         self.assertIn('href="/characters"'.encode("utf-8"), response.data)
+        self.assertIn('href="/guide"'.encode("utf-8"), response.data)
+
+    def test_gameplay_guide_is_available_as_a_standalone_page(self):
+        response = self.client.get("/guide")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("玩法導覽".encode("utf-8"), response.data)
+        self.assertIn("每學期做兩個決定".encode("utf-8"), response.data)
+        self.assertIn("完成十個學期".encode("utf-8"), response.data)
+        self.assertIn('href="/guide"'.encode("utf-8"), response.data)
+        self.assertIn('href="/"'.encode("utf-8"), response.data)
 
     def test_character_directory_uses_all_existing_residents(self):
         response = self.client.get("/characters")

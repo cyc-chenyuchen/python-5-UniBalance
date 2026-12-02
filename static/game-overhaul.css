@@ -558,8 +558,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .result-count { margin-left: 6px; }
 
 /* Other pages share the game archive and character-card language. */
-.records-page .page-heading, .leaderboard-page .page-heading, .collection-page .page-heading, .characters-page .page-heading { padding: clamp(20px,3vw,32px); border: 1px solid #dedace; border-radius: 20px; background: linear-gradient(110deg,#fffdf8,#eff0e7); }
-.records-page .page-heading h1, .leaderboard-page .page-heading h1, .collection-page .page-heading h1, .characters-page .page-heading h1 { font-size: clamp(35px,4.64vw,51px); }
+.records-page .page-heading, .leaderboard-page .page-heading, .collection-page .page-heading, .characters-page .page-heading, .guide-page .page-heading { padding: clamp(20px,3vw,32px); border: 1px solid #dedace; border-radius: 20px; background: linear-gradient(110deg,#fffdf8,#eff0e7); }
+.records-page .page-heading h1, .leaderboard-page .page-heading h1, .collection-page .page-heading h1, .characters-page .page-heading h1, .guide-page .page-heading h1 { font-size: clamp(35px,4.64vw,51px); }
+.guide-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.guide-step-card { display: grid; grid-template-columns: 44px minmax(0,1fr); align-content: start; gap: 16px; border-color: #dedace; background: linear-gradient(145deg,#fffdf8,#f7f5ed); }
+.guide-step-number { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #d5cfbd; border-radius: 14px 14px 14px 4px; background: #edece2; color: #56614f; font-size: 17px; font-weight: 850; }
+.guide-step-card .game-kicker { margin-bottom: 5px; color: #858274; }
+.guide-step-card h2, .guide-metrics h2 { margin-bottom: 8px; font-size: 23px; }
+.guide-step-card p:last-child, .guide-metrics > div > p:last-child { margin-bottom: 0; color: #777a70; font-size: 16px; }
+.guide-metrics { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 25px; margin-top: 16px; border-color: #dedace; background: #fffdf8; }
+.guide-metrics > div > .game-kicker { margin-bottom: 5px; color: #858274; }
+.guide-metric-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 0; }
+.guide-metric-list > div { padding: 12px 14px; border: 1px solid #e5e1d6; border-radius: 12px; background: #faf9f4; }
+.guide-metric-list dt { margin-bottom: 3px; color: #56614f; font-size: 16px; font-weight: 800; }
+.guide-metric-list dd { margin: 0; color: #777a70; font-size: 15px; }
+.guide-disclaimer { margin-top: 16px; border-color: #dfcfad; background: #f8f2e5; }
+.guide-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 22px; }
 .archive-summary { border-color: #dedace; border-radius: 12px; background: #fffdf8; }
 .record-card { border-color: #dedace; background: linear-gradient(150deg,#fffdf8,#f7f5ed); }
 .record-type { padding: 5px 8px; border-radius: 99px; background: #e9ebdf; color: #5b684f; }
@@ -630,6 +644,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .site-main { width: min(100% - 30px, 720px); padding-top: 20px; }
   .site-header { padding: 10px 15px; }
   .site-nav a { flex: 0 0 auto; padding: 7px 9px; font-size: 15px; }
+  .guide-steps, .guide-metrics { grid-template-columns: minmax(0,1fr); }
+  .guide-metrics { gap: 15px; }
   .game-lobby-hero { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 28px 23px 65px; border-radius: 22px; }
   .lobby-copy { max-width: none; }
   .lobby-copy h1 { font-size: clamp(57px,15.08vw,86px); }
@@ -729,6 +745,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .brand-mark { width: 36px; height: 36px; }
   .demo-badge { padding: 5px 7px; font-size: 15px; }
   .site-nav a { padding: 6px 7px; font-size: 15px; }
+  .guide-step-card { grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding: 17px; }
+  .guide-step-number { width: 35px; height: 35px; }
+  .guide-metric-list { grid-template-columns: minmax(0,1fr); }
+  .guide-actions > * { flex: 1 1 100%; }
   .lobby-copy h1 { font-size: 57px; }
   .lobby-actions > * { flex: 1 1 100%; }
   .lobby-submit-row button { width: 100%; }

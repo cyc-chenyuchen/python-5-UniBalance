@@ -166,6 +166,11 @@ def characters():
     return render_template("characters.html", characters=RESIDENTS)
 
 
+@app.route("/guide")
+def guide():
+    return render_template("guide.html")
+
+
 @app.route("/interview/start", methods=["POST"])
 def interview_start():
     proposal = request.form.get("proposal", "").strip()
