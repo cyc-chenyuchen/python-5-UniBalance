@@ -6,6 +6,10 @@
 
 設定 `GEMINI_API_KEY` 與 `GEMINI_MODEL` 並關閉 `DEMO_MODE` 後，方案與校園事件由 Gemini API 依玩家問題、校務狀態、人物主線及歷次決策動態產生，並為選項提供延遲效果；事件以每批 2 個生成，避免每學期都呼叫 API。主要模型持續回覆 HTTP 503，或逾時／連線失敗且重試耗盡時，會依序嘗試最多兩個不同的備援模型；每個備援最多重試一次，回應逾時為 60 秒，預設模型為 `gemini-3.5-flash-lite`、`gemini-3.6-flash`。可用 `GEMINI_FALLBACK_MODELS`（逗號分隔）指定，舊設定 `GEMINI_FALLBACK_MODEL` 仍可指定單一備援，設為空值可停用備援。`DEMO_MODE=1` 時使用同樣支援多種事件、人物主線與延遲效果的離線示範內容，不會呼叫 Gemini。
 
+遊戲進度會存入本機 SQLite，重新啟動程式後可從同一個瀏覽器工作階段繼續；預設檔案為 `data/game-state.sqlite3`，可用 `UNIBALANCE_GAME_DB` 指定其他位置。最多保留最近 20 個流程狀態。舊版三回合路由僅為舊連結與歷史紀錄相容而保留，首頁的主要流程仍是五年校務經營。
+
+本機啟動預設不開啟 Flask 除錯模式。如需本機除錯，可在啟動前設定 `FLASK_DEBUG=1`；公開部署不可啟用除錯模式，並應設定強隨機 `FLASK_SECRET_KEY`。
+
 執行測試：
 
 ```powershell

@@ -416,9 +416,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .development-choice-copy .development-level { color: #68745a; font-weight: 750; }
 .development-effects { display: flex; flex-wrap: wrap; gap: 4px; }
 .development-effects small { padding: 3px 5px; border-radius: 6px; background: #f1f0e8; color: #717365; font-size: 15px; }
+.decision-budget-preview { margin: 18px 0 0; padding: 12px 14px; border: 1px solid #d5dacb; border-radius: 12px; background: #f3f5ed; color: #43533c; font-weight: 700; }
+.decision-budget-preview[data-over-budget="true"] { border-color: #e4c8a4; background: #fff8e9; color: #745a2e; }
 .decision-submit-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 19px; padding-top: 16px; border-top: 1px solid #e3e0d5; }
 .decision-submit-bar p { max-width: 620px; margin: 0; font-size: 15px; }
 .decision-submit-bar button { min-height: 48px; flex: 0 0 auto; padding-inline: 20px; }
+.decision-submit-bar button:disabled { cursor: not-allowed; opacity: .58; }
 .game-decision-form.is-submitting .campaign-option.is-selected { transform: scale(.99); }
 
 .campaign-world-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr); gap: 13px; }

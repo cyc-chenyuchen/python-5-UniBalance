@@ -887,7 +887,7 @@ def available_developments(state):
             continue
         if item.get("policy") and state["policies"].get(item["policy"], 0) >= item.get("max_level", 3):
             continue
-        if item["cost"] > state["treasury"]:
+        if item["cost"] - item.get("treasury_gain", 0) > state["treasury"]:
             continue
         option = dict(item)
         option["effects"] = dict(item["effects"])
@@ -986,7 +986,9 @@ def validate_campaign_choice(state, action_id, development_id):
     net_cost = action["cost"] + development["cost"] - development.get("treasury_gain", 0)
     if net_cost > state["treasury"]:
         raise InsufficientFundsError(
-            "校務基金不足以支應這組決策；請改選較低成本的回應或財政措施。"
+            f"本回合決策組合淨成本為 {net_cost} 點，目前基金為 "
+            f"{state['treasury']} 點，超出 {net_cost - state['treasury']} 點。"
+            "請調整所選回應或校務措施；本局不會因此結束。"
         )
     return action, development
 

@@ -26,7 +26,6 @@ from campus_simulation import (
     make_campaign_record,
     new_campaign,
     next_story_arc_context,
-    refresh_campaign_metrics,
     resident_profiles,
     story_arc_for_seed,
     validate_campaign_choice,
@@ -34,10 +33,14 @@ from campus_simulation import (
 from simulation import apply_effects, calculate_total_score, make_comment
 from storage import (
     clear_records,
+    delete_game_state,
     delete_record,
+    GAME_STATE_DB,
+    load_game_state,
     load_menu,
     load_records,
     record_archive_key,
+    save_game_state,
     save_record,
 )
 
@@ -45,6 +48,9 @@ from storage import (
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", "development-only-key")
 app.config["JSON_AS_ASCII"] = False
+app.config["GAME_STATE_DB"] = os.environ.get(
+    "UNIBALANCE_GAME_DB", str(GAME_STATE_DB)
+)
 
 
 GAMES = {}
@@ -73,7 +79,20 @@ def _get_game():
     flow_id = session.get("flow_id")
     if not flow_id:
         return None
-    return GAMES.get(flow_id)
+    game = GAMES.get(flow_id)
+    if game is None:
+        game = load_game_state(flow_id, app.config["GAME_STATE_DB"])
+        if game is not None:
+            GAMES[flow_id] = game
+    return game
+
+
+@app.after_request
+def persist_active_game(response):
+    flow_id = session.get("flow_id")
+    if flow_id and flow_id in GAMES:
+        save_game_state(flow_id, GAMES[flow_id], app.config["GAME_STATE_DB"])
+    return response
 
 
 def _round_context(game):
@@ -574,6 +593,7 @@ def reset():
     flow_id = session.pop("flow_id", None)
     if flow_id:
         GAMES.pop(flow_id, None)
+        delete_game_state(flow_id, app.config["GAME_STATE_DB"])
     session.pop("recent_record_id", None)
     return redirect("/")
 
@@ -738,6 +758,7 @@ def campus():
     if campaign["finished"]:
         return redirect("/campus/result")
     context = campaign_context(campaign)
+    context["decision_retry"] = campaign.pop("decision_retry", {})
     context["metric_labels"] = load_menu()["metric_labels"]
     return render_template("campus.html", **context)
 
@@ -770,12 +791,14 @@ def _process_campaign_decision(game, action_id, development_id):
         action, development = validate_campaign_choice(
             campaign, action_id, development_id
         )
-    except InsufficientFundsError:
-        campaign["finished"] = True
-        campaign["failure_reason"] = "insufficient_funds"
-        refresh_campaign_metrics(campaign)
+    except InsufficientFundsError as error:
         game.pop("pending_decision", None)
-        return _finish_campaign(game)
+        campaign["decision_retry"] = {
+            "action_id": action_id,
+            "development_id": development_id,
+        }
+        flash(str(error), "warning")
+        return redirect("/campus")
     except ValueError as error:
         return render_template(
             "error.html", title="經營決策格式錯誤", message=str(error)
@@ -925,4 +948,4 @@ def _utc_now():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

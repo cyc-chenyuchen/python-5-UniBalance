@@ -632,7 +632,12 @@ class OfflineDemoTests(unittest.TestCase):
     def setUp(self):
         self.records_file = Path(__file__).resolve().parent / "data" / "records.json"
         self.original_records = self.records_file.read_bytes()
+        self.state_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.state_directory.cleanup)
         app.config["TESTING"] = True
+        app.config["GAME_STATE_DB"] = str(
+            Path(self.state_directory.name) / "game-state.sqlite3"
+        )
         self.client = app.test_client()
         with self.client.session_transaction() as session:
             session.clear()
@@ -1377,7 +1382,12 @@ class CampaignAiGenerationTests(unittest.TestCase):
 
 class CampusCampaignTests(unittest.TestCase):
     def setUp(self):
+        self.state_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.state_directory.cleanup)
         app.config["TESTING"] = True
+        app.config["GAME_STATE_DB"] = str(
+            Path(self.state_directory.name) / "game-state.sqlite3"
+        )
         self.client = app.test_client()
         with self.client.session_transaction() as session:
             session.clear()
@@ -1452,10 +1462,37 @@ class CampusCampaignTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertIn("平均資源存量", page)
         self.assertIn("平均滿意度／信任度／壓力值", page)
+        self.assertIn("data-decision-budget-preview", page)
+        self.assertIn("data-current-treasury=", page)
         self.assertIn('class="interactive-campus-map"', page)
         self.assertIn('data-facility-id="library"', page)
         self.assertIn('data-facility-level="2"', page)
         self.assertLess(page.index('class="campus-map-card game-panel"'), page.index('class="event-command game-panel"'))
+
+    def test_active_campaign_is_restored_after_game_cache_is_cleared(self):
+        campaign = self._new_test_campaign()
+        flow_id = "campus-persistent-state-test"
+        GAMES[flow_id] = {"campaign": campaign}
+        self.addCleanup(GAMES.pop, flow_id, None)
+        with self.client.session_transaction() as session:
+            session["flow_id"] = flow_id
+
+        response = self.client.get("/campus")
+        self.assertEqual(response.status_code, 200)
+        GAMES.pop(flow_id)
+
+        resumed_client = app.test_client()
+        with resumed_client.session_transaction() as session:
+            session["flow_id"] = flow_id
+        response = resumed_client.get("/campus")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(flow_id, GAMES)
+        self.assertEqual(GAMES[flow_id]["campaign"]["treasury"], campaign["treasury"])
+        self.assertEqual(
+            GAMES[flow_id]["campaign"]["current_event"]["event"],
+            campaign["current_event"]["event"],
+        )
 
     def test_campaign_result_shows_final_average_values(self):
         campaign = self._new_test_campaign()
@@ -1568,16 +1605,13 @@ class CampusCampaignTests(unittest.TestCase):
         records_response = self.client.get("/records")
         self.assertIn("提早結束 · 公平性歸零".encode("utf-8"), records_response.data)
 
-    def test_insufficient_funds_finishes_campaign_and_saves_failure_result(self):
-        records_file = Path(__file__).resolve().parent / "data" / "records.json"
-        original_records = records_file.read_bytes()
-        self.addCleanup(records_file.write_bytes, original_records)
-
+    def test_overbudget_decision_keeps_campaign_open_and_explains_cost(self):
         campaign = self._new_test_campaign()
         campaign["treasury"] = 148
+        refresh_campaign_metrics(campaign)
         action = campaign["current_event"]["actions"][0]
         action["cost"] = 40
-        flow_id = "campus-insufficient-funds-failure-test"
+        flow_id = "campus-overbudget-decision-test"
         GAMES[flow_id] = {"campaign": campaign}
         self.addCleanup(GAMES.pop, flow_id, None)
         with self.client.session_transaction() as session:
@@ -1593,23 +1627,38 @@ class CampusCampaignTests(unittest.TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn("校務基金告急：本局提前休會".encode("utf-8"), response.data)
         self.assertIn(
-            "您目前擁有的校務基金不足以支付本回合所選的決策組合".encode("utf-8"),
+            "本回合決策組合淨成本為 185 點，目前基金為 148 點，超出 37 點".encode("utf-8"),
             response.data,
         )
-        self.assertNotIn("經營決策格式錯誤".encode("utf-8"), response.data)
-        self.assertTrue(campaign["finished"])
+        self.assertIn("本局不會因此結束".encode("utf-8"), response.data)
+        self.assertIn("data-decision-budget-preview".encode("utf-8"), response.data)
+        self.assertNotIn("校務基金告急：本局提前休會".encode("utf-8"), response.data)
+        self.assertFalse(campaign["finished"])
         self.assertEqual(campaign["turn"], 0)
         self.assertEqual(campaign["metrics"]["budget_remaining"], 12)
-        record = GAMES[flow_id]["result"]
-        self.assertTrue(record["failed"])
-        self.assertEqual(record["failure_reason"], "insufficient_funds")
-        self.assertEqual(record["final_metrics"]["budget_remaining"], 12)
-        self.assertEqual(record["treasury"], 148)
-        self.assertIn(record["record_id"], {item["record_id"] for item in load_records()})
-        records_response = self.client.get("/records")
-        self.assertIn("提早結束 · 校務基金不足".encode("utf-8"), records_response.data)
+        self.assertEqual(campaign["treasury"], 148)
+        self.assertNotIn("result", GAMES[flow_id])
+        page = response.get_data(as_text=True)
+        self.assertRegex(
+            page,
+            rf'name="action_id" value="{action["action_id"]}"[^>]*checked',
+        )
+        self.assertRegex(
+            page,
+            r'name="development_id" value="library"[^>]*checked',
+        )
+
+        response = self.client.post(
+            "/campus/choose",
+            data={
+                "action_id": action["action_id"],
+                "development_id": "training",
+            },
+            follow_redirects=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(campaign["turn"], 1)
 
     def test_real_world_brief_keeps_weakest_simulated_metric_as_a_discussion_signal(self):
         campaign = self._new_test_campaign()
@@ -2246,6 +2295,12 @@ class CampusCampaignTests(unittest.TestCase):
         self.assertEqual(options["research_partnership"]["semester_income"], 5)
         self.assertEqual(options["extension_program"]["semester_income"], 6)
 
+        campaign["treasury"] = 10
+        self.assertIn(
+            "matching_fund",
+            {item["id"] for item in available_developments(campaign)},
+        )
+
         campaign["policies"]["matching_fund"] = 2
         campaign["policies"]["research_partnership"] = 1
         campaign["policies"]["extension_program"] = 2
@@ -2371,7 +2426,7 @@ class CampusCampaignTests(unittest.TestCase):
         campaign["treasury"] = 0
         action = campaign["current_event"]["actions"][0]
         action["cost"] = 40
-        with self.assertRaisesRegex(ValueError, "校務基金不足"):
+        with self.assertRaisesRegex(ValueError, "超出 8 點"):
             advance_campaign(campaign, action["action_id"], "austerity")
         self.assertEqual(campaign["turn"], 0)
 

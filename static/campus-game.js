@@ -47,12 +47,47 @@
     });
   }
 
+  function updateDecisionBudgetPreview() {
+    const form = document.querySelector(".game-decision-form");
+    const preview = form?.querySelector("[data-decision-budget-preview]");
+    if (!form || !preview) return;
+
+    const action = form.querySelector('input[name="action_id"]:checked');
+    const development = form.querySelector('input[name="development_id"]:checked');
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (!action || !development) {
+      preview.textContent = "選擇一項事件回應和一項校務措施後，會顯示組合淨成本；不含學期營運結算。";
+      if (submitButton) submitButton.disabled = false;
+      return;
+    }
+
+    const treasury = Number(form.dataset.currentTreasury);
+    const netCost = Number(action.dataset.decisionCost)
+      + Number(development.dataset.decisionCost)
+      - Number(development.dataset.treasuryGain);
+    if (netCost > treasury) {
+      preview.textContent = `本回合決策組合淨成本 ${netCost} 點，超出目前基金 ${treasury} 點（差 ${netCost - treasury} 點）。請更換選擇；本局不會因此結束。`;
+      preview.dataset.overBudget = "true";
+      if (submitButton) submitButton.disabled = true;
+      return;
+    }
+
+    const remaining = treasury - netCost;
+    preview.textContent = netCost >= 0
+      ? `本回合決策組合淨成本 ${netCost} 點，執行後基金預估 ${remaining} 點；不含學期營運收入與支出。`
+      : `本回合決策組合淨挹注 ${Math.abs(netCost)} 點，執行後基金預估 ${remaining} 點；不含學期營運收入與支出。`;
+    delete preview.dataset.overBudget;
+    if (submitButton) submitButton.disabled = false;
+  }
+
   document.addEventListener("change", (event) => {
     if (!(event.target instanceof HTMLInputElement) || event.target.type !== "radio") return;
     selectCard(event.target);
+    updateDecisionBudgetPreview();
   });
 
   document.querySelectorAll('.campaign-option input[type="radio"]:checked').forEach(selectCard);
+  updateDecisionBudgetPreview();
 
   function getSnapshot() {
     const campaign = document.querySelector(".campaign-play");

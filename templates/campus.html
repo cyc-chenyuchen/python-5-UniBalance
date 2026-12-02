@@ -136,13 +136,13 @@
     </aside>
     {% endif %}
 
-    <form action="/campus/choose" method="post" class="campaign-form game-decision-form" data-game-submit data-pending-message="正在結算本學期決策並更新校園，請稍候。">
+    <form action="/campus/choose" method="post" class="campaign-form game-decision-form" data-current-treasury="{{ treasury }}" data-game-submit data-pending-message="正在結算本學期決策並更新校園，請稍候。">
       <fieldset class="decision-fieldset">
         <legend><span class="decision-step">01</span><span><strong>回應校園事件</strong><small>選擇一項角色回應 · 即時與延遲效果均依後端結算</small></span></legend>
         <div class="campaign-options event-choice-grid">
           {% for action in event.actions %}
           <label class="campaign-option action-choice-card">
-            <input type="radio" name="action_id" value="{{ action.action_id }}" required>
+            <input type="radio" name="action_id" value="{{ action.action_id }}" data-decision-cost="{{ action.cost }}" {% if decision_retry.action_id == action.action_id %}checked{% endif %} required>
             <span class="choice-number">{{ "%02d"|format(loop.index) }}</span>
             <span class="choice-copy">
               <strong>{{ action.text }}</strong>
@@ -173,7 +173,7 @@
           <div class="development-choice-grid">
             {% for item in category_developments %}
             <label class="campaign-option development-choice-card">
-              <input type="radio" name="development_id" value="{{ item.id }}" required>
+              <input type="radio" name="development_id" value="{{ item.id }}" data-decision-cost="{{ item.cost }}" data-treasury-gain="{{ item.get('treasury_gain', 0) }}" {% if decision_retry.development_id == item.id %}checked{% endif %} required>
               <span class="development-choice-copy">
                 <span class="development-card-top"><em>{{ item.category }}</em><strong>基金 −{{ item.cost }}{% if item.get("treasury_gain") %} · 回收 +{{ item.treasury_gain }} · 措施淨 {{ "%+d"|format(item.treasury_gain - item.cost) }}{% endif %}</strong></span>
                 <strong>{{ item.title }}</strong>
@@ -204,8 +204,9 @@
         {% endfor %}
       </fieldset>
 
+      <p class="decision-budget-preview" data-decision-budget-preview role="status" aria-live="polite">選擇一項事件回應和一項校務措施後，會顯示組合淨成本；不含學期營運結算。</p>
       <div class="decision-submit-bar">
-        <p>每學期需同時選擇一項事件回應與一項校務措施；基金不足時請考慮財政措施。</p>
+        <p>每學期需同時選擇一項事件回應與一項校務措施；超出基金時可調整選擇，不會因此結束本局。</p>
         <button type="submit">執行本學期決策 <span aria-hidden="true">→</span></button>
       </div>
       <p class="submit-status" data-submit-status role="status" hidden></p>
