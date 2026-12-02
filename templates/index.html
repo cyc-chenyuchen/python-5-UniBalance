@@ -1,5 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
+<dialog class="guide-welcome-dialog" data-guide-welcome aria-labelledby="guide-welcome-title" aria-describedby="guide-welcome-description">
+  <div class="guide-welcome-content">
+    <span class="guide-welcome-mark" aria-hidden="true">UB</span>
+    <p class="game-kicker">WELCOME TO UNIBALANCE</p>
+    <h2 id="guide-welcome-title">想先了解玩法嗎？</h2>
+    <p id="guide-welcome-description">花一分鐘看看怎麼開始、每學期如何做決策；之後也能從主選單再次開啟導覽。</p>
+    <div class="guide-welcome-actions">
+      <a class="button" href="/guide" data-guide-welcome-link autofocus>查看玩法導覽 <span aria-hidden="true">→</span></a>
+      <button class="button button-secondary" type="button" data-guide-welcome-start>直接開始遊戲</button>
+    </div>
+  </div>
+</dialog>
+
 <section class="game-lobby-hero" aria-labelledby="lobby-title">
   <div class="lobby-copy">
     <p class="game-kicker">CAMPUS MANAGEMENT SIMULATION</p>

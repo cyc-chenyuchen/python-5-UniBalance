@@ -1901,6 +1901,8 @@ class CampusCampaignTests(unittest.TestCase):
         self.assertEqual(page.count("<textarea"), 1)
         self.assertIn('href="/characters"'.encode("utf-8"), response.data)
         self.assertIn('href="/guide"'.encode("utf-8"), response.data)
+        self.assertIn('data-guide-welcome'.encode("utf-8"), response.data)
+        self.assertIn('data-guide-welcome-start'.encode("utf-8"), response.data)
 
     def test_gameplay_guide_is_available_as_a_standalone_page(self):
         response = self.client.get("/guide")

@@ -26,6 +26,42 @@
     root.querySelectorAll("[data-count-up]").forEach(animateCounter);
   }
 
+  function initializeGuideWelcome() {
+    const dialog = document.querySelector("[data-guide-welcome]");
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    const storageKey = "unibalance-guide-welcome-seen";
+    try {
+      if (window.sessionStorage.getItem(storageKey) === "1") return;
+    } catch (error) {
+      console.warn("Could not read the guide welcome state.", error);
+    }
+
+    const markAsSeen = () => {
+      try {
+        window.sessionStorage.setItem(storageKey, "1");
+      } catch (error) {
+        console.warn("Could not save the guide welcome state.", error);
+      }
+    };
+
+    dialog.addEventListener("close", markAsSeen, { once: true });
+    dialog.querySelector("[data-guide-welcome-link]")?.addEventListener("click", () => {
+      markAsSeen();
+      dialog.close();
+    });
+    dialog.querySelector("[data-guide-welcome-start]")?.addEventListener("click", () => {
+      markAsSeen();
+      dialog.close();
+      document.querySelector("#new-campaign")?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+      document.querySelector("#proposal")?.focus({ preventScroll: true });
+    });
+
+    dialog.showModal();
+  }
+
   function mapState(value) {
     if (value < 50) return ["attention", "需要關注"];
     if (value < 75) return ["steady", "穩定推進"];
@@ -266,4 +302,5 @@
 
   initializeCounters();
   updateCampusMap();
+  initializeGuideWelcome();
 })();
