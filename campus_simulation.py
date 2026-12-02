@@ -518,7 +518,7 @@ def _bounded(value, minimum=0, maximum=100):
     return max(minimum, min(maximum, int(round(value))))
 
 
-def _refresh_metrics(state):
+def refresh_campaign_metrics(state):
     satisfaction_values = [resident["satisfaction"] for resident in state["residents"]]
     state["metrics"]["satisfaction"] = _bounded(
         sum(satisfaction_values) / len(satisfaction_values)
@@ -871,7 +871,7 @@ def new_campaign(
         else:
             state["metrics"][name] = _bounded(state["metrics"][name] + effect)
     state["current_event"] = _materialize_event(state, event_deck[0], 0)
-    _refresh_metrics(state)
+    refresh_campaign_metrics(state)
     state["initial_metrics"] = dict(state["metrics"])
     _award_available_titles(state)
     return state
@@ -1213,12 +1213,12 @@ def advance_campaign(state, action_id, development_id, next_events=None):
             state["treasury"] + revenue + investment_income - 58 - maintenance,
         ),
     )
-    _refresh_metrics(state)
+    refresh_campaign_metrics(state)
     state["turn"] += 1
     settled_consequences = _settle_delayed_consequences(
         state, final=state["turn"] >= TOTAL_TURNS
     )
-    _refresh_metrics(state)
+    refresh_campaign_metrics(state)
     year = (state["turn"] - 1) // SEMESTERS_PER_YEAR + 1
     annual_challenge = None
     challenge_reward = 0
@@ -1235,7 +1235,7 @@ def advance_campaign(state, action_id, development_id, next_events=None):
         if challenge["completed"]:
             challenge_reward = challenge["reward"]
             state["treasury"] = min(2000, state["treasury"] + challenge_reward)
-            _refresh_metrics(state)
+            refresh_campaign_metrics(state)
         state["yearly"].append({
             "year": year,
             "satisfaction": state["metrics"]["satisfaction"],

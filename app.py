@@ -26,6 +26,7 @@ from campus_simulation import (
     make_campaign_record,
     new_campaign,
     next_story_arc_context,
+    refresh_campaign_metrics,
     resident_profiles,
     story_arc_for_seed,
     validate_campaign_choice,
@@ -772,6 +773,7 @@ def _process_campaign_decision(game, action_id, development_id):
     except InsufficientFundsError:
         campaign["finished"] = True
         campaign["failure_reason"] = "insufficient_funds"
+        refresh_campaign_metrics(campaign)
         game.pop("pending_decision", None)
         return _finish_campaign(game)
     except ValueError as error:

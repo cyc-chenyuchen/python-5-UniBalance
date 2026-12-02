@@ -1498,7 +1498,6 @@ class CampusCampaignTests(unittest.TestCase):
 
         campaign = self._new_test_campaign()
         campaign["treasury"] = 0
-        campaign["metrics"]["budget_remaining"] = 0
         action = campaign["current_event"]["actions"][0]
         action["cost"] = 40
         flow_id = "campus-insufficient-funds-failure-test"
@@ -1521,9 +1520,11 @@ class CampusCampaignTests(unittest.TestCase):
         self.assertNotIn("經營決策格式錯誤".encode("utf-8"), response.data)
         self.assertTrue(campaign["finished"])
         self.assertEqual(campaign["turn"], 0)
+        self.assertEqual(campaign["metrics"]["budget_remaining"], 0)
         record = GAMES[flow_id]["result"]
         self.assertTrue(record["failed"])
         self.assertEqual(record["failure_reason"], "insufficient_funds")
+        self.assertEqual(record["final_metrics"]["budget_remaining"], 0)
         self.assertIn(record["record_id"], {item["record_id"] for item in load_records()})
         records_response = self.client.get("/records")
         self.assertIn("提早結束 · 校務基金不足".encode("utf-8"), records_response.data)
