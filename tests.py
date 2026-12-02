@@ -1574,7 +1574,7 @@ class CampusCampaignTests(unittest.TestCase):
         self.addCleanup(records_file.write_bytes, original_records)
 
         campaign = self._new_test_campaign()
-        campaign["treasury"] = 0
+        campaign["treasury"] = 148
         action = campaign["current_event"]["actions"][0]
         action["cost"] = 40
         flow_id = "campus-insufficient-funds-failure-test"
@@ -1587,21 +1587,26 @@ class CampusCampaignTests(unittest.TestCase):
             "/campus/choose",
             data={
                 "action_id": action["action_id"],
-                "development_id": "austerity",
+                "development_id": "library",
             },
             follow_redirects=True,
         )
 
         self.assertEqual(response.status_code, 200)
         self.assertIn("校務基金告急：本局提前休會".encode("utf-8"), response.data)
+        self.assertIn(
+            "您目前擁有的校務基金不足以支付本回合所選的決策組合".encode("utf-8"),
+            response.data,
+        )
         self.assertNotIn("經營決策格式錯誤".encode("utf-8"), response.data)
         self.assertTrue(campaign["finished"])
         self.assertEqual(campaign["turn"], 0)
-        self.assertEqual(campaign["metrics"]["budget_remaining"], 0)
+        self.assertEqual(campaign["metrics"]["budget_remaining"], 12)
         record = GAMES[flow_id]["result"]
         self.assertTrue(record["failed"])
         self.assertEqual(record["failure_reason"], "insufficient_funds")
-        self.assertEqual(record["final_metrics"]["budget_remaining"], 0)
+        self.assertEqual(record["final_metrics"]["budget_remaining"], 12)
+        self.assertEqual(record["treasury"], 148)
         self.assertIn(record["record_id"], {item["record_id"] for item in load_records()})
         records_response = self.client.get("/records")
         self.assertIn("提早結束 · 校務基金不足".encode("utf-8"), records_response.data)
