@@ -1,73 +1,5 @@
 [
   {
-    "record_id": "16b0981ab0309d5f48aa02dccb8aaef4",
-    "created_at": "2026-11-24T08:38:29.422306+00:00",
-    "scenario_id": "campus_custom",
-    "scenario_title": "校園午晚餐人潮擁擠改善計畫",
-    "proposal": "中午及晚餐時段路上人潮擁擠",
-    "plan_id": "plan_2",
-    "plan_title": "主幹道交通管制與接駁方案",
-    "plan_strategy": "人車分流與電動接駁",
-    "plan_description": "在尖峰時段限制校園主幹道車輛通行，並加開校內電動接駁車。",
-    "plan_reason": "可減少行人與車輛交織，確保移動安全並提升通行效率。",
-    "plan_effects": {
-      "budget_remaining": -18,
-      "problem_improvement": 18,
-      "satisfaction": 8,
-      "fairness": 5
-    },
-    "initial_metrics": {
-      "budget_remaining": 75,
-      "problem_improvement": 75,
-      "satisfaction": 75,
-      "fairness": 75
-    },
-    "final_metrics": {
-      "budget_remaining": 49,
-      "problem_improvement": 100,
-      "satisfaction": 88,
-      "fairness": 83
-    },
-    "metric_labels": {
-      "budget_remaining": "剩餘預算",
-      "problem_improvement": "問題改善",
-      "satisfaction": "學生滿意度",
-      "fairness": "公平性"
-    },
-    "actions": [
-      {
-        "round": 1,
-        "event": "第一回合：午餐時段餐廳周邊湧現大量排隊人潮，造成通行困難。",
-        "action_index": 1,
-        "action_id": "r1_a2",
-        "action_text": "設置臨時遮陽棚與取餐窗口加快出餐速度。",
-        "action_effects": {
-          "budget_remaining": -5,
-          "problem_improvement": 7,
-          "satisfaction": 3,
-          "fairness": 2
-        }
-      },
-      {
-        "round": 2,
-        "event": "第二回合：校園主要幹道因下課時間人車爭道，交通狀況險象環生。",
-        "action_index": 0,
-        "action_id": "r2_a1",
-        "action_text": "於主要路口設置臨時交通號誌與警示標語。",
-        "action_effects": {
-          "budget_remaining": -3,
-          "problem_improvement": 5,
-          "satisfaction": 2,
-          "fairness": 1
-        }
-      }
-    ],
-    "total_score": 80,
-    "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
-    "review": "本次採用「主幹道交通管制與接駁方案」。在「第二回合：校園主要幹道因下課時間人車爭道，交通狀況險象環生。」中，玩家選擇了「於主要路口設置臨時交通號誌與警示標語。」；完成模擬後，問題改善為 100，總分為 80 分。",
-    "review_note": "回顧焦點由 AI 選擇，回顧文字由本機已存紀錄整理。"
-  },
-  {
     "record_id": "b42e77f87d03c2d99f14c5f0d3aee2bb",
     "created_at": "2026-11-24T08:58:08.095796+00:00",
     "scenario_id": "campus_custom",
@@ -11835,6 +11767,902 @@
         {
           "title": "先確認問題與基準",
           "description": "把「宿舍為甚麼要漲價?」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
+        },
+        {
+          "title": "共同設計小規模試辦",
+          "description": "邀請受影響的學生、教職員及執行單位共同定義方案，指定校內負責單位、所需人力、經費與試辦範圍。"
+        },
+        {
+          "title": "檢視結果再決定是否擴大",
+          "description": "用相同口徑比較試辦前後與不同群體的結果；預先設定改善目標及不利影響的停止條件，再決定擴大、修正或停止。"
+        }
+      ],
+      "guardrails": [
+        "遊戲中最低的模擬指標只用來提出討論問題，不能直接當作現實校園的優先順序。",
+        "模擬分數是遊戲假設，不是本校的實際基準或效果預測。",
+        "以彙整資料評估差異，遵循校內研究倫理與個資規範，避免蒐集不必要的敏感資料。",
+        "試辦需同時檢查服務品質、群體差距、工作負荷及完整生命週期成本。"
+      ]
+    }
+  },
+  {
+    "record_id": "b59bd8815d421660ef00a54b53168983",
+    "created_at": "2026-12-02T10:56:00.868529+00:00",
+    "scenario_id": "campus_decade",
+    "scenario_title": "學餐延期開幕因應方案",
+    "proposal": "學餐延期開幕",
+    "plan_title": "發放餐券與設置臨時攤位",
+    "plan_strategy": "補助餐費與引進外部餐車",
+    "plan_description": "由學校編列預算發放過渡期餐券，並於校內廣場引進熱門餐車，解決燃眉之急。",
+    "plan_reason": "能最直接緩解學生用餐不便，維持短期內的高滿意度。",
+    "plan_effects": {
+      "budget_remaining": -15,
+      "problem_improvement": 12,
+      "satisfaction": 8,
+      "fairness": 5
+    },
+    "initial_metrics": {
+      "budget_remaining": 62,
+      "problem_improvement": 62,
+      "satisfaction": 81,
+      "fairness": 68
+    },
+    "final_metrics": {
+      "budget_remaining": 2,
+      "problem_improvement": 100,
+      "satisfaction": 85,
+      "fairness": 84
+    },
+    "metric_labels": {
+      "budget_remaining": "財政健康",
+      "problem_improvement": "問題改善",
+      "satisfaction": "教職員生滿意度",
+      "fairness": "公平性"
+    },
+    "total_score": 63,
+    "comment": "五年校務仍有改善空間，可優先補足低分指標並維持教職員生參與。",
+    "years": 5,
+    "campus_profile": {
+      "id": "research_hub",
+      "name": "研究重鎮",
+      "description": "研究量能與教職員規模較大；能源消耗和教學負荷是隱憂。",
+      "treasury_delta": 80,
+      "population_delta": {
+        "students": -300,
+        "faculty": 100,
+        "staff": 20
+      },
+      "resource_delta": {
+        "energy": -8,
+        "water": 0,
+        "staffing": 3
+      },
+      "metric_delta": {
+        "problem_improvement": 5,
+        "satisfaction": -2
+      },
+      "resident_delta": {
+        "faculty": {
+          "stress": 6
+        }
+      }
+    },
+    "story_arc": {
+      "id": "story_wang_sihan",
+      "title": "紅仁勳的三學期支線",
+      "resident_id": "wang_sihan",
+      "resident_name": "紅仁勳",
+      "resident_role": "行政人員",
+      "group": "staff",
+      "concern": "行政流程與人力",
+      "goal": "讓校園行政服務更簡單又友善",
+      "stage": 3,
+      "next_stage": 0,
+      "support_score": 0,
+      "ending": "stalled",
+      "ending_text": "紅仁勳的「讓校園行政服務更簡單又友善」暫時卡關；進度進入「待跨單位會議確認」狀態。",
+      "last_beat": "第 3 幕完成：紅仁勳的「讓校園行政服務更簡單又友善」暫時卡關；進度進入「待跨單位會議確認」狀態。"
+    },
+    "history": [
+      {
+        "year": 1,
+        "semester": 1,
+        "event": "學餐延期開幕造成第一餐廳內部裝修停擺，學生與教職員面臨用餐選擇短缺與腹地擁擠的問題。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 46,
+        "resident_stress": 35,
+        "response": "投入55萬經費加急趕工並增設臨時餐車區",
+        "follow_up": "能有效緩解學餐延期開幕帶來的用餐危機，但需注意後續維護成本。",
+        "delayed_effects": {
+          "problem_improvement": 7,
+          "fairness": 4,
+          "treasury": -30
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：流程繞到有點觸爛，但先把求助窗口和處理時間講清楚。 有建設，才有建樹。",
+        "settled_consequences": [],
+        "development": "增建宿舍與公共生活空間",
+        "category": "建設",
+        "benefit": "居住容量增加，學生生活滿意度改善",
+        "cause": "這項決策使問題改善 +9、滿意度 +4、公平性 +3",
+        "next_event": "行政人員紅仁勳面對學餐延期開幕帶來的龐大廠商協調與退費行政流程，深感人力吃緊與程序繁瑣。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "增建宿舍與公共生活空間使居住容量增加，學生生活滿意度改善；這項決策使問題改善 +9、滿意度 +4、公平性 +3，接續浮現「行政人員紅仁勳面對學餐延期開幕帶來的龐大廠商協調與退費行政流程，深感人力吃緊與程序繁瑣。」；選擇後續回響：能有效緩解學餐延期開幕帶來的用餐危機，但需注意後續維護成本。",
+        "metrics": {
+          "budget_remaining": 44,
+          "problem_improvement": 72,
+          "satisfaction": 82,
+          "fairness": 72
+        }
+      },
+      {
+        "year": 1,
+        "semester": 2,
+        "event": "行政人員紅仁勳面對學餐延期開幕帶來的龐大廠商協調與退費行政流程，深感人力吃緊與程序繁瑣。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 46,
+        "resident_stress": 36,
+        "response": "調派其他處室人力成立學餐危機應變小組",
+        "follow_up": "有助於分擔行政壓力，讓學餐延期開幕的後續處理更有條理。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 2,
+          "treasury": -10
+        },
+        "story_beat": {
+          "stage": 1,
+          "support_change": 8,
+          "message": "第 1 幕完成：紅仁勳願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：角色成長中，這次不是只解鎖「已讀」成就。 有建設，才有建樹。",
+        "settled_consequences": [
+          {
+            "origin_event": "學餐延期開幕造成第一餐廳內部裝修停擺，學生與教職員面臨用餐選擇短缺與腹地擁擠的問題。",
+            "resident": "蕭述一",
+            "description": "能有效緩解學餐延期開幕帶來的用餐危機，但需注意後續維護成本。",
+            "effects": {
+              "problem_improvement": 7,
+              "fairness": 4,
+              "treasury": -30
+            }
+          }
+        ],
+        "development": "設置健康支持與諮詢中心",
+        "category": "建設",
+        "benefit": "身心支持服務與校園韌性提升",
+        "cause": "這項決策使問題改善 +6、滿意度 +3、公平性 +2",
+        "next_event": "行政人員紅仁勳針對學餐延期開幕衍生的龐大退費與合約變更，推動了第二階段的跨部門行政優化流程，但部分老舊系統與紙本公文讓她感到CPU燒掉。",
+        "annual_challenge": "安心學期",
+        "challenge_completed": false,
+        "challenge_reward": 0,
+        "butterfly": "設置健康支持與諮詢中心使身心支持服務與校園韌性提升；這項決策使問題改善 +6、滿意度 +3、公平性 +2，接續浮現「行政人員紅仁勳針對學餐延期開幕衍生的龐大退費與合約變更，推動了第二階段的跨部門行政優化流程，但部分老舊系統與紙本公文讓她感到CPU燒掉。」；選擇後續回響：有助於分擔行政壓力，讓學餐延期開幕的後續處理更有條理。；第 1 幕完成：紅仁勳願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。；年度挑戰「安心學期」未完成；「學餐延期開幕造成第一餐廳內部裝修停擺，學生與教職員面臨用餐選擇短缺與腹地擁擠的問題。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 30,
+          "problem_improvement": 87,
+          "satisfaction": 82,
+          "fairness": 80
+        }
+      },
+      {
+        "year": 2,
+        "semester": 1,
+        "event": "行政人員紅仁勳針對學餐延期開幕衍生的龐大退費與合約變更，推動了第二階段的跨部門行政優化流程，但部分老舊系統與紙本公文讓她感到CPU燒掉。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 44,
+        "resident_stress": 39,
+        "response": "僅由各單位手動處理退費與紙本公文，維持現狀",
+        "follow_up": "行政效率停滯，將使學餐延期開幕的善後工作持續拖延。",
+        "delayed_effects": {
+          "problem_improvement": -2,
+          "fairness": -2,
+          "treasury": -5
+        },
+        "story_beat": {
+          "stage": 2,
+          "support_change": -6,
+          "message": "第 2 幕完成：試辦結果讓紅仁勳的目標有了新方向。進度條終於動了，先別急著截圖慶祝。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：主線進度條動了，角色目標沒有繼續在待辦清單裡吃灰。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "行政人員紅仁勳面對學餐延期開幕帶來的龐大廠商協調與退費行政流程，深感人力吃緊與程序繁瑣。",
+            "resident": "紅仁勳",
+            "description": "有助於分擔行政壓力，讓學餐延期開幕的後續處理更有條理。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 2,
+              "treasury": -10
+            }
+          }
+        ],
+        "development": "建立研究合作與技轉服務",
+        "category": "財政",
+        "benefit": "投入研究支援與技轉量能，逐學期增加少量間接成本回收",
+        "cause": "這項決策使問題改善 +2、滿意度 -2、公平性 -1",
+        "next_event": "行政人員紅仁勳在推動學餐延期開幕後續補償方案時，進入了第三階段的跨單位協商總結，並舉辦公聽會與師生面對面溝通。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "建立研究合作與技轉服務使投入研究支援與技轉量能，逐學期增加少量間接成本回收；這項決策使問題改善 +2、滿意度 -2、公平性 -1，接續浮現「行政人員紅仁勳在推動學餐延期開幕後續補償方案時，進入了第三階段的跨單位協商總結，並舉辦公聽會與師生面對面溝通。」；選擇後續回響：行政效率停滯，將使學餐延期開幕的善後工作持續拖延。；第 2 幕完成：試辦結果讓紅仁勳的目標有了新方向。進度條終於動了，先別急著截圖慶祝。；「行政人員紅仁勳面對學餐延期開幕帶來的龐大廠商協調與退費行政流程，深感人力吃緊與程序繁瑣。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 28,
+          "problem_improvement": 95,
+          "satisfaction": 82,
+          "fairness": 82
+        }
+      },
+      {
+        "year": 2,
+        "semester": 2,
+        "event": "行政人員紅仁勳在推動學餐延期開幕後續補償方案時，進入了第三階段的跨單位協商總結，並舉辦公聽會與師生面對面溝通。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 43,
+        "resident_stress": 43,
+        "response": "採重點補助少數受影響最深的學生與攤商，節省經費",
+        "follow_up": "能節省經費，但未能全面照顧所有因學餐延期開幕受影響的族群。",
+        "delayed_effects": {
+          "problem_improvement": 3,
+          "fairness": -3,
+          "treasury": -10
+        },
+        "story_beat": {
+          "stage": 3,
+          "support_change": -2,
+          "message": "第 3 幕完成：紅仁勳的「讓校園行政服務更簡單又友善」暫時卡關；進度進入「待跨單位會議確認」狀態。",
+          "ending": "stalled"
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：角色成長中，這次不是只解鎖「已讀」成就。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "行政人員紅仁勳針對學餐延期開幕衍生的龐大退費與合約變更，推動了第二階段的跨部門行政優化流程，但部分老舊系統與紙本公文讓她感到CPU燒掉。",
+            "resident": "紅仁勳",
+            "description": "行政效率停滯，將使學餐延期開幕的善後工作持續拖延。",
+            "effects": {
+              "problem_improvement": -2,
+              "fairness": -2,
+              "treasury": -5
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +4、滿意度 +1、公平性 -2",
+        "next_event": "學餐延期開幕引發的合約善後進入尾聲，但部分攤商對於補償金分配比例不滿，在行政大樓外聚集抗議，要求公開透明的審查流程。",
+        "annual_challenge": "財政韌性",
+        "challenge_completed": false,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +4、滿意度 +1、公平性 -2，接續浮現「學餐延期開幕引發的合約善後進入尾聲，但部分攤商對於補償金分配比例不滿，在行政大樓外聚集抗議，要求公開透明的審查流程。」；選擇後續回響：能節省經費，但未能全面照顧所有因學餐延期開幕受影響的族群。；第 3 幕完成：紅仁勳的「讓校園行政服務更簡單又友善」暫時卡關；進度進入「待跨單位會議確認」狀態。；年度挑戰「財政韌性」未完成；「行政人員紅仁勳針對學餐延期開幕衍生的龐大退費與合約變更，推動了第二階段的跨部門行政優化流程，但部分老舊系統與紙本公文讓她感到CPU燒掉。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 30,
+          "problem_improvement": 98,
+          "satisfaction": 82,
+          "fairness": 79
+        }
+      },
+      {
+        "year": 3,
+        "semester": 1,
+        "event": "學餐延期開幕引發的合約善後進入尾聲，但部分攤商對於補償金分配比例不滿，在行政大樓外聚集抗議，要求公開透明的審查流程。",
+        "resident": "紅仁勳",
+        "role": "行政人員",
+        "resident_trust": 44,
+        "resident_stress": 46,
+        "response": "發放基本慰問金並由法務協助調解",
+        "follow_up": "爭議暫時獲得平息，但部分攤商仍認為補助不足。",
+        "delayed_effects": {
+          "problem_improvement": 2,
+          "fairness": -1,
+          "treasury": -20
+        },
+        "story_beat": null,
+        "event_rule_result": "止損未達門檻：問題改善額外 -2，焦點角色壓力 +2。",
+        "campus_reaction": "校園匿名板熱帖：通知都擠在同一週，我真的會謝；先排出優先順序再加新任務。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "行政人員紅仁勳在推動學餐延期開幕後續補償方案時，進入了第三階段的跨單位協商總結，並舉辦公聽會與師生面對面溝通。",
+            "resident": "紅仁勳",
+            "description": "能節省經費，但未能全面照顧所有因學餐延期開幕受影響的族群。",
+            "effects": {
+              "problem_improvement": 3,
+              "fairness": -3,
+              "treasury": -10
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +4、滿意度 +1、公平性 +0",
+        "next_event": "因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +4、滿意度 +1、公平性 +0，接續浮現「因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。」；選擇後續回響：爭議暫時獲得平息，但部分攤商仍認為補助不足。；「行政人員紅仁勳在推動學餐延期開幕後續補償方案時，進入了第三階段的跨單位協商總結，並舉辦公聽會與師生面對面溝通。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 30,
+          "problem_improvement": 100,
+          "satisfaction": 82,
+          "fairness": 77
+        }
+      },
+      {
+        "year": 3,
+        "semester": 2,
+        "event": "因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 47,
+        "resident_stress": 34,
+        "response": "發放餐券讓學生改至遠距餐廳用餐",
+        "follow_up": "短期內提供替代方案，但遠距通勤仍增加學生時間成本。",
+        "delayed_effects": {
+          "problem_improvement": 2,
+          "fairness": 1,
+          "treasury": -12
+        },
+        "story_beat": null,
+        "event_rule_result": "機會稍縱即逝：本次未達紅利條件。",
+        "campus_reaction": "校園匿名板熱帖：基金與機會的相遇，至少有留下會議紀錄。 資源省著用，耐心不用省著給。",
+        "settled_consequences": [
+          {
+            "origin_event": "學餐延期開幕引發的合約善後進入尾聲，但部分攤商對於補償金分配比例不滿，在行政大樓外聚集抗議，要求公開透明的審查流程。",
+            "resident": "紅仁勳",
+            "description": "爭議暫時獲得平息，但部分攤商仍認為補助不足。",
+            "effects": {
+              "problem_improvement": 2,
+              "fairness": -1,
+              "treasury": -20
+            }
+          }
+        ],
+        "development": "培訓校園服務與支援人力",
+        "category": "資源",
+        "benefit": "服務量能提升，教職員生等待時間縮短",
+        "cause": "這項決策使問題改善 +3、滿意度 +1、公平性 +1",
+        "next_event": "因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。",
+        "annual_challenge": "永續校園",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "培訓校園服務與支援人力使服務量能提升，教職員生等待時間縮短；這項決策使問題改善 +3、滿意度 +1、公平性 +1，接續浮現「因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。」；選擇後續回響：短期內提供替代方案，但遠距通勤仍增加學生時間成本。；年度挑戰「永續校園」完成，獲得 30 點基金獎勵；「學餐延期開幕引發的合約善後進入尾聲，但部分攤商對於補償金分配比例不滿，在行政大樓外聚集抗議，要求公開透明的審查流程。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 27,
+          "problem_improvement": 100,
+          "satisfaction": 83,
+          "fairness": 78
+        }
+      },
+      {
+        "year": 4,
+        "semester": 1,
+        "event": "因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 51,
+        "resident_stress": 31,
+        "response": "斥資建置臨時雨棚與排水系統並增設室內用餐區",
+        "follow_up": "徹底改善臨時餐車區的排水與座位問題，讓學生在學餐完工前有穩定用餐環境。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 3,
+          "treasury": -40
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：消防栓今天有出場，還好不是只負責背景。 財政有節，校務不劫。",
+        "settled_consequences": [
+          {
+            "origin_event": "因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。",
+            "resident": "蕭述一",
+            "description": "短期內提供替代方案，但遠距通勤仍增加學生時間成本。",
+            "effects": {
+              "problem_improvement": 2,
+              "fairness": 1,
+              "treasury": -12
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +8、滿意度 +4、公平性 +3",
+        "next_event": "隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算；這項決策使問題改善 +8、滿意度 +4、公平性 +3，接續浮現「隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。」；選擇後續回響：徹底改善臨時餐車區的排水與座位問題，讓學生在學餐完工前有穩定用餐環境。；「因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 25,
+          "problem_improvement": 100,
+          "satisfaction": 84,
+          "fairness": 83
+        }
+      },
+      {
+        "year": 4,
+        "semester": 2,
+        "event": "隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 49,
+        "resident_stress": 48,
+        "response": "採購部分新設備但要求現有人力彈性調配加班",
+        "follow_up": "平衡了部分設備需求，但可能增加員工短期工作壓力。",
+        "delayed_effects": {
+          "problem_improvement": 2,
+          "fairness": -1,
+          "treasury": -15
+        },
+        "story_beat": null,
+        "event_rule_result": "協商失衡：焦點角色信任額外 -2。",
+        "campus_reaction": "校園匿名板熱帖：協商桌上沒有秒讀不回，已經是一種進展。 節能節水，水到渠成。",
+        "settled_consequences": [
+          {
+            "origin_event": "因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。",
+            "resident": "蕭述一",
+            "description": "徹底改善臨時餐車區的排水與座位問題，讓學生在學餐完工前有穩定用餐環境。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 3,
+              "treasury": -40
+            }
+          }
+        ],
+        "development": "培訓校園服務與支援人力",
+        "category": "資源",
+        "benefit": "服務量能提升，教職員生等待時間縮短",
+        "cause": "這項決策使問題改善 +3、滿意度 +1、公平性 -1",
+        "next_event": "隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。",
+        "annual_challenge": "校園升級",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "培訓校園服務與支援人力使服務量能提升，教職員生等待時間縮短；這項決策使問題改善 +3、滿意度 +1、公平性 -1，接續浮現「隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。」；選擇後續回響：平衡了部分設備需求，但可能增加員工短期工作壓力。；年度挑戰「校園升級」完成，獲得 30 點基金獎勵；「因學餐延期開幕而長期依賴臨時餐車區的學生，面臨近期豪雨導致餐車區積水與用餐座位不足的突發意外。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 20,
+          "problem_improvement": 100,
+          "satisfaction": 84,
+          "fairness": 86
+        }
+      },
+      {
+        "year": 5,
+        "semester": 1,
+        "event": "隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 48,
+        "resident_stress": 50,
+        "response": "採購部分新設備但要求現有人力彈性調配加班",
+        "follow_up": "平衡了部分設備需求，但可能增加員工短期工作壓力。",
+        "delayed_effects": {
+          "problem_improvement": 2,
+          "fairness": -1,
+          "treasury": -15
+        },
+        "story_beat": null,
+        "event_rule_result": "協商失衡：焦點角色信任額外 -2。",
+        "campus_reaction": "校園匿名板熱帖：協商桌上沒有秒讀不回，已經是一種進展。 資源省著用，耐心不用省著給。",
+        "settled_consequences": [
+          {
+            "origin_event": "隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。",
+            "resident": "糾結倫",
+            "description": "平衡了部分設備需求，但可能增加員工短期工作壓力。",
+            "effects": {
+              "problem_improvement": 2,
+              "fairness": -1,
+              "treasury": -15
+            }
+          }
+        ],
+        "development": "培訓校園服務與支援人力",
+        "category": "資源",
+        "benefit": "服務量能提升，教職員生等待時間縮短",
+        "cause": "這項決策使問題改善 +3、滿意度 +1、公平性 -1",
+        "next_event": "學餐延期開幕期間，因臨時餐車區電線老舊發生局部跳電意外，影響周邊攤商與學生的日常供餐流程。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "培訓校園服務與支援人力使服務量能提升，教職員生等待時間縮短；這項決策使問題改善 +3、滿意度 +1、公平性 -1，接續浮現「學餐延期開幕期間，因臨時餐車區電線老舊發生局部跳電意外，影響周邊攤商與學生的日常供餐流程。」；選擇後續回響：平衡了部分設備需求，但可能增加員工短期工作壓力。；「隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 14,
+          "problem_improvement": 100,
+          "satisfaction": 85,
+          "fairness": 85
+        }
+      },
+      {
+        "year": 5,
+        "semester": 2,
+        "event": "學餐延期開幕期間，因臨時餐車區電線老舊發生局部跳電意外，影響周邊攤商與學生的日常供餐流程。",
+        "resident": "豬哥暗",
+        "role": "通勤學生",
+        "resident_trust": 58,
+        "resident_stress": 59,
+        "response": "僅修復受損線路並發放短期餐飲折價券補貼",
+        "follow_up": "暫時緩解跳電影響，但老舊管線仍有潛在風險。",
+        "delayed_effects": {
+          "problem_improvement": 2,
+          "fairness": -1,
+          "treasury": -15
+        },
+        "story_beat": null,
+        "event_rule_result": "止損未達門檻：問題改善額外 -2，焦點角色壓力 +2。",
+        "campus_reaction": "校園匿名板熱帖：校務群組的驚嘆號依然很忙，但至少有了處理方向。 有建設，才有建樹。",
+        "settled_consequences": [
+          {
+            "origin_event": "隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。",
+            "resident": "糾結倫",
+            "description": "平衡了部分設備需求，但可能增加員工短期工作壓力。",
+            "effects": {
+              "problem_improvement": 2,
+              "fairness": -1,
+              "treasury": -15
+            }
+          },
+          {
+            "origin_event": "學餐延期開幕期間，因臨時餐車區電線老舊發生局部跳電意外，影響周邊攤商與學生的日常供餐流程。",
+            "resident": "豬哥暗",
+            "description": "暫時緩解跳電影響，但老舊管線仍有潛在風險。",
+            "effects": {
+              "problem_improvement": 2,
+              "fairness": -1,
+              "treasury": -15
+            }
+          }
+        ],
+        "development": "設置健康支持與諮詢中心",
+        "category": "建設",
+        "benefit": "身心支持服務與校園韌性提升",
+        "cause": "這項決策使問題改善 +3、滿意度 +1、公平性 -1",
+        "next_event": "5年校務成果已完成",
+        "annual_challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "設置健康支持與諮詢中心使身心支持服務與校園韌性提升，五年改革進入成果盤點；選擇後續回響：暫時緩解跳電影響，但老舊管線仍有潛在風險。；年度挑戰「問題突破」完成，獲得 30 點基金獎勵；「隨著學餐延期開幕與臨時餐車區的動線調整告一段落，校園服務人員糾結倫針對長期維護與安全設備提出優化提案，希望能與校方進一步協商。」的後續影響已結算；「學餐延期開幕期間，因臨時餐車區電線老舊發生局部跳電意外，影響周邊攤商與學生的日常供餐流程。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 2,
+          "problem_improvement": 100,
+          "satisfaction": 85,
+          "fairness": 84
+        }
+      }
+    ],
+    "yearly": [
+      {
+        "year": 1,
+        "satisfaction": 82,
+        "population": 10018,
+        "treasury": 361,
+        "score": 61,
+        "challenge": "安心學期",
+        "challenge_completed": false,
+        "challenge_reward": 0
+      },
+      {
+        "year": 2,
+        "satisfaction": 82,
+        "population": 10116,
+        "treasury": 356,
+        "score": 63,
+        "challenge": "財政韌性",
+        "challenge_completed": false,
+        "challenge_reward": 0
+      },
+      {
+        "year": 3,
+        "satisfaction": 83,
+        "population": 10214,
+        "treasury": 321,
+        "score": 63,
+        "challenge": "永續校園",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 4,
+        "satisfaction": 84,
+        "population": 10312,
+        "treasury": 239,
+        "score": 64,
+        "challenge": "校園升級",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 5,
+        "satisfaction": 85,
+        "population": 10410,
+        "treasury": 30,
+        "score": 63,
+        "challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      }
+    ],
+    "challenges": [
+      {
+        "id": "healthy_semester",
+        "title": "安心學期",
+        "description": "本年度結束時教職員生平均壓力不高於 52。",
+        "rule": "stress",
+        "year": 1,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "fiscal_resilience",
+        "title": "財政韌性",
+        "description": "本年度結束時校務基金至少保有 500 點。",
+        "rule": "treasury",
+        "year": 2,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "green_campus",
+        "title": "永續校園",
+        "description": "本年度結束時平均資源存量達到 60。",
+        "rule": "resources",
+        "year": 3,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "campus_builder",
+        "title": "校園升級",
+        "description": "至少完成一項校園建設。",
+        "rule": "buildings",
+        "year": 4,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "solve_root_cause",
+        "title": "問題突破",
+        "description": "本年度結束時問題改善度達到 60。",
+        "rule": "problem",
+        "year": 5,
+        "completed": true,
+        "reward": 30
+      }
+    ],
+    "titles": [
+      {
+        "id": "campus_favorite",
+        "name": "人氣校長",
+        "icon": "💖",
+        "description": "教職員生滿意度達到 78。",
+        "earned_turn": 0
+      },
+      {
+        "id": "fiscal_guardian",
+        "name": "財政守門員",
+        "icon": "🪙",
+        "description": "校務基金維持在 700 點以上。",
+        "earned_turn": 0
+      },
+      {
+        "id": "equity_champion",
+        "name": "公平推手",
+        "icon": "⚖️",
+        "description": "公平性達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "problem_solver",
+        "name": "問題終結者",
+        "icon": "🧩",
+        "description": "問題改善度達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "green_guardian",
+        "name": "永續守護者",
+        "icon": "🌿",
+        "description": "平均資源存量達到 70。",
+        "earned_turn": 8
+      },
+      {
+        "id": "staffing_coordinator",
+        "name": "人力調度師",
+        "icon": "🧑‍🤝‍🧑",
+        "description": "人力存量達到 80。",
+        "earned_turn": 8
+      },
+      {
+        "id": "master_builder",
+        "name": "空間築夢家",
+        "icon": "🏗️",
+        "description": "累計完成三項校園建設。",
+        "earned_turn": 10
+      },
+      {
+        "id": "challenge_collector",
+        "name": "挑戰收藏家",
+        "icon": "🧭",
+        "description": "完成至少三項年度挑戰。",
+        "earned_turn": 10
+      }
+    ],
+    "averages": {
+      "resource_stock": 74.7,
+      "satisfaction": 85.1,
+      "trust": 55.1,
+      "stress": 53.9
+    },
+    "population": {
+      "students": 9100,
+      "faculty": 880,
+      "staff": 430
+    },
+    "resources": {
+      "energy": 59,
+      "water": 71,
+      "staffing": 94
+    },
+    "buildings": {
+      "library": 0,
+      "housing": 1,
+      "wellbeing": 2
+    },
+    "building_labels": {
+      "library": "學習空間",
+      "housing": "宿舍",
+      "wellbeing": "健康支持中心"
+    },
+    "policies": {
+      "research_partnership": 1,
+      "training": 3
+    },
+    "policy_labels": {
+      "scholarships": "助學支持",
+      "workload": "簡政減負",
+      "accessibility": "無障礙與多語服務",
+      "conservation": "節能節水",
+      "training": "服務人力培訓",
+      "matching_fund": "校友與企業配捐",
+      "research_partnership": "研究合作與技轉",
+      "extension_program": "推廣教育與場地合作"
+    },
+    "treasury": 30,
+    "residents": [
+      {
+        "id": "lin_muqing",
+        "name": "蕭述一",
+        "role": "大學生",
+        "group": "students",
+        "concern": "課業與生活平衡",
+        "personality": "熱心、容易替別人操心",
+        "goal": "成立讓新生安心求助的同儕社群",
+        "portrait": "portrait-lin-muqing.svg",
+        "satisfaction": 89,
+        "trust": 51,
+        "stress": 31
+      },
+      {
+        "id": "chen_yian",
+        "name": "蕭述二",
+        "role": "研究生",
+        "group": "students",
+        "concern": "研究資源與空間",
+        "personality": "安靜、做事有條理",
+        "goal": "完成研究並爭取海外交流機會",
+        "portrait": "portrait-chen-yian.svg",
+        "satisfaction": 84,
+        "trust": 50,
+        "stress": 47
+      },
+      {
+        "id": "zhou_mingzhe",
+        "name": "陳土扁",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "教學與研究負荷",
+        "personality": "嚴謹、願意提攜後輩",
+        "goal": "建立跨院合作的永續研究團隊",
+        "portrait": "portrait-zhou-mingzhe.svg",
+        "satisfaction": 82,
+        "trust": 58,
+        "stress": 62
+      },
+      {
+        "id": "xu_yawen",
+        "name": "習迈乎",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "研究支持與合作",
+        "personality": "好奇、擅長傾聽",
+        "goal": "設計更多學生參與的實作課程",
+        "portrait": "portrait-xu-yawen.svg",
+        "satisfaction": 85,
+        "trust": 66,
+        "stress": 71
+      },
+      {
+        "id": "wang_sihan",
+        "name": "紅仁勳",
+        "role": "行政人員",
+        "group": "staff",
+        "concern": "行政流程與人力",
+        "personality": "細心、喜歡把事情安排妥當",
+        "goal": "讓校園行政服務更簡單又友善",
+        "portrait": "portrait-wang-sihan.svg",
+        "satisfaction": 91,
+        "trust": 44,
+        "stress": 46
+      },
+      {
+        "id": "zhang_jiahao",
+        "name": "糾結倫",
+        "role": "校園服務人員",
+        "group": "staff",
+        "concern": "服務品質與工作條件",
+        "personality": "爽朗、遇到問題就想動手處理",
+        "goal": "改善校園維護工具與安全設備",
+        "portrait": "portrait-zhang-jiahao.svg",
+        "satisfaction": 78,
+        "trust": 48,
+        "stress": 50
+      },
+      {
+        "id": "li_chengen",
+        "name": "豬哥暗",
+        "role": "通勤學生",
+        "group": "students",
+        "concern": "交通與校園安全",
+        "personality": "務實、重視時間安排",
+        "goal": "組成安全通勤倡議小組",
+        "portrait": "portrait-li-chengen.svg",
+        "satisfaction": 85,
+        "trust": 58,
+        "stress": 59
+      },
+      {
+        "id": "huang_kexin",
+        "name": "李奧納多皮卡丘",
+        "role": "國際學生",
+        "group": "students",
+        "concern": "友善環境與資訊取得",
+        "personality": "勇於嘗試、喜歡認識新朋友",
+        "goal": "籌辦讓不同文化交流的校園活動",
+        "portrait": "portrait-huang-kexin.svg",
+        "satisfaction": 87,
+        "trust": 66,
+        "stress": 65
+      }
+    ],
+    "forecast": {
+      "next_year_population": 10508,
+      "next_year_satisfaction": 88,
+      "risk": "財政與資源緩衝偏低，建議先投資韌性"
+    },
+    "practice_brief": {
+      "concern": "學餐延期開幕",
+      "focus_metric": "budget_remaining",
+      "focus_label": "財政健康",
+      "simulated_value": 2,
+      "indicators": [
+        "直接成效：由受影響者與執行單位共同選定一項能反映此問題的指標，例如處理時間、完成率、服務可及率或重複通報量。",
+        "公平護欄：比較相關群體取得服務的比例、等候時間或結果差距，並保護少數群體隱私。",
+        "可持續性：記錄一次性與年度經常成本、維運需求、人力負荷及資金用途限制。"
+      ],
+      "data_to_collect": "試辦前的問題基準、受影響群體的需求、現行流程與服務量，以及完整成本和可用資金限制。",
+      "steps": [
+        {
+          "title": "先確認問題與基準",
+          "description": "把「學餐延期開幕」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
         },
         {
           "title": "共同設計小規模試辦",
