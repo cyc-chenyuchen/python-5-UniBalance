@@ -221,6 +221,12 @@ FINANCIAL_POLICY_INCOME = {
     "research_partnership": 5,
     "extension_program": 6,
 }
+
+
+class InsufficientFundsError(ValueError):
+    pass
+
+
 BUILDING_LABELS = {"library": "學習空間", "housing": "宿舍", "wellbeing": "健康支持中心"}
 POLICY_LABELS = {
     "scholarships": "助學支持",
@@ -842,6 +848,7 @@ def new_campaign(
         "yearly": [],
         "finished": False,
         "failure_metric": None,
+        "failure_reason": None,
         "campus_profile": campus_profile,
         "story_arc": story_arc_for_seed(seed),
         "pending_consequences": [],
@@ -975,7 +982,9 @@ def validate_campaign_choice(state, action_id, development_id):
         raise ValueError("請選擇可負擔的建設、政策或資源方案。")
     net_cost = action["cost"] + development["cost"] - development.get("treasury_gain", 0)
     if net_cost > state["treasury"]:
-        raise ValueError("校務基金不足以支應這組決策；請改選較低成本的回應或財政措施。")
+        raise InsufficientFundsError(
+            "校務基金不足以支應這組決策；請改選較低成本的回應或財政措施。"
+        )
     return action, development
 
 
@@ -1418,7 +1427,16 @@ def calculate_campaign_score(state):
 
 def make_campaign_record(state):
     score = calculate_campaign_score(state)
-    failed = bool(state.get("failure_metric"))
+    failure_reason = state.get("failure_reason")
+    failed = bool(state.get("failure_metric") or failure_reason)
+    if failure_reason == "insufficient_funds":
+        comment = "校務基金不足以支應本回合決策，本局提前結束；請從決策年表尋找下一次翻盤線索。"
+    elif failed:
+        comment = "校園核心指標歸零，本局提前結束；請從決策年表尋找下一次翻盤線索。"
+    elif score >= 70:
+        comment = "五年校務兼顧了教職員生需求、財政韌性與長期發展。"
+    else:
+        comment = "五年校務仍有改善空間，可優先補足低分指標並維持教職員生參與。"
     return {
         "record_id": secrets.token_hex(16),
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -1441,12 +1459,8 @@ def make_campaign_record(state):
         "total_score": score,
         "failed": failed,
         "failure_metric": state.get("failure_metric"),
-        "comment": (
-            "校園核心指標歸零，本局提前結束；請從決策年表尋找下一次翻盤線索。"
-            if failed else
-            "五年校務兼顧了教職員生需求、財政韌性與長期發展。"
-            if score >= 70 else "五年校務仍有改善空間，可優先補足低分指標並維持教職員生參與。"
-        ),
+        "failure_reason": failure_reason,
+        "comment": comment,
         "years": YEARS,
         "campus_profile": state["campus_profile"],
         "story_arc": state["story_arc"],

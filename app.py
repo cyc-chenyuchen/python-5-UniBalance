@@ -11,6 +11,7 @@ from ai_service import (
     recommend_campaign_plans,
 )
 from campus_simulation import (
+    InsufficientFundsError,
     RESIDENTS,
     SEMESTERS_PER_YEAR,
     TITLE_CATALOG,
@@ -754,12 +755,25 @@ def campus_choose():
     )
 
 
+def _finish_campaign(game):
+    record = make_campaign_record(game["campaign"])
+    game["result"] = record
+    save_record(record)
+    session["recent_record_id"] = record["record_id"]
+    return redirect("/campus/result")
+
+
 def _process_campaign_decision(game, action_id, development_id):
     campaign = game["campaign"]
     try:
         action, development = validate_campaign_choice(
             campaign, action_id, development_id
         )
+    except InsufficientFundsError:
+        campaign["finished"] = True
+        campaign["failure_reason"] = "insufficient_funds"
+        game.pop("pending_decision", None)
+        return _finish_campaign(game)
     except ValueError as error:
         return render_template(
             "error.html", title="經營決策格式錯誤", message=str(error)
@@ -834,11 +848,7 @@ def _process_campaign_decision(game, action_id, development_id):
     game.pop("pending_decision", None)
 
     if campaign["finished"]:
-        record = make_campaign_record(campaign)
-        game["result"] = record
-        save_record(record)
-        session["recent_record_id"] = record["record_id"]
-        return redirect("/campus/result")
+        return _finish_campaign(game)
     return redirect("/campus")
 
 

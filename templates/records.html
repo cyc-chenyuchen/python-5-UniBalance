@@ -27,7 +27,7 @@
           </div>
           <h2>{{ record.scenario_title or "舊版紀錄" }}</h2>
           {% if record.get("failed") %}
-          <p class="record-failure-status">提早結束 · {{ record.metric_labels.get(record.failure_metric, record.failure_metric) }}歸零</p>
+          <p class="record-failure-status">提早結束 · {% if record.get("failure_reason") == "insufficient_funds" %}校務基金不足{% else %}{{ record.metric_labels.get(record.failure_metric, record.failure_metric) }}歸零{% endif %}</p>
           {% endif %}
           {% if record.get("proposal") %}<p class="record-scenario">{{ record.proposal }}</p>{% endif %}
           <div class="record-plan"><span>採用策略</span><strong>{{ record.plan_title or "未記錄" }}</strong></div>
