@@ -23,9 +23,12 @@
         <article class="card record-card">
           <div class="record-card-top">
             <span class="record-type">{% if record.scenario_id == "campus_decade" %}五年校務任期{% else %}舊版校園任務{% endif %}</span>
-            <span class="record-score">{{ record.get("total_score") or "未記錄" }}<small>總分</small></span>
+            <span class="record-score">{% if record.get("total_score") is not none %}{{ record.total_score }}{% else %}未記錄{% endif %}<small>總分</small></span>
           </div>
           <h2>{{ record.scenario_title or "舊版紀錄" }}</h2>
+          {% if record.get("failed") %}
+          <p class="record-failure-status">提早結束 · {{ record.metric_labels.get(record.failure_metric, record.failure_metric) }}歸零</p>
+          {% endif %}
           {% if record.get("proposal") %}<p class="record-scenario">{{ record.proposal }}</p>{% endif %}
           <div class="record-plan"><span>採用策略</span><strong>{{ record.plan_title or "未記錄" }}</strong></div>
           <div class="record-meta">

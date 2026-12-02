@@ -1436,6 +1436,61 @@ class CampusCampaignTests(unittest.TestCase):
         response = self.client.get("/campus/result")
         self.assertNotIn("恭喜解鎖：會議紀錄比成果還厚".encode("utf-8"), response.data)
 
+    def test_zero_metric_ends_campaign_saves_record_and_shows_failure_result(self):
+        records_file = Path(__file__).resolve().parent / "data" / "records.json"
+        original_records = records_file.read_bytes()
+        self.addCleanup(records_file.write_bytes, original_records)
+
+        campaign = self._new_test_campaign()
+        campaign["metrics"].update({
+            "budget_remaining": 100,
+            "problem_improvement": 100,
+            "satisfaction": 100,
+            "fairness": 1,
+        })
+        campaign["treasury"] = 1200
+        campaign["resources"] = {"energy": 100, "water": 100, "staffing": 100}
+        campaign["buildings"] = {"library": 3, "housing": 3, "wellbeing": 3}
+        for resident in campaign["residents"]:
+            resident["satisfaction"] = 100
+        campaign["current_event"]["story_stage"] = 0
+        action = campaign["current_event"]["actions"][0]
+        action["effects"]["fairness"] = -100
+        action["effects"]["problem_improvement"] = 0
+        campaign["event_queue"] = [{}]
+
+        flow_id = "campus-zero-metric-failure-test"
+        GAMES[flow_id] = {"campaign": campaign}
+        self.addCleanup(GAMES.pop, flow_id, None)
+        with self.client.session_transaction() as session:
+            session["flow_id"] = flow_id
+
+        response = self.client.post(
+            "/campus/choose",
+            data={
+                "action_id": action["action_id"],
+                "development_id": "extension_program",
+            },
+            follow_redirects=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("校務模擬器緊急休會".encode("utf-8"), response.data)
+        self.assertIn("公平性".encode("utf-8"), response.data)
+        self.assertTrue(campaign["finished"])
+        self.assertEqual(campaign["failure_metric"], "fairness")
+        self.assertEqual(len(campaign["history"]), 1)
+
+        saved = next(
+            item for item in load_records()
+            if item.get("record_id") == GAMES[flow_id]["result"]["record_id"]
+        )
+        self.assertTrue(saved["failed"])
+        self.assertIn("本局提前結束", saved["comment"])
+        self.assertGreater(saved["total_score"], 70)
+        records_response = self.client.get("/records")
+        self.assertIn("提早結束 · 公平性歸零".encode("utf-8"), records_response.data)
+
     def test_real_world_brief_keeps_weakest_simulated_metric_as_a_discussion_signal(self):
         campaign = self._new_test_campaign()
         campaign["metrics"].update({

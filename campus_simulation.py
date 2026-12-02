@@ -841,6 +841,7 @@ def new_campaign(
         "history": [],
         "yearly": [],
         "finished": False,
+        "failure_metric": None,
         "campus_profile": campus_profile,
         "story_arc": story_arc_for_seed(seed),
         "pending_consequences": [],
@@ -1237,8 +1238,15 @@ def advance_campaign(state, action_id, development_id, next_events=None):
             "challenge_reward": challenge_reward,
         })
 
+    failure_metric = next(
+        (name for name, value in state["metrics"].items() if value == 0),
+        None,
+    )
     next_event = None
-    if state["turn"] >= TOTAL_TURNS:
+    if failure_metric:
+        state["finished"] = True
+        state["failure_metric"] = failure_metric
+    elif state["turn"] >= TOTAL_TURNS:
         state["finished"] = True
     else:
         if not state["event_queue"]:
@@ -1300,7 +1308,13 @@ def advance_campaign(state, action_id, development_id, next_events=None):
         "category": development["category"],
         "benefit": development["benefit"],
         "cause": action["cause"],
-        "next_event": next_event["event"] if next_event else f"{YEARS}年校務成果已完成",
+        "next_event": (
+            next_event["event"]
+            if next_event
+            else "校園指標歸零，本局提前結束"
+            if state.get("failure_metric")
+            else f"{YEARS}年校務成果已完成"
+        ),
         "annual_challenge": annual_challenge["title"] if annual_challenge else None,
         "challenge_completed": annual_challenge["completed"] if annual_challenge else None,
         "challenge_reward": challenge_reward,
@@ -1404,6 +1418,7 @@ def calculate_campaign_score(state):
 
 def make_campaign_record(state):
     score = calculate_campaign_score(state)
+    failed = bool(state.get("failure_metric"))
     return {
         "record_id": secrets.token_hex(16),
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -1424,7 +1439,11 @@ def make_campaign_record(state):
             "fairness": "公平性",
         },
         "total_score": score,
+        "failed": failed,
+        "failure_metric": state.get("failure_metric"),
         "comment": (
+            "校園核心指標歸零，本局提前結束；請從決策年表尋找下一次翻盤線索。"
+            if failed else
             "五年校務兼顧了教職員生需求、財政韌性與長期發展。"
             if score >= 70 else "五年校務仍有改善空間，可優先補足低分指標並維持教職員生參與。"
         ),

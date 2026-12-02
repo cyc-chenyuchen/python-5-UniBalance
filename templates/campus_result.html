@@ -4,25 +4,30 @@
 <div class="campaign-results">
   <section class="result-banner game-panel">
     <div class="result-banner-copy">
-      <p class="game-kicker">FIVE-YEAR TERM COMPLETE · {{ record.history|length }} SEMESTERS</p>
-      <span class="result-ribbon">校務成果結算</span>
+      <p class="game-kicker">{% if record.get("failed") %}GAME OVER · {% else %}FIVE-YEAR TERM COMPLETE · {% endif %}{{ record.history|length }} SEMESTERS</p>
+      <span class="result-ribbon">{% if record.get("failed") %}提前結束 · 最終結算{% else %}校務成果結算{% endif %}</span>
       <h1>{{ record.scenario_title }}</h1>
       <p><strong>起始議題</strong> {{ record.proposal }}</p>
       <p class="result-profile"><strong>{{ record.campus_profile.name }}</strong> · {{ record.campus_profile.description }}</p>
     </div>
     <div class="result-medal" aria-label="綜合評分 {{ record.total_score }} 分">
-      <span>任期總評</span>
+      <span>{{ "本局總評" if record.get("failed") else "任期總評" }}</span>
       <strong data-count-up="{{ record.total_score }}" data-count-start="0">{{ record.total_score }}</strong>
       <small>／ 100</small>
     </div>
     <div class="result-summary-note"><span aria-hidden="true">✦</span>{{ record.comment }}</div>
   </section>
 
-  {% if record.total_score < 70 %}
+  {% if record.get("failed") or record.total_score < 70 %}
   <section class="result-failure-callout game-panel" role="status">
     <p class="game-kicker">這局先別急著頒獎</p>
+    {% if record.get("failed") %}
+    <h2>校務模擬器緊急休會：指標歸零</h2>
+    <p>「{{ record.metric_labels.get(record.failure_metric, record.failure_metric) }}」已經歸零，校務模擬器先按下暫停鍵。恭喜解鎖「會議紀錄比成果還厚」結局——別擔心，現實校園沒有被你弄垮；下方年表就是復盤攻略。</p>
+    {% else %}
     <h2>恭喜解鎖：會議紀錄比成果還厚</h2>
     <p>本局分數還沒達標，校務指標正在排隊開檢討會。別擔心，現實校園沒有被你弄垮——這只是模擬；下方年表就是你的復盤攻略。</p>
+    {% endif %}
   </section>
   {% endif %}
 
@@ -36,7 +41,7 @@
   {% endif %}
 
   <section class="result-scoreboard game-panel">
-    <div class="game-panel-heading"><div><p class="game-kicker">FINAL CAMPUS STATUS</p><h2>五年後的校園</h2></div><span class="panel-note">模擬結算 · 非真實校務評估</span></div>
+    <div class="game-panel-heading"><div><p class="game-kicker">FINAL CAMPUS STATUS</p><h2>{{ "提前結束時的校園" if record.get("failed") else "五年後的校園" }}</h2></div><span class="panel-note">模擬結算 · 非真實校務評估</span></div>
     <div class="final-metric-grid">
       {% for name, value in record.final_metrics.items() %}
       {% set start_value = record.initial_metrics.get(name, value) %}
@@ -71,7 +76,7 @@
   </div>
 
   <section class="year-review-section game-panel">
-    <div class="game-panel-heading"><div><p class="game-kicker">YEAR-BY-YEAR</p><h2>五年任期回顧</h2></div><span class="panel-note">{{ record.yearly|length }} 次年度結算</span></div>
+    <div class="game-panel-heading"><div><p class="game-kicker">YEAR-BY-YEAR</p><h2>{{ "本局年度回顧" if record.get("failed") else "五年任期回顧" }}</h2></div><span class="panel-note">{{ record.yearly|length }} 次年度結算</span></div>
     <div class="year-review-grid">
       {% for year in record.yearly %}
       <article class="year-review-card">
@@ -142,7 +147,7 @@
   </section>
 
   <section class="game-panel chronicle-result-section">
-    <div class="game-panel-heading"><div><p class="game-kicker">YOUR DECISIONS, FIVE YEARS</p><h2>十學期決策年表</h2></div><span class="panel-note">{{ record.history|length }} 個學期</span></div>
+    <div class="game-panel-heading"><div><p class="game-kicker">YOUR DECISIONS</p><h2>{{ "本局決策年表" if record.get("failed") else "十學期決策年表" }}</h2></div><span class="panel-note">{{ record.history|length }} 個學期</span></div>
     <ol class="action-list decade-action-list game-chronicle">
       {% for item in record.history %}
       {% set butterfly = item.get("butterfly", "") %}
