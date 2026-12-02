@@ -1,167 +1,5 @@
 [
   {
-    "record_id": "9a772c10621fcd4c25e1aab2c9360cd6",
-    "created_at": "2026-11-24T13:30:58.364795+00:00",
-    "scenario_id": "campus_custom",
-    "scenario_title": "校園道路平整化改造模擬",
-    "proposal": "學校路不平整",
-    "plan_id": "plan_1",
-    "plan_title": "宿舍道路全面翻修方案",
-    "plan_strategy": "全面刨除並重新鋪設",
-    "plan_description": "將宿舍周邊坑洞道路進行全面刨除重鋪，提升行車與步行安全。",
-    "plan_reason": "徹底解決路面老舊與坑洞問題，長遠來看維護成本較低。",
-    "plan_effects": {
-      "budget_remaining": -15,
-      "problem_improvement": 18,
-      "satisfaction": 8,
-      "fairness": 5
-    },
-    "initial_metrics": {
-      "budget_remaining": 75,
-      "problem_improvement": 75,
-      "satisfaction": 75,
-      "fairness": 75
-    },
-    "final_metrics": {
-      "budget_remaining": 46,
-      "problem_improvement": 100,
-      "satisfaction": 95,
-      "fairness": 89
-    },
-    "metric_labels": {
-      "budget_remaining": "剩餘預算",
-      "problem_improvement": "問題改善",
-      "satisfaction": "學生滿意度",
-      "fairness": "公平性"
-    },
-    "actions": [
-      {
-        "round": 1,
-        "event": "施工期間部分路段需臨時封閉，引發學生通行不便。",
-        "action_index": 0,
-        "action_id": "r1_a1",
-        "action_text": "設置臨時替代道路並加派引導人員",
-        "action_effects": {
-          "budget_remaining": -3,
-          "problem_improvement": 4,
-          "satisfaction": 3,
-          "fairness": 1
-        }
-      },
-      {
-        "round": 2,
-        "event": "近期豪雨導致部分新鋪設路段出現輕微積水。",
-        "action_index": 1,
-        "action_id": "r2_a2",
-        "action_text": "增設雨水回收與導流溝渠",
-        "action_effects": {
-          "budget_remaining": -6,
-          "problem_improvement": 8,
-          "satisfaction": 4,
-          "fairness": 3
-        }
-      },
-      {
-        "round": 3,
-        "event": "工程即將完工，學生組織提出增加無障礙斜坡的建議。",
-        "action_index": 0,
-        "action_id": "r3_a1",
-        "action_text": "追加預算增設無障礙通道",
-        "action_effects": {
-          "budget_remaining": -5,
-          "problem_improvement": 7,
-          "satisfaction": 5,
-          "fairness": 5
-        }
-      }
-    ],
-    "total_score": 83,
-    "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
-    "review": "本次採用「宿舍道路全面翻修方案」。在「施工期間部分路段需臨時封閉，引發學生通行不便。」中，玩家選擇了「設置臨時替代道路並加派引導人員」；完成模擬後，剩餘預算為 46，總分為 83 分。",
-    "review_note": "回顧採用本機整理的提示；AI 回顧失敗或欄位無效。"
-  },
-  {
-    "record_id": "166f1aad348ad18e5a51540ca0b9a002",
-    "created_at": "2026-11-24T14:00:07.902672+00:00",
-    "scenario_id": "campus_custom",
-    "scenario_title": "宿舍冰箱太少改善計畫",
-    "proposal": "宿舍冰箱太少",
-    "plan_id": "plan_1",
-    "plan_title": "增設公共冰箱方案",
-    "plan_strategy": "擴充硬體設備",
-    "plan_description": "於各樓層交誼廳增設大容量公共冰箱，滿足學生冰存需求。",
-    "plan_reason": "直接解決冰箱數量不足的根本問題，提升學生滿意度。",
-    "plan_effects": {
-      "budget_remaining": -15,
-      "problem_improvement": 18,
-      "satisfaction": 8,
-      "fairness": 5
-    },
-    "initial_metrics": {
-      "budget_remaining": 75,
-      "problem_improvement": 75,
-      "satisfaction": 75,
-      "fairness": 75
-    },
-    "final_metrics": {
-      "budget_remaining": 46,
-      "problem_improvement": 100,
-      "satisfaction": 94,
-      "fairness": 89
-    },
-    "metric_labels": {
-      "budget_remaining": "剩餘預算",
-      "problem_improvement": "問題改善",
-      "satisfaction": "學生滿意度",
-      "fairness": "公平性"
-    },
-    "actions": [
-      {
-        "round": 1,
-        "event": "第一回合：評估各樓層交誼廳空間與電力負載狀況",
-        "action_index": 1,
-        "action_id": "r1_a2",
-        "action_text": "召開學生公聽會蒐集意見",
-        "action_effects": {
-          "budget_remaining": -2,
-          "problem_improvement": 4,
-          "satisfaction": 3,
-          "fairness": 2
-        }
-      },
-      {
-        "round": 2,
-        "event": "第二回合：採購並安裝冰箱於指定交誼廳",
-        "action_index": 0,
-        "action_id": "r2_a1",
-        "action_text": "統一採購節能環保冰箱",
-        "action_effects": {
-          "budget_remaining": -10,
-          "problem_improvement": 8,
-          "satisfaction": 4,
-          "fairness": 2
-        }
-      },
-      {
-        "round": 3,
-        "event": "第三回合：建立管理制度與自治幹部排班",
-        "action_index": 1,
-        "action_id": "r3_a2",
-        "action_text": "實施每週定期清空與消毒作業",
-        "action_effects": {
-          "budget_remaining": -2,
-          "problem_improvement": 5,
-          "satisfaction": 4,
-          "fairness": 5
-        }
-      }
-    ],
-    "total_score": 82,
-    "comment": "整體模擬表現佳，方案兼顧了多項校園需求，但仍需注意資源與公平性的取捨。",
-    "review": "本次採用「增設公共冰箱方案」。在「第一回合：評估各樓層交誼廳空間與電力負載狀況」中，玩家選擇了「召開學生公聽會蒐集意見」；完成模擬後，剩餘預算為 46，總分為 82 分。",
-    "review_note": "回顧採用本機整理的提示；AI 回顧失敗或欄位無效。"
-  },
-  {
     "record_id": "dc0c4f667f7373ed4800162d74d2df96",
     "created_at": "2026-11-24T14:45:12.297826+00:00",
     "scenario_id": "campus_custom",
@@ -13200,6 +13038,1053 @@
         {
           "title": "先確認問題與基準",
           "description": "把「宿舍施工時噪音影響到周遭學生」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
+        },
+        {
+          "title": "共同設計小規模試辦",
+          "description": "邀請受影響的學生、教職員及執行單位共同定義方案，指定校內負責單位、所需人力、經費與試辦範圍。"
+        },
+        {
+          "title": "檢視結果再決定是否擴大",
+          "description": "用相同口徑比較試辦前後與不同群體的結果；預先設定改善目標及不利影響的停止條件，再決定擴大、修正或停止。"
+        }
+      ],
+      "guardrails": [
+        "遊戲中最低的模擬指標只用來提出討論問題，不能直接當作現實校園的優先順序。",
+        "模擬分數是遊戲假設，不是本校的實際基準或效果預測。",
+        "以彙整資料評估差異，遵循校內研究倫理與個資規範，避免蒐集不必要的敏感資料。",
+        "試辦需同時檢查服務品質、群體差距、工作負荷及完整生命週期成本。"
+      ]
+    }
+  },
+  {
+    "record_id": "d473559398ea775515971d82663af27e",
+    "created_at": "2026-12-02T11:30:21.444352+00:00",
+    "scenario_id": "campus_decade",
+    "scenario_title": "校園道路不平整改善方案",
+    "proposal": "校園道路不平整",
+    "plan_title": "全面翻新與人本交通改造",
+    "plan_strategy": "全面刨除重鋪並規劃人行道",
+    "plan_description": "五年內分階段將全校主要車道全面刨除重鋪，並增設人車分道與無障礙坡道，提升整體通行安全。",
+    "plan_reason": "能徹底解決路面老舊與不平問題，並大幅提升校園步行環境的安全性與無障礙品質。",
+    "plan_effects": {
+      "budget_remaining": -18,
+      "problem_improvement": 20,
+      "satisfaction": 9,
+      "fairness": 5
+    },
+    "initial_metrics": {
+      "budget_remaining": 63,
+      "problem_improvement": 65,
+      "satisfaction": 82,
+      "fairness": 75
+    },
+    "final_metrics": {
+      "budget_remaining": 0,
+      "problem_improvement": 100,
+      "satisfaction": 86,
+      "fairness": 100
+    },
+    "metric_labels": {
+      "budget_remaining": "財政健康",
+      "problem_improvement": "問題改善",
+      "satisfaction": "教職員生滿意度",
+      "fairness": "公平性"
+    },
+    "total_score": 64,
+    "failed": true,
+    "failure_metric": "budget_remaining",
+    "failure_reason": null,
+    "comment": "校園核心指標歸零，本局提前結束；請從決策年表尋找下一次翻盤線索。",
+    "years": 5,
+    "campus_profile": {
+      "id": "regional_community",
+      "name": "地方共融校園",
+      "description": "校園與在地連結緊密；資源有限但社群互助基礎良好。",
+      "treasury_delta": 120,
+      "population_delta": {
+        "students": -900,
+        "faculty": 20,
+        "staff": 40
+      },
+      "resource_delta": {
+        "energy": 0,
+        "water": 5,
+        "staffing": -3
+      },
+      "metric_delta": {
+        "satisfaction": 3,
+        "fairness": 7
+      },
+      "resident_delta": {
+        "students": {
+          "trust": 4
+        }
+      }
+    },
+    "story_arc": {
+      "id": "story_zhang_jiahao",
+      "title": "糾結倫的三學期支線",
+      "resident_id": "zhang_jiahao",
+      "resident_name": "糾結倫",
+      "resident_role": "校園服務人員",
+      "group": "staff",
+      "concern": "服務品質與工作條件",
+      "goal": "改善校園維護工具與安全設備",
+      "stage": 3,
+      "next_stage": 0,
+      "support_score": 37,
+      "ending": "co_created",
+      "ending_text": "糾結倫與校方一起推進了「改善校園維護工具與安全設備」。這條支線沒有停在群組的「收到」。",
+      "last_beat": "第 3 幕完成：糾結倫與校方一起推進了「改善校園維護工具與安全設備」。這條支線沒有停在群組的「收到」。"
+    },
+    "history": [
+      {
+        "year": 1,
+        "semester": 1,
+        "event": "圖書館前斜坡與主要通學步道因長期日曬雨淋出現大面積沉陷與碎裂，多名通勤學生反映輪椅族與自行車行經該處時險象環生，直接衝擊校園無障礙通行安全。",
+        "resident": "豬哥暗",
+        "role": "通勤學生",
+        "resident_trust": 66,
+        "resident_stress": 53,
+        "response": "投入大筆預算全面刨除並重鋪圖書館前主幹道鋪面",
+        "follow_up": "徹底解決主幹道不平整問題，未來數季通行安全性大幅提升。",
+        "delayed_effects": {
+          "problem_improvement": 7,
+          "fairness": 3,
+          "treasury": -35
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：校務群組的驚嘆號依然很忙，但至少有了處理方向。 校園地圖升級，終於不是只多一個群組。",
+        "settled_consequences": [],
+        "development": "增建宿舍與公共生活空間",
+        "category": "建設",
+        "benefit": "居住容量增加，學生生活滿意度改善",
+        "cause": "這項決策使問題改善 +8、滿意度 +4、公平性 +3",
+        "next_event": "校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，亟需校方支持升級設備。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "增建宿舍與公共生活空間使居住容量增加，學生生活滿意度改善；這項決策使問題改善 +8、滿意度 +4、公平性 +3，接續浮現「校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，亟需校方支持升級設備。」；選擇後續回響：徹底解決主幹道不平整問題，未來數季通行安全性大幅提升。",
+        "metrics": {
+          "budget_remaining": 45,
+          "problem_improvement": 74,
+          "satisfaction": 83,
+          "fairness": 79
+        }
+      },
+      {
+        "year": 1,
+        "semester": 2,
+        "event": "校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，亟需校方支持升級設備。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 55,
+        "resident_stress": 43,
+        "response": "全額資助採購專業道路維護機具與安全防護設備",
+        "follow_up": "工作人員裝備升級後，後續道路修繕效率與品質將顯著提升。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 4,
+          "treasury": -25
+        },
+        "story_beat": {
+          "stage": 1,
+          "support_change": 12,
+          "message": "第 1 幕完成：糾結倫願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：群組的「收到」沒有變成大結局，支線還在更新。 校園地圖升級，終於不是只多一個群組。",
+        "settled_consequences": [
+          {
+            "origin_event": "圖書館前斜坡與主要通學步道因長期日曬雨淋出現大面積沉陷與碎裂，多名通勤學生反映輪椅族與自行車行經該處時險象環生，直接衝擊校園無障礙通行安全。",
+            "resident": "豬哥暗",
+            "description": "徹底解決主幹道不平整問題，未來數季通行安全性大幅提升。",
+            "effects": {
+              "problem_improvement": 7,
+              "fairness": 3,
+              "treasury": -35
+            }
+          }
+        ],
+        "development": "增建宿舍與公共生活空間",
+        "category": "建設",
+        "benefit": "居住容量增加，學生生活滿意度改善",
+        "cause": "這項決策使問題改善 +6、滿意度 +4、公平性 +3",
+        "next_event": "校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，隨著作業量增加，裝備老舊讓維修進度嚴重落後，亟需校方支持升級設備。",
+        "annual_challenge": "幸福校園",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "增建宿舍與公共生活空間使居住容量增加，學生生活滿意度改善；這項決策使問題改善 +6、滿意度 +4、公平性 +3，接續浮現「校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，隨著作業量增加，裝備老舊讓維修進度嚴重落後，亟需校方支持升級設備。」；選擇後續回響：工作人員裝備升級後，後續道路修繕效率與品質將顯著提升。；第 1 幕完成：糾結倫願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。；年度挑戰「幸福校園」完成，獲得 30 點基金獎勵；「圖書館前斜坡與主要通學步道因長期日曬雨淋出現大面積沉陷與碎裂，多名通勤學生反映輪椅族與自行車行經該處時險象環生，直接衝擊校園無障礙通行安全。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 28,
+          "problem_improvement": 88,
+          "satisfaction": 83,
+          "fairness": 86
+        }
+      },
+      {
+        "year": 2,
+        "semester": 1,
+        "event": "校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，隨著作業量增加，裝備老舊讓維修進度嚴重落後，亟需校方支持升級設備。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 59,
+        "resident_stress": 39,
+        "response": "全額資助採購專業道路維護機具與安全防護設備",
+        "follow_up": "工作人員裝備升級後，後續道路修繕效率與品質將顯著提升。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 4,
+          "treasury": -25
+        },
+        "story_beat": {
+          "stage": 2,
+          "support_change": 11,
+          "message": "第 2 幕完成：試辦結果讓糾結倫的目標有了新方向。進度條終於動了，先別急著截圖慶祝。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：角色成長中，這次不是只解鎖「已讀」成就。 有建設，才有建樹。",
+        "settled_consequences": [
+          {
+            "origin_event": "校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，亟需校方支持升級設備。",
+            "resident": "糾結倫",
+            "description": "工作人員裝備升級後，後續道路修繕效率與品質將顯著提升。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 4,
+              "treasury": -25
+            }
+          }
+        ],
+        "development": "增建宿舍與公共生活空間",
+        "category": "建設",
+        "benefit": "居住容量增加，學生生活滿意度改善",
+        "cause": "這項決策使問題改善 +8、滿意度 +4、公平性 +3",
+        "next_event": "隨著維護機具到位，糾結倫與團隊進一步提出建立「校園道路日常巡檢與快速通報系統」的第三階段構想，希望從被動補路轉為主動預防，彻底根治校園道路不平整。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "增建宿舍與公共生活空間使居住容量增加，學生生活滿意度改善；這項決策使問題改善 +8、滿意度 +4、公平性 +3，接續浮現「隨著維護機具到位，糾結倫與團隊進一步提出建立「校園道路日常巡檢與快速通報系統」的第三階段構想，希望從被動補路轉為主動預防，彻底根治校園道路不平整。」；選擇後續回響：工作人員裝備升級後，後續道路修繕效率與品質將顯著提升。；第 2 幕完成：試辦結果讓糾結倫的目標有了新方向。進度條終於動了，先別急著截圖慶祝。；「校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，亟需校方支持升級設備。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 9,
+          "problem_improvement": 100,
+          "satisfaction": 84,
+          "fairness": 94
+        }
+      },
+      {
+        "year": 2,
+        "semester": 2,
+        "event": "隨著維護機具到位，糾結倫與團隊進一步提出建立「校園道路日常巡檢與快速通報系統」的第三階段構想，希望從被動補路轉為主動預防，彻底根治校園道路不平整。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 64,
+        "resident_stress": 31,
+        "response": "全面投入經費建置智慧化道路巡檢與快速通報系統",
+        "follow_up": "智慧巡檢系統上線後，道路隱患能在第一時間被解決。",
+        "delayed_effects": {
+          "problem_improvement": 8,
+          "fairness": 5,
+          "treasury": -30
+        },
+        "story_beat": {
+          "stage": 3,
+          "support_change": 14,
+          "message": "第 3 幕完成：糾結倫與校方一起推進了「改善校園維護工具與安全設備」。這條支線沒有停在群組的「收到」。",
+          "ending": "co_created"
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：角色成長中，這次不是只解鎖「已讀」成就。 表單少一張，心情多一章。",
+        "settled_consequences": [
+          {
+            "origin_event": "校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，隨著作業量增加，裝備老舊讓維修進度嚴重落後，亟需校方支持升級設備。",
+            "resident": "糾結倫",
+            "description": "工作人員裝備升級後，後續道路修繕效率與品質將顯著提升。",
+            "effects": {
+              "problem_improvement": 6,
+              "fairness": 4,
+              "treasury": -25
+            }
+          }
+        ],
+        "development": "擴大急難與弱勢助學支持",
+        "category": "政策",
+        "benefit": "經濟支持更普及，公平性提升",
+        "cause": "這項決策使問題改善 +9、滿意度 +5、公平性 +4",
+        "next_event": "隨智慧巡檢系統正式上線，糾結倫與團隊針對校園道路不平整問題展開全面普查，卻因系統資料量暴增導致現有人力在分類通報時手忙腳亂，維修單積壓嚴重。",
+        "annual_challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30,
+        "butterfly": "擴大急難與弱勢助學支持使經濟支持更普及，公平性提升；這項決策使問題改善 +9、滿意度 +5、公平性 +4，接續浮現「隨智慧巡檢系統正式上線，糾結倫與團隊針對校園道路不平整問題展開全面普查，卻因系統資料量暴增導致現有人力在分類通報時手忙腳亂，維修單積壓嚴重。」；選擇後續回響：智慧巡檢系統上線後，道路隱患能在第一時間被解決。；第 3 幕完成：糾結倫與校方一起推進了「改善校園維護工具與安全設備」。這條支線沒有停在群組的「收到」。；年度挑戰「問題突破」完成，獲得 30 點基金獎勵；「校園服務人員糾結倫在檢視校園道路破損時，發現長年維護工具嚴重老舊，面對不平整路面的修繕工作感到力不從心，隨著作業量增加，裝備老舊讓維修進度嚴重落後，亟需校方支持升級設備。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 2,
+          "problem_improvement": 100,
+          "satisfaction": 86,
+          "fairness": 100
+        }
+      },
+      {
+        "year": 3,
+        "semester": 1,
+        "event": "隨智慧巡檢系統正式上線，糾結倫與團隊針對校園道路不平整問題展開全面普查，卻因系統資料量暴增導致現有人力在分類通報時手忙腳亂，維修單積壓嚴重。",
+        "resident": "糾結倫",
+        "role": "校園服務人員",
+        "resident_trust": 67,
+        "resident_stress": 29,
+        "response": "立即聘用臨時行政助理協助分流案件",
+        "follow_up": "短期內有效緩解通報壓力，確保道路修繕案件能順利指派。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 3,
+          "treasury": -20
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：緊急會議終於不只是在聊天室打「收到」。 帳本先喘口氣，會計室眉頭少打一個結。",
+        "settled_consequences": [
+          {
+            "origin_event": "隨著維護機具到位，糾結倫與團隊進一步提出建立「校園道路日常巡檢與快速通報系統」的第三階段構想，希望從被動補路轉為主動預防，彻底根治校園道路不平整。",
+            "resident": "糾結倫",
+            "description": "智慧巡檢系統上線後，道路隱患能在第一時間被解決。",
+            "effects": {
+              "problem_improvement": 8,
+              "fairness": 5,
+              "treasury": -30
+            }
+          }
+        ],
+        "development": "盤點採購與合約，回收閒置預算",
+        "category": "財政",
+        "benefit": "財務透明度提升並釋出可運用預算",
+        "cause": "這項決策使問題改善 +7、滿意度 +4、公平性 +3",
+        "next_event": "校園指標歸零，本局提前結束",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "盤點採購與合約，回收閒置預算使財務透明度提升並釋出可運用預算，五年改革進入成果盤點；選擇後續回響：短期內有效緩解通報壓力，確保道路修繕案件能順利指派。；「隨著維護機具到位，糾結倫與團隊進一步提出建立「校園道路日常巡檢與快速通報系統」的第三階段構想，希望從被動補路轉為主動預防，彻底根治校園道路不平整。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 0,
+          "problem_improvement": 100,
+          "satisfaction": 86,
+          "fairness": 100
+        }
+      }
+    ],
+    "yearly": [
+      {
+        "year": 1,
+        "satisfaction": 83,
+        "population": 9358,
+        "treasury": 340,
+        "score": 62,
+        "challenge": "幸福校園",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      },
+      {
+        "year": 2,
+        "satisfaction": 86,
+        "population": 9456,
+        "treasury": 30,
+        "score": 65,
+        "challenge": "問題突破",
+        "challenge_completed": true,
+        "challenge_reward": 30
+      }
+    ],
+    "challenges": [
+      {
+        "id": "popular_campus",
+        "title": "幸福校園",
+        "description": "本年度結束時教職員生滿意度達到 70。",
+        "rule": "satisfaction",
+        "year": 1,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "solve_root_cause",
+        "title": "問題突破",
+        "description": "本年度結束時問題改善度達到 60。",
+        "rule": "problem",
+        "year": 2,
+        "completed": true,
+        "reward": 30
+      },
+      {
+        "id": "campus_builder",
+        "title": "校園升級",
+        "description": "至少完成一項校園建設。",
+        "rule": "buildings",
+        "year": 3,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "fiscal_resilience",
+        "title": "財政韌性",
+        "description": "本年度結束時校務基金至少保有 500 點。",
+        "rule": "treasury",
+        "year": 4,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "fair_access",
+        "title": "公平校園",
+        "description": "本年度結束時公平性達到 68。",
+        "rule": "fairness",
+        "year": 5,
+        "completed": false,
+        "reward": 30
+      }
+    ],
+    "titles": [
+      {
+        "id": "equity_champion",
+        "name": "公平推手",
+        "icon": "⚖️",
+        "description": "公平性達到 75。",
+        "earned_turn": 0
+      },
+      {
+        "id": "campus_favorite",
+        "name": "人氣校長",
+        "icon": "💖",
+        "description": "教職員生滿意度達到 78。",
+        "earned_turn": 0
+      },
+      {
+        "id": "fiscal_guardian",
+        "name": "財政守門員",
+        "icon": "🪙",
+        "description": "校務基金維持在 700 點以上。",
+        "earned_turn": 0
+      },
+      {
+        "id": "problem_solver",
+        "name": "問題終結者",
+        "icon": "🧩",
+        "description": "問題改善度達到 75。",
+        "earned_turn": 2
+      },
+      {
+        "id": "master_builder",
+        "name": "空間築夢家",
+        "icon": "🏗️",
+        "description": "累計完成三項校園建設。",
+        "earned_turn": 3
+      },
+      {
+        "id": "trusted_leader",
+        "name": "傾聽者",
+        "icon": "👂",
+        "description": "教職員生平均信任達到 58。",
+        "earned_turn": 4
+      },
+      {
+        "id": "story_companion",
+        "name": "人物主線最佳拍檔",
+        "icon": "📖",
+        "description": "完成三幕人物主線，並累積至少 18 點合作支持。",
+        "earned_turn": 4
+      }
+    ],
+    "averages": {
+      "resource_stock": 66.7,
+      "satisfaction": 86.5,
+      "trust": 58.6,
+      "stress": 48.9
+    },
+    "population": {
+      "students": 8260,
+      "faculty": 764,
+      "staff": 432
+    },
+    "resources": {
+      "energy": 65,
+      "water": 74,
+      "staffing": 61
+    },
+    "buildings": {
+      "library": 0,
+      "housing": 3,
+      "wellbeing": 0
+    },
+    "building_labels": {
+      "library": "學習空間",
+      "housing": "宿舍",
+      "wellbeing": "健康支持中心"
+    },
+    "policies": {
+      "scholarships": 1
+    },
+    "policy_labels": {
+      "scholarships": "助學支持",
+      "workload": "簡政減負",
+      "accessibility": "無障礙與多語服務",
+      "conservation": "節能節水",
+      "training": "服務人力培訓",
+      "matching_fund": "校友與企業配捐",
+      "research_partnership": "研究合作與技轉",
+      "extension_program": "推廣教育與場地合作"
+    },
+    "treasury": 5,
+    "residents": [
+      {
+        "id": "lin_muqing",
+        "name": "蕭述一",
+        "role": "大學生",
+        "group": "students",
+        "concern": "課業與生活平衡",
+        "personality": "熱心、容易替別人操心",
+        "goal": "成立讓新生安心求助的同儕社群",
+        "portrait": "portrait-lin-muqing.svg",
+        "satisfaction": 79,
+        "trust": 46,
+        "stress": 38
+      },
+      {
+        "id": "chen_yian",
+        "name": "蕭述二",
+        "role": "研究生",
+        "group": "students",
+        "concern": "研究資源與空間",
+        "personality": "安靜、做事有條理",
+        "goal": "完成研究並爭取海外交流機會",
+        "portrait": "portrait-chen-yian.svg",
+        "satisfaction": 82,
+        "trust": 54,
+        "stress": 47
+      },
+      {
+        "id": "zhou_mingzhe",
+        "name": "陳土扁",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "教學與研究負荷",
+        "personality": "嚴謹、願意提攜後輩",
+        "goal": "建立跨院合作的永續研究團隊",
+        "portrait": "portrait-zhou-mingzhe.svg",
+        "satisfaction": 83,
+        "trust": 58,
+        "stress": 56
+      },
+      {
+        "id": "xu_yawen",
+        "name": "習迈乎",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "研究支持與合作",
+        "personality": "好奇、擅長傾聽",
+        "goal": "設計更多學生參與的實作課程",
+        "portrait": "portrait-xu-yawen.svg",
+        "satisfaction": 86,
+        "trust": 66,
+        "stress": 65
+      },
+      {
+        "id": "wang_sihan",
+        "name": "紅仁勳",
+        "role": "行政人員",
+        "group": "staff",
+        "concern": "行政流程與人力",
+        "personality": "細心、喜歡把事情安排妥當",
+        "goal": "讓校園行政服務更簡單又友善",
+        "portrait": "portrait-wang-sihan.svg",
+        "satisfaction": 94,
+        "trust": 42,
+        "stress": 38
+      },
+      {
+        "id": "zhang_jiahao",
+        "name": "糾結倫",
+        "role": "校園服務人員",
+        "group": "staff",
+        "concern": "服務品質與工作條件",
+        "personality": "爽朗、遇到問題就想動手處理",
+        "goal": "改善校園維護工具與安全設備",
+        "portrait": "portrait-zhang-jiahao.svg",
+        "satisfaction": 98,
+        "trust": 67,
+        "stress": 29
+      },
+      {
+        "id": "li_chengen",
+        "name": "豬哥暗",
+        "role": "通勤學生",
+        "group": "students",
+        "concern": "交通與校園安全",
+        "personality": "務實、重視時間安排",
+        "goal": "組成安全通勤倡議小組",
+        "portrait": "portrait-li-chengen.svg",
+        "satisfaction": 85,
+        "trust": 66,
+        "stress": 53
+      },
+      {
+        "id": "huang_kexin",
+        "name": "李奧納多皮卡丘",
+        "role": "國際學生",
+        "group": "students",
+        "concern": "友善環境與資訊取得",
+        "personality": "勇於嘗試、喜歡認識新朋友",
+        "goal": "籌辦讓不同文化交流的校園活動",
+        "portrait": "portrait-huang-kexin.svg",
+        "satisfaction": 85,
+        "trust": 70,
+        "stress": 65
+      }
+    ],
+    "forecast": {
+      "next_year_population": 9554,
+      "next_year_satisfaction": 89,
+      "risk": "財政與資源緩衝偏低，建議先投資韌性"
+    },
+    "practice_brief": {
+      "concern": "校園道路不平整",
+      "focus_metric": "budget_remaining",
+      "focus_label": "財政健康",
+      "simulated_value": 0,
+      "indicators": [
+        "直接成效：由受影響者與執行單位共同選定一項能反映此問題的指標，例如處理時間、完成率、服務可及率或重複通報量。",
+        "公平護欄：比較相關群體取得服務的比例、等候時間或結果差距，並保護少數群體隱私。",
+        "可持續性：記錄一次性與年度經常成本、維運需求、人力負荷及資金用途限制。"
+      ],
+      "data_to_collect": "試辦前的問題基準、受影響群體的需求、現行流程與服務量，以及完整成本和可用資金限制。",
+      "steps": [
+        {
+          "title": "先確認問題與基準",
+          "description": "把「校園道路不平整」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
+        },
+        {
+          "title": "共同設計小規模試辦",
+          "description": "邀請受影響的學生、教職員及執行單位共同定義方案，指定校內負責單位、所需人力、經費與試辦範圍。"
+        },
+        {
+          "title": "檢視結果再決定是否擴大",
+          "description": "用相同口徑比較試辦前後與不同群體的結果；預先設定改善目標及不利影響的停止條件，再決定擴大、修正或停止。"
+        }
+      ],
+      "guardrails": [
+        "遊戲中最低的模擬指標只用來提出討論問題，不能直接當作現實校園的優先順序。",
+        "模擬分數是遊戲假設，不是本校的實際基準或效果預測。",
+        "以彙整資料評估差異，遵循校內研究倫理與個資規範，避免蒐集不必要的敏感資料。",
+        "試辦需同時檢查服務品質、群體差距、工作負荷及完整生命週期成本。"
+      ]
+    }
+  },
+  {
+    "record_id": "535ae1f653987ea4f040527d6644c162",
+    "created_at": "2026-12-02T11:37:17.520211+00:00",
+    "scenario_id": "campus_decade",
+    "scenario_title": "宿舍蚊子問題改善策略",
+    "proposal": "宿舍常有蚊子",
+    "plan_title": "全面硬體升級與物理防護",
+    "plan_strategy": "修繕紗窗並安裝捕蚊燈",
+    "plan_description": "全面檢查並更換宿舍老舊破損的紗窗，於各棟公共區域與走廊加裝高效能捕蚊燈，從物理層面阻隔蚊蟲入侵。",
+    "plan_reason": "硬體改善能有效根絕蚊蟲來源，提供持久的防護效果且不需學生額外費心維護。",
+    "plan_effects": {
+      "budget_remaining": -15,
+      "problem_improvement": 18,
+      "satisfaction": 8,
+      "fairness": 5
+    },
+    "initial_metrics": {
+      "budget_remaining": 48,
+      "problem_improvement": 63,
+      "satisfaction": 81,
+      "fairness": 66
+    },
+    "final_metrics": {
+      "budget_remaining": 13,
+      "problem_improvement": 81,
+      "satisfaction": 82,
+      "fairness": 74
+    },
+    "metric_labels": {
+      "budget_remaining": "財政健康",
+      "problem_improvement": "問題改善",
+      "satisfaction": "教職員生滿意度",
+      "fairness": "公平性"
+    },
+    "total_score": 56,
+    "failed": true,
+    "failure_metric": null,
+    "failure_reason": "insufficient_funds",
+    "comment": "校務基金不足以支應本回合決策，本局提前結束；請從決策年表尋找下一次翻盤線索。",
+    "years": 5,
+    "campus_profile": {
+      "id": "metro_commuter",
+      "name": "都會通勤校園",
+      "description": "通勤學生多，尖峰服務需求高；人力與公平性需要優先照顧。",
+      "treasury_delta": -90,
+      "population_delta": {
+        "students": 1200,
+        "faculty": 0,
+        "staff": 20
+      },
+      "resource_delta": {
+        "energy": -4,
+        "water": -3,
+        "staffing": -6
+      },
+      "metric_delta": {
+        "satisfaction": -3,
+        "fairness": -2
+      },
+      "resident_delta": {
+        "students": {
+          "stress": 6
+        }
+      }
+    },
+    "story_arc": {
+      "id": "story_xu_yawen",
+      "title": "習迈乎的三學期支線",
+      "resident_id": "xu_yawen",
+      "resident_name": "習迈乎",
+      "resident_role": "教授",
+      "group": "faculty",
+      "concern": "研究支持與合作",
+      "goal": "設計更多學生參與的實作課程",
+      "stage": 1,
+      "next_stage": 2,
+      "support_score": 9,
+      "ending": null,
+      "ending_text": null,
+      "last_beat": "第 1 幕完成：習迈乎願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。"
+    },
+    "history": [
+      {
+        "year": 1,
+        "semester": 1,
+        "event": "宿舍常有蚊子問題初現，學生反映夜間讀書與睡眠深受干擾，甚至影響隔天早上的上課精神與專注力。",
+        "resident": "蕭述一",
+        "role": "大學生",
+        "resident_trust": 45,
+        "resident_stress": 42,
+        "response": "全面發放防蚊液並由校方統一採購高效捕蚊燈放置於各棟宿舍公共區域。",
+        "follow_up": "短期內能有效降低蚊蟲密度，讓學生夜間休息品質明顯改善。",
+        "delayed_effects": {
+          "problem_improvement": 5,
+          "fairness": 1,
+          "treasury": -20
+        },
+        "story_beat": null,
+        "event_rule_result": "危機止損成功：本次改善達標，沒有追加損失。",
+        "campus_reaction": "校園匿名板熱帖：消防栓今天有出場，還好不是只負責背景。 校園地圖升級，終於不是只多一個群組。",
+        "settled_consequences": [],
+        "development": "增建宿舍與公共生活空間",
+        "category": "建設",
+        "benefit": "居住容量增加，學生生活滿意度改善",
+        "cause": "這項決策使問題改善 +6、滿意度 +4、公平性 +2",
+        "next_event": "習迈乎教授針對宿舍常有蚊子引發的環境問題，希望在實作課程中帶領學生設計低成本的生物防治與自動驅蚊裝置。",
+        "annual_challenge": null,
+        "challenge_completed": null,
+        "challenge_reward": 0,
+        "butterfly": "增建宿舍與公共生活空間使居住容量增加，學生生活滿意度改善；這項決策使問題改善 +6、滿意度 +4、公平性 +2，接續浮現「習迈乎教授針對宿舍常有蚊子引發的環境問題，希望在實作課程中帶領學生設計低成本的生物防治與自動驅蚊裝置。」；選擇後續回響：短期內能有效降低蚊蟲密度，讓學生夜間休息品質明顯改善。",
+        "metrics": {
+          "budget_remaining": 31,
+          "problem_improvement": 70,
+          "satisfaction": 82,
+          "fairness": 69
+        }
+      },
+      {
+        "year": 1,
+        "semester": 2,
+        "event": "習迈乎教授針對宿舍常有蚊子引發的環境問題，希望在實作課程中帶領學生設計低成本的生物防治與自動驅蚊裝置。",
+        "resident": "習迈乎",
+        "role": "教授",
+        "resident_trust": 70,
+        "resident_stress": 63,
+        "response": "撥款支持教授設立實作工作坊，讓學生親自動手打造環保驅蚊設備並直接裝設於宿舍。",
+        "follow_up": "課程成果直接造福宿舍區，有效緩解蚊蟲問題並提升學習動機。",
+        "delayed_effects": {
+          "problem_improvement": 6,
+          "fairness": 3,
+          "treasury": -25
+        },
+        "story_beat": {
+          "stage": 1,
+          "support_change": 9,
+          "message": "第 1 幕完成：習迈乎願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。",
+          "ending": null
+        },
+        "event_rule_result": "人物主線會記下這次選擇，信任、公平與壓力將影響後續結局。",
+        "campus_reaction": "校園匿名板熱帖：角色成長中，這次不是只解鎖「已讀」成就。 校園地圖升級，終於不是只多一個群組。",
+        "settled_consequences": [
+          {
+            "origin_event": "宿舍常有蚊子問題初現，學生反映夜間讀書與睡眠深受干擾，甚至影響隔天早上的上課精神與專注力。",
+            "resident": "蕭述一",
+            "description": "短期內能有效降低蚊蟲密度，讓學生夜間休息品質明顯改善。",
+            "effects": {
+              "problem_improvement": 5,
+              "fairness": 1,
+              "treasury": -20
+            }
+          }
+        ],
+        "development": "增建宿舍與公共生活空間",
+        "category": "建設",
+        "benefit": "居住容量增加，學生生活滿意度改善",
+        "cause": "這項決策使問題改善 +5、滿意度 +4、公平性 +3",
+        "next_event": "習迈乎教授進一步擴大實作課程，帶領學生深入宿舍區檢視排水與積水黑點，並在各棟大樓安裝由學生親手設計的低成本生物防治與自動驅蚊裝置。",
+        "annual_challenge": "信任社群",
+        "challenge_completed": false,
+        "challenge_reward": 0,
+        "butterfly": "增建宿舍與公共生活空間使居住容量增加，學生生活滿意度改善；這項決策使問題改善 +5、滿意度 +4、公平性 +3，接續浮現「習迈乎教授進一步擴大實作課程，帶領學生深入宿舍區檢視排水與積水黑點，並在各棟大樓安裝由學生親手設計的低成本生物防治與自動驅蚊裝置。」；選擇後續回響：課程成果直接造福宿舍區，有效緩解蚊蟲問題並提升學習動機。；第 1 幕完成：習迈乎願意把目標說出口。校園支線正式開啟，這次不是只在群組回「收到」。；年度挑戰「信任社群」未完成；「宿舍常有蚊子問題初現，學生反映夜間讀書與睡眠深受干擾，甚至影響隔天早上的上課精神與專注力。」的後續影響已結算",
+        "metrics": {
+          "budget_remaining": 13,
+          "problem_improvement": 81,
+          "satisfaction": 82,
+          "fairness": 74
+        }
+      }
+    ],
+    "yearly": [
+      {
+        "year": 1,
+        "satisfaction": 82,
+        "population": 11418,
+        "treasury": 155,
+        "score": 56,
+        "challenge": "信任社群",
+        "challenge_completed": false,
+        "challenge_reward": 0
+      }
+    ],
+    "challenges": [
+      {
+        "id": "trusted_community",
+        "title": "信任社群",
+        "description": "本年度結束時教職員生平均信任達到 58。",
+        "rule": "trust",
+        "year": 1,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "campus_builder",
+        "title": "校園升級",
+        "description": "至少完成一項校園建設。",
+        "rule": "buildings",
+        "year": 2,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "green_campus",
+        "title": "永續校園",
+        "description": "本年度結束時平均資源存量達到 60。",
+        "rule": "resources",
+        "year": 3,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "popular_campus",
+        "title": "幸福校園",
+        "description": "本年度結束時教職員生滿意度達到 70。",
+        "rule": "satisfaction",
+        "year": 4,
+        "completed": false,
+        "reward": 30
+      },
+      {
+        "id": "healthy_semester",
+        "title": "安心學期",
+        "description": "本年度結束時教職員生平均壓力不高於 52。",
+        "rule": "stress",
+        "year": 5,
+        "completed": false,
+        "reward": 30
+      }
+    ],
+    "titles": [
+      {
+        "id": "campus_favorite",
+        "name": "人氣校長",
+        "icon": "💖",
+        "description": "教職員生滿意度達到 78。",
+        "earned_turn": 0
+      },
+      {
+        "id": "problem_solver",
+        "name": "問題終結者",
+        "icon": "🧩",
+        "description": "問題改善度達到 75。",
+        "earned_turn": 2
+      }
+    ],
+    "averages": {
+      "resource_stock": 62.3,
+      "satisfaction": 82.4,
+      "trust": 54.9,
+      "stress": 54.0
+    },
+    "population": {
+      "students": 10280,
+      "faculty": 732,
+      "staff": 406
+    },
+    "resources": {
+      "energy": 62,
+      "water": 67,
+      "staffing": 58
+    },
+    "buildings": {
+      "library": 0,
+      "housing": 2,
+      "wellbeing": 0
+    },
+    "building_labels": {
+      "library": "學習空間",
+      "housing": "宿舍",
+      "wellbeing": "健康支持中心"
+    },
+    "policies": {},
+    "policy_labels": {
+      "scholarships": "助學支持",
+      "workload": "簡政減負",
+      "accessibility": "無障礙與多語服務",
+      "conservation": "節能節水",
+      "training": "服務人力培訓",
+      "matching_fund": "校友與企業配捐",
+      "research_partnership": "研究合作與技轉",
+      "extension_program": "推廣教育與場地合作"
+    },
+    "treasury": 155,
+    "residents": [
+      {
+        "id": "lin_muqing",
+        "name": "蕭述一",
+        "role": "大學生",
+        "group": "students",
+        "concern": "課業與生活平衡",
+        "personality": "熱心、容易替別人操心",
+        "goal": "成立讓新生安心求助的同儕社群",
+        "portrait": "portrait-lin-muqing.svg",
+        "satisfaction": 80,
+        "trust": 45,
+        "stress": 42
+      },
+      {
+        "id": "chen_yian",
+        "name": "蕭述二",
+        "role": "研究生",
+        "group": "students",
+        "concern": "研究資源與空間",
+        "personality": "安靜、做事有條理",
+        "goal": "完成研究並爭取海外交流機會",
+        "portrait": "portrait-chen-yian.svg",
+        "satisfaction": 80,
+        "trust": 50,
+        "stress": 53
+      },
+      {
+        "id": "zhou_mingzhe",
+        "name": "陳土扁",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "教學與研究負荷",
+        "personality": "嚴謹、願意提攜後輩",
+        "goal": "建立跨院合作的永續研究團隊",
+        "portrait": "portrait-zhou-mingzhe.svg",
+        "satisfaction": 83,
+        "trust": 58,
+        "stress": 56
+      },
+      {
+        "id": "xu_yawen",
+        "name": "習迈乎",
+        "role": "教授",
+        "group": "faculty",
+        "concern": "研究支持與合作",
+        "personality": "好奇、擅長傾聽",
+        "goal": "設計更多學生參與的實作課程",
+        "portrait": "portrait-xu-yawen.svg",
+        "satisfaction": 89,
+        "trust": 70,
+        "stress": 63
+      },
+      {
+        "id": "wang_sihan",
+        "name": "紅仁勳",
+        "role": "行政人員",
+        "group": "staff",
+        "concern": "行政流程與人力",
+        "personality": "細心、喜歡把事情安排妥當",
+        "goal": "讓校園行政服務更簡單又友善",
+        "portrait": "portrait-wang-sihan.svg",
+        "satisfaction": 88,
+        "trust": 42,
+        "stress": 38
+      },
+      {
+        "id": "zhang_jiahao",
+        "name": "糾結倫",
+        "role": "校園服務人員",
+        "group": "staff",
+        "concern": "服務品質與工作條件",
+        "personality": "爽朗、遇到問題就想動手處理",
+        "goal": "改善校園維護工具與安全設備",
+        "portrait": "portrait-zhang-jiahao.svg",
+        "satisfaction": 76,
+        "trust": 50,
+        "stress": 47
+      },
+      {
+        "id": "li_chengen",
+        "name": "豬哥暗",
+        "role": "通勤學生",
+        "group": "students",
+        "concern": "交通與校園安全",
+        "personality": "務實、重視時間安排",
+        "goal": "組成安全通勤倡議小組",
+        "portrait": "portrait-li-chengen.svg",
+        "satisfaction": 80,
+        "trust": 58,
+        "stress": 62
+      },
+      {
+        "id": "huang_kexin",
+        "name": "李奧納多皮卡丘",
+        "role": "國際學生",
+        "group": "students",
+        "concern": "友善環境與資訊取得",
+        "personality": "勇於嘗試、喜歡認識新朋友",
+        "goal": "籌辦讓不同文化交流的校園活動",
+        "portrait": "portrait-huang-kexin.svg",
+        "satisfaction": 83,
+        "trust": 66,
+        "stress": 71
+      }
+    ],
+    "forecast": {
+      "next_year_population": 11516,
+      "next_year_satisfaction": 85,
+      "risk": "財政與資源緩衝偏低，建議先投資韌性"
+    },
+    "practice_brief": {
+      "concern": "宿舍常有蚊子",
+      "focus_metric": "budget_remaining",
+      "focus_label": "財政健康",
+      "simulated_value": 13,
+      "indicators": [
+        "直接成效：由受影響者與執行單位共同選定一項能反映此問題的指標，例如處理時間、完成率、服務可及率或重複通報量。",
+        "公平護欄：比較相關群體取得服務的比例、等候時間或結果差距，並保護少數群體隱私。",
+        "可持續性：記錄一次性與年度經常成本、維運需求、人力負荷及資金用途限制。"
+      ],
+      "data_to_collect": "試辦前的問題基準、受影響群體的需求、現行流程與服務量，以及完整成本和可用資金限制。",
+      "steps": [
+        {
+          "title": "先確認問題與基準",
+          "description": "把「宿舍常有蚊子」拆成可觀察的服務流程與受影響群體；在改變方案前，先和使用者及第一線執行者確認問題定義、現況數據與最需要改善的結果。"
         },
         {
           "title": "共同設計小規模試辦",
