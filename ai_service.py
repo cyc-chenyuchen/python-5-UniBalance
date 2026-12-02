@@ -651,8 +651,14 @@ def generate_campaign_events(
         "type": "OBJECT",
         "properties": {
             "event": {"type": "STRING"},
-            "category": {"type": "STRING"},
-            "event_type": {"type": "STRING"},
+            "category": {
+                "type": "STRING",
+                "enum": sorted(CAMPAIGN_CATEGORIES),
+            },
+            "event_type": {
+                "type": "STRING",
+                "enum": sorted(CAMPAIGN_EVENT_TYPES),
+            },
             "story_stage": {
                 "type": "INTEGER",
                 "description": "人物主線幕次；非主線事件填 0，主線事件依序填 1、2、3。",
@@ -789,6 +795,8 @@ def generate_campaign_events(
         if not any(
             marker in error_message
             for marker in (
+                "事件分類無效",
+                "事件玩法類型無效",
                 "人物故事線順序不符",
                 "人物故事主角或類型不符",
                 "指定的教職員生不存在或類型不符",
@@ -815,10 +823,14 @@ def generate_campaign_events(
                     "group": story_resident["group"],
                 }
         correction_data["format_correction"] = error_message + (
-            "請修正上述格式問題；story_stage 必須符合 required_story_stages，"
+            "請修正上述格式問題；"
+            f"category 必須是 {', '.join(sorted(CAMPAIGN_CATEGORIES))} 其中之一；"
+            f"event_type 必須是 {', '.join(sorted(CAMPAIGN_EVENT_TYPES))} 其中之一；"
+            "story_stage 必須符合 required_story_stages；"
             "事件的 resident_id 與 group 必須對應 campus_state.characters 中同一位角色；"
-            "所有主線事件的 resident_id 與 group 必須完全符合 required_story_resident，"
-            "event_type 必須是 character_story；且每個事件至少有一個符合其玩法門檻的決策選項。"
+            "若 required_story_roles[i] 非 null，該事件的 resident_id、group、event_type、story_stage "
+            "必須完全符合該物件；非主線事件不得使用 character_story；"
+            "且每個事件至少有一個符合其玩法門檻的決策選項。"
         )
         corrected = _request_gemini(
             system_prompt,
@@ -868,7 +880,7 @@ def _validate_campaign_events(
         story_stage = event.get("story_stage")
         group = event.get("group")
         if not isinstance(category, str) or category not in CAMPAIGN_CATEGORIES:
-            raise ValueError("延伸事件格式錯誤：事件類型無效。")
+            raise ValueError("延伸事件格式錯誤：事件分類無效。")
         if not isinstance(event_type, str) or event_type not in CAMPAIGN_EVENT_TYPES:
             raise ValueError("延伸事件格式錯誤：事件玩法類型無效。")
         if (

@@ -10,7 +10,9 @@ os.environ.setdefault("FLASK_SECRET_KEY", "test-only-secret")
 os.environ["DEMO_MODE"] = "1"
 
 from ai_service import (
+    CAMPAIGN_CATEGORIES,
     CAMPAIGN_EVENT_BATCH_SIZE,
+    CAMPAIGN_EVENT_TYPES,
     CAMPAIGN_HISTORY_CONTEXT_TURNS,
     GeminiUnavailableError,
     METRIC_RANGES,
@@ -916,6 +918,15 @@ class CampaignAiGenerationTests(unittest.TestCase):
         self.assertEqual(len(events), CAMPAIGN_EVENT_BATCH_SIZE)
         self.assertEqual(len(events[0]["actions"]), 3)
         self.assertEqual(events[0]["source"], "gemini")
+        event_schema = request.call_args.args[2]["properties"]["events"]["items"]
+        self.assertEqual(
+            set(event_schema["properties"]["category"]["enum"]),
+            CAMPAIGN_CATEGORIES,
+        )
+        self.assertEqual(
+            set(event_schema["properties"]["event_type"]["enum"]),
+            CAMPAIGN_EVENT_TYPES,
+        )
         user_prompt = json.loads(request.call_args.args[1])
         self.assertEqual(user_prompt["proposal"], "圖書館座位不足")
         self.assertEqual(
@@ -947,6 +958,32 @@ class CampaignAiGenerationTests(unittest.TestCase):
         ):
             self.assertIn(slang, request.call_args.args[0])
         self.assertEqual(request.call_args.kwargs["temperature"], 0.9)
+
+    def test_api_retries_once_when_event_category_is_invalid(self):
+        invalid_payload = self._event_payload()
+        invalid_payload["events"][0]["category"] = "student_life"
+        corrected_payload = self._event_payload()
+
+        with (
+            patch.dict(os.environ, {"DEMO_MODE": "0"}),
+            patch(
+                "ai_service._request_gemini",
+                side_effect=[invalid_payload, corrected_payload],
+            ) as request,
+        ):
+            events = generate_campaign_events(
+                "改善校園服務", [], {"characters": resident_profiles()}
+            )
+
+        self.assertEqual(events[0]["category"], "policy")
+        self.assertEqual(request.call_count, 2)
+        retry_prompt = json.loads(request.call_args_list[1].args[1])
+        self.assertIn("事件分類無效", retry_prompt["format_correction"])
+        self.assertIn("accessibility", retry_prompt["format_correction"])
+        self.assertIn(
+            "非主線事件不得使用 character_story",
+            retry_prompt["format_correction"],
+        )
 
     def test_demo_event_batch_uses_distinct_play_formats(self):
         events = generate_campaign_events(
