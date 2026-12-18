@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block page_class %}guide-page{% endblock %}
+{% block content %}
+<header class="page-heading guide-heading">
+  <span class="eyebrow">新手上路 · HOW TO PLAY</span>
+  <h1>玩法導覽</h1>
+  <p>用五年、十個學期，逐步回應校園問題。每回合做兩個選擇，看看它們如何改變校園。</p>
+</header>
+
+<section class="guide-steps" aria-label="遊戲流程">
+  <article class="card guide-step-card">
+    <span class="guide-step-number">01</span>
+    <div>
+      <p class="game-kicker">SET YOUR DIRECTION</p>
+      <h2>提出問題，選擇策略</h2>
+      <p>先寫下一個想改善的校園問題，再從兩項校務策略中選一項，作為接下來五年的經營方向。</p>
+    </div>
+  </article>
+  <article class="card guide-step-card">
+    <span class="guide-step-number">02</span>
+    <div>
+      <p class="game-kicker">MAKE TWO DECISIONS</p>
+      <h2>每學期做兩個決定</h2>
+      <p>先選一項角色事件回應，再選一項建設、政策、資源或財政措施。確認基金花費和指標效果後，送出本學期決策。</p>
+    </div>
+  </article>
+  <article class="card guide-step-card">
+    <span class="guide-step-number">03</span>
+    <div>
+      <p class="game-kicker">FOLLOW THE OUTCOME</p>
+      <h2>觀察影響，調整做法</h2>
+      <p>每學期結算時查看指標變化；有些選擇也會留下延遲效果。基金不足時，換一組負擔得起的選擇即可，不會因此結束本局。</p>
+    </div>
+  </article>
+  <article class="card guide-step-card">
+    <span class="guide-step-number">04</span>
+    <div>
+      <p class="game-kicker">COMPLETE YOUR TERM</p>
+      <h2>完成十個學期</h2>
+      <p>每年有一項年度挑戰，達成條件可獲得基金獎勵。五年結束後，查看經營成果、決策年表和解鎖的稱號。</p>
+    </div>
+  </article>
+</section>
+
+<section class="card guide-metrics" aria-labelledby="guide-metrics-heading">
+  <div>
+    <p class="game-kicker">FOUR CAMPUS VITALS</p>
+    <h2 id="guide-metrics-heading">留意四項校務指標</h2>
+    <p>不必追求單一完美數字；選擇時想想不同校園成員的需要，以及當下和長期的取捨。</p>
+  </div>
+  <dl class="guide-metric-list">
+    <div><dt>問題改善</dt><dd>你提出的校園問題改善了多少。</dd></div>
+    <div><dt>校務基金</dt><dd>目前可用的遊戲資源；措施與事件回應可能需要花費。</dd></div>
+    <div><dt>滿意度</dt><dd>校園成員對目前狀況的整體感受。</dd></div>
+    <div><dt>公平性</dt><dd>不同校園成員的需要是否都被照顧到。</dd></div>
+  </dl>
+</section>
+
+<aside class="notice guide-disclaimer">
+  遊戲中的基金、指標與事件都是簡化模擬，不使用真實校務資料校準，也不代表真實政策效果或預測。
+</aside>
+
+<div class="guide-actions">
+  <a class="button" href="/">開始新遊戲 <span aria-hidden="true">→</span></a>
+  <a class="button button-secondary" href="/characters">先認識校園角色</a>
+</div>
+{% endblock %}

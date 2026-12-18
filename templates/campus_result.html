@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block page_class %}campus-result-page{% endblock %}
+{% block content %}
+<div class="campaign-results">
+  <section class="result-banner game-panel">
+    <div class="result-banner-copy">
+      <p class="game-kicker">{% if record.get("failed") %}GAME OVER · {% else %}FIVE-YEAR TERM COMPLETE · {% endif %}{{ record.history|length }} SEMESTERS</p>
+      <span class="result-ribbon">{% if record.get("failed") %}提前結束 · 最終結算{% else %}校務成果結算{% endif %}</span>
+      <h1>{{ record.scenario_title }}</h1>
+      <p><strong>起始議題</strong> {{ record.proposal }}</p>
+      <p class="result-profile"><strong>{{ record.campus_profile.name }}</strong> · {{ record.campus_profile.description }}</p>
+    </div>
+    <div class="result-medal" aria-label="綜合評分 {{ record.total_score }} 分">
+      <span>{{ "本局總評" if record.get("failed") else "任期總評" }}</span>
+      <strong data-count-up="{{ record.total_score }}" data-count-start="0">{{ record.total_score }}</strong>
+      <small>／ 100</small>
+    </div>
+    <div class="result-summary-note"><span aria-hidden="true">✦</span>{{ record.comment }}</div>
+  </section>
+
+  {% if record.get("failed") or record.total_score < 70 %}
+  <section class="result-failure-callout game-panel" role="status">
+    <p class="game-kicker">這局先別急著頒獎</p>
+    {% if record.get("failed") %}
+      {% if record.get("failure_reason") == "insufficient_funds" %}
+    <h2>校務基金告急：本局提前休會</h2>
+    <p>您目前擁有的校務基金不足以支付本回合所選的決策組合（問題處理方式＋建設／政策）。即使基金仍有餘額，只要整組成本超過可用基金，本局就會提前結束。下方年表可供您回顧本局決策。</p>
+      {% else %}
+    <h2>校務模擬器緊急休會：指標歸零</h2>
+    <p>「{{ record.metric_labels.get(record.failure_metric, record.failure_metric) }}」已經歸零，校務模擬器先按下暫停鍵。恭喜解鎖「會議紀錄比成果還厚」結局——別擔心，現實校園沒有被你弄垮；下方年表就是復盤攻略。</p>
+      {% endif %}
+    {% else %}
+    <h2>恭喜解鎖：會議紀錄比成果還厚</h2>
+    <p>本局分數還沒達標，校務指標正在排隊開檢討會。別擔心，現實校園沒有被你弄垮——這只是模擬；下方年表就是你的復盤攻略。</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if record.story_arc is defined %}
+  <section class="story-ending-banner game-panel">
+    {% set result_story_resident = (record.residents|selectattr("id", "equalto", record.story_arc.resident_id)|list|first) %}
+    {% if result_story_resident %}<img src="{{ url_for('static', filename=result_story_resident.portrait) }}" alt="" aria-hidden="true">{% endif %}
+    <div><p class="game-kicker">CHARACTER QUEST · FINAL CHAPTER</p><h2>{{ record.story_arc.title }}</h2><p><strong>{{ record.story_arc.resident_name }}</strong>的目標：{{ record.story_arc.goal }}</p><p>{{ record.story_arc.ending_text or record.story_arc.last_beat or "人物故事尚未收束。" }}</p></div>
+    <span class="ending-seal">{{ {"co_created": "共同完成", "fragile_progress": "取得進展", "stalled": "仍待努力"}.get(record.story_arc.ending, "故事結局") }}</span>
+  </section>
+  {% endif %}
+
+  <section class="result-scoreboard game-panel">
+    <div class="game-panel-heading"><div><p class="game-kicker">FINAL CAMPUS STATUS</p><h2>{{ "提前結束時的校園" if record.get("failed") else "五年後的校園" }}</h2></div><span class="panel-note">模擬結算 · 非真實校務評估</span></div>
+    <div class="final-metric-grid">
+      {% for name, value in record.final_metrics.items() %}
+      {% set start_value = record.initial_metrics.get(name, value) %}
+      <article class="final-metric-card">
+        <div class="final-metric-orb" style="--metric-value: {{ value }}"><span>{{ value }}</span></div>
+        <strong>{{ record.metric_labels[name] }}</strong>
+        <small class="{% if value > start_value %}is-positive{% elif value < start_value %}is-negative{% else %}is-neutral{% endif %}">起始 {{ start_value }} · 變化 {{ "%+d"|format(value - start_value) }}</small>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="final-campus-ledger">
+      <div><span>校務基金</span><strong>{{ record.treasury }} 點</strong></div>
+      <div><span>校園人口</span><strong>{{ record.population.students }} 學生 · {{ record.population.faculty }} 教職員 · {{ record.population.staff }} 行政與服務</strong></div>
+      <div><span>已建設項目</span><strong>{% for name, level in record.buildings.items() %}{{ record.building_labels[name] }} Lv.{{ level }}{% if not loop.last %} · {% endif %}{% endfor %}</strong></div>
+      <div><span>全校政策</span><strong>{% set active_policies = record.policies|dictsort %}{% for name, level in active_policies if level > 0 %}{{ record.policy_labels[name] }} Lv.{{ level }}{% if not loop.last %} · {% endif %}{% else %}尚未制定{% endfor %}</strong></div>
+    </div>
+    {% if record.averages is defined %}
+    <section class="final-average-section" aria-labelledby="final-average-heading">
+      <div class="game-panel-heading"><div><p class="game-kicker">TERM AVERAGES</p><h3 id="final-average-heading">校園狀態平均值</h3></div><span class="panel-note">依本局最終模擬資料計算</span></div>
+      <div class="final-average-grid">
+        <article><span>平均資源存量</span><strong>{{ "%.1f"|format(record.averages.resource_stock) }}<small> / 100</small></strong><small>能源、用水、人力</small></article>
+        <article><span>平均滿意度</span><strong>{{ "%.1f"|format(record.averages.satisfaction) }}<small> / 100</small></strong><small>{{ record.residents|length }} 位教職員生</small></article>
+        <article><span>平均信任度</span><strong>{{ "%.1f"|format(record.averages.trust) }}<small> / 100</small></strong><small>{{ record.residents|length }} 位教職員生</small></article>
+        <article><span>平均壓力值</span><strong>{{ "%.1f"|format(record.averages.stress) }}<small> / 100</small></strong><small>{{ record.residents|length }} 位教職員生</small></article>
+      </div>
+    </section>
+    {% endif %}
+  </section>
+
+  <div class="result-campus-map">
+    {% include "_campus_map.html" %}
+  </div>
+
+  <section class="year-review-section game-panel">
+    <div class="game-panel-heading"><div><p class="game-kicker">YEAR-BY-YEAR</p><h2>{{ "本局年度回顧" if record.get("failed") else "五年任期回顧" }}</h2></div><span class="panel-note">{{ record.yearly|length }} 次年度結算</span></div>
+    <div class="year-review-grid">
+      {% for year in record.yearly %}
+      <article class="year-review-card">
+        <div class="year-review-head">
+          <span class="year-number">Y{{ year.year }}</span>
+          <div class="year-review-summary">
+            <h3 title="{{ year.challenge or '年度校務盤點' }}">{{ year.challenge or "年度校務盤點" }}</h3>
+            <span class="year-review-status{% if year.challenge_completed %} is-complete{% endif %}">{{ "✓ 完成" if year.challenge_completed else "未完成" }}{% if year.challenge_reward %} · <b>基金 +{{ year.challenge_reward }}</b>{% endif %}</span>
+          </div>
+        </div>
+        <dl class="year-review-stats">
+          <div><dt>人口</dt><dd>{{ year.population }}</dd></div>
+          <div><dt>滿意</dt><dd>{{ year.satisfaction }}</dd></div>
+          <div><dt>基金</dt><dd>{{ year.treasury }}</dd></div>
+          <div><dt>分數</dt><dd>{{ year.score }}</dd></div>
+        </dl>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if record.challenges is defined %}
+  {% set completed_challenges = record.challenges|selectattr("completed")|list %}
+  <section class="game-panel result-challenge-section">
+    <div class="game-panel-heading"><div><p class="game-kicker">ANNUAL QUESTS</p><h2>年度挑戰</h2></div><span class="achievement-count">{{ completed_challenges|length }} / {{ record.challenges|length }} 完成</span></div>
+    <div class="result-challenge-grid">
+      {% for challenge in record.challenges %}
+      <article class="result-quest-card{% if challenge.completed %} is-complete{% else %} is-incomplete{% endif %}">
+        <span class="quest-status" aria-hidden="true">{{ "✓" if challenge.completed else "·" }}</span>
+        <div><p>第 {{ challenge.year }} 年</p><h3>{{ challenge.title }}</h3><span>{{ challenge.description }}</span></div>
+        <small>{% if challenge.completed %}完成 · 基金 +{{ challenge.reward }}{% else %}未完成{% endif %}</small>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if record.titles is defined %}
+  <section class="game-panel result-awards-section">
+    <div class="game-panel-heading"><div><p class="game-kicker">ACHIEVEMENT COLLECTION</p><h2>本局解鎖稱號</h2></div><span class="achievement-count">{{ record.titles|length }} 枚</span></div>
+    {% if record.titles %}
+    <ul class="result-award-grid">
+      {% for title in record.titles %}
+      <li><span class="badge-emblem" aria-hidden="true">{{ title.icon|default("✦") }}</span><span><strong>{{ title.name }}</strong><small>{{ title.description }}</small></span><small>第 {{ title.earned_turn }} 學期解鎖</small></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>本局尚未解鎖稱號；繼續嘗試不同經營方式，挑戰收藏圖鑑。</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section class="game-panel residents-panel result-residents-panel">
+    <div class="game-panel-heading"><div><p class="game-kicker">CAMPUS COMMUNITY</p><h2>教職員生最終狀態</h2></div><span class="panel-note">{{ record.residents|length }} 位角色</span></div>
+    <div class="resident-grid">
+      {% for resident in record.residents %}
+      <article class="resident-card npc-card">
+        {% set portrait = resident.get("portrait", "portrait-student.svg" if resident.group == "students" else "portrait-faculty.svg" if resident.group == "faculty" else "portrait-staff.svg") %}
+        <img class="resident-portrait" src="{{ url_for('static', filename=portrait) }}" alt="" aria-hidden="true" loading="lazy">
+        <strong>{{ resident.name }} <small>{{ resident.role }}</small></strong>
+        <span>{{ resident.concern }}</span>
+        <div class="resident-meter" role="meter" aria-label="{{ resident.name }}滿意度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ resident.satisfaction }}"><i style="width: {{ resident.satisfaction }}%"></i></div>
+        <small>滿意度 {{ resident.satisfaction }} · 信任 {{ resident.trust }} · 壓力 {{ resident.stress }}</small>
+        <small>{{ resident.personality }} · 目標：{{ resident.goal }}</small>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="game-panel chronicle-result-section">
+    <div class="game-panel-heading"><div><p class="game-kicker">YOUR DECISIONS</p><h2>{{ "本局決策年表" if record.get("failed") else "十學期決策年表" }}</h2></div><span class="panel-note">{{ record.history|length }} 個學期</span></div>
+    <ol class="action-list decade-action-list game-chronicle">
+      {% for item in record.history %}
+      {% set butterfly = item.get("butterfly", "") %}
+      {% set settled = item.get("settled_consequences", []) %}
+      <li>
+        <span class="chronicle-turn">Y{{ item.year }} · S{{ item.semester }}</span>
+        <div class="chronicle-event">
+          <strong title="{{ item.event }}">{{ item.event|truncate(38, true, "…") }}</strong>
+          <span>{{ item.resident }} · {{ item.role }}</span>
+        </div>
+        <div class="chronicle-decision"><span>回應</span><strong title="{{ item.response }}">{{ item.response|truncate(34, true, "…") }}</strong></div>
+        <div class="chronicle-decision"><span>措施</span><strong title="{{ item.development }} · {{ item.category }}">{{ item.development|truncate(34, true, "…") }}</strong></div>
+        {% if butterfly or settled %}
+        <details class="chronicle-more">
+          <summary>{% if butterfly and settled %}影響與後續 {{ settled|length }} 項{% elif butterfly %}影響摘要{% else %}後續效果 {{ settled|length }} 項{% endif %}</summary>
+          <div class="chronicle-more-content">
+            {% if butterfly %}<p title="{{ butterfly }}">影響：{{ butterfly }}</p>{% endif %}
+            {% for consequence in settled %}
+            <p><strong>{{ consequence.get("origin_event", "後續事件") }}</strong> · {{ consequence.description }}</p>
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="future-outlook game-panel">
+    <div><p class="game-kicker">RULE-BASED GAME OUTLOOK</p><h2>遊戲規則推演</h2><p>依本局規則推演的人口 {{ record.forecast.next_year_population }} 人 · 滿意度 {{ record.forecast.next_year_satisfaction }} / 100</p><p>{{ record.forecast.risk }}</p><small>此為簡化規則的結果，不是統計模型，也未使用真實校務資料校準，不能視為招生或政策成效預測。</small></div>
+    <span class="outlook-seal" aria-hidden="true">NEXT<br>YEAR</span>
+  </section>
+
+  {% if record.practice_brief is defined %}
+  <section class="game-panel practice-brief" aria-labelledby="practice-brief-heading">
+    <div class="game-panel-heading">
+      <div><p class="game-kicker">FROM GAME TO CAMPUS</p><h2 id="practice-brief-heading">現實校園行動草案</h2></div>
+      <span class="panel-note">供校內討論與驗證，不是政策結論</span>
+    </div>
+    <p>針對議題「{{ record.practice_brief.concern }}」，本局較弱的模擬指標是<strong>{{ record.practice_brief.focus_label }} {{ record.practice_brief.simulated_value }} / 100</strong>。這只用來提示討論方向，不能推論現實校園也有相同問題。</p>
+    <div class="practice-brief-focus">
+      <strong>請與校內相關人員共同選定實際衡量方式</strong>
+      <ul>{% for indicator in record.practice_brief.indicators %}<li>{{ indicator }}</li>{% endfor %}</ul>
+      <small>開始前先蒐集：{{ record.practice_brief.data_to_collect }}</small>
+    </div>
+    <ol class="practice-brief-steps">
+      {% for step in record.practice_brief.steps %}
+      <li><strong>{{ step.title }}</strong><p>{{ step.description }}</p></li>
+      {% endfor %}
+    </ol>
+    <div class="practice-brief-guardrails">
+      <strong>落地前檢查</strong>
+      <ul>{% for item in record.practice_brief.guardrails %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <nav class="result-actions game-result-actions" aria-label="結算後操作">
+    <a class="button button-secondary" href="/records">任務紀錄</a>
+    <a class="button button-secondary" href="/titles">稱號圖鑑</a>
+    <a class="button button-secondary" href="/leaderboard">排行榜</a>
+    <a class="button lobby-start-button" href="/">開始新的五年任期 <span aria-hidden="true">→</span></a>
+  </nav>
+  <p class="result-disclaimer">本頁分數、事件、人口與校園狀態是遊戲模擬結果；角色是虛構示例，指標與效果未經真實校務資料校準，不代表真實政策評估或校園成效。行動草案僅供討論，實施前須由校內相關人員以在地資料、預算、法規與程序驗證。</p>
+</div>
+{% endblock %}
