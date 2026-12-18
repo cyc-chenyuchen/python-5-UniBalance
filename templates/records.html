@@ -4,56 +4,22 @@
 <section>
   <div class="page-heading visual-heading">
     <div class="visual-copy">
-      <span class="eyebrow">改革任務檔案</span>
-      <h1>歷史任務</h1>
-      <p>回顧曾探索的校園議題、採用策略與模擬成果。</p>
+      <span class="eyebrow">問題探索紀錄</span>
+      <h1>歷史結果</h1>
+      <p>回顧曾經探索過的校園改革方案與模擬成果。</p>
     </div>
     <img class="page-illustration" src="{{ url_for('static', filename='records-illustration.svg') }}" alt="" aria-hidden="true">
   </div>
   {% if records %}
-    <div class="archive-toolbar">
-      <div class="archive-summary"><span>任務紀錄</span><strong>{{ records|length }} 筆</strong></div>
-      <form action="{{ url_for('clear_record_archive') }}" method="post" onsubmit="return confirm('確定清空全部歷史紀錄？此操作無法復原，且稱號圖鑑與排行榜會一併更新。')">
-        <input type="hidden" name="csrf_token" value="{{ archive_csrf_token }}">
-        <button class="button button-danger" type="submit">清空全部紀錄</button>
-      </form>
-    </div>
     <div class="grid">
       {% for record in records|reverse %}
         <article class="card record-card">
-          <div class="record-card-top">
-            <span class="record-type">{% if record.scenario_id == "campus_decade" %}五年校務任期{% else %}舊版校園任務{% endif %}</span>
-            <span class="record-score">{% if record.get("total_score") is not none %}{{ record.total_score }}{% else %}未記錄{% endif %}<small>總分</small></span>
-          </div>
           <h2>{{ record.scenario_title or "舊版紀錄" }}</h2>
-          {% if record.get("failed") %}
-          <p class="record-failure-status">提早結束 · {% if record.get("failure_reason") == "insufficient_funds" %}校務基金不足{% else %}{{ record.metric_labels.get(record.failure_metric, record.failure_metric) }}歸零{% endif %}</p>
-          {% endif %}
-          {% if record.get("proposal") %}<p class="record-scenario">{{ record.proposal }}</p>{% endif %}
-          <div class="record-plan"><span>採用策略</span><strong>{{ record.plan_title or "未記錄" }}</strong></div>
-          <div class="record-meta">
-            <span>完成時間</span>
-            {% set created_at = record.get("created_at") %}
-            <strong>{% if created_at is string %}{{ created_at[:10] }}{% else %}未記錄{% endif %}</strong>
-          </div>
-          {% if record.get("final_metrics") is mapping %}
-          {% set metric_labels = record.get("metric_labels") or {} %}
-          <dl class="record-metrics">
-            {% for name, value in record.final_metrics.items() %}
-            <div><dt>{{ metric_labels.get(name, name) }}</dt><dd>{{ value }}</dd></div>
-            {% endfor %}
-          </dl>
-          {% endif %}
-          {% if record.get("titles") %}
-          <div class="record-earned-titles"><span>本局稱號</span><strong>{% for title in record.titles %}{{ title.icon|default("✦") }} {{ title.name }}{% if not loop.last %}、{% endif %}{% endfor %}</strong></div>
-          {% endif %}
+          <p>方案：{{ record.plan_title or "未記錄" }}</p>
+          <p class="record-score">分數：{{ record.total_score or "未記錄" }}</p>
           {% if record.record_id %}
-            <a class="button" href="/records/{{ record.record_id }}">開啟成果報告 <span aria-hidden="true">→</span></a>
+            <a class="button" href="/records/{{ record.record_id }}">查看結果卡</a>
           {% endif %}
-          <form class="record-delete-form" action="{{ url_for('delete_archived_record', archive_key=record.archive_key) }}" method="post" onsubmit="return confirm('確定刪除這筆歷史紀錄？此操作無法復原。')">
-            <input type="hidden" name="csrf_token" value="{{ archive_csrf_token }}">
-            <button class="button button-danger button-small" type="submit">刪除此紀錄</button>
-          </form>
         </article>
       {% endfor %}
     </div>
@@ -61,7 +27,7 @@
     <div class="empty-state">
       <h2>還沒有模擬紀錄</h2>
       <p>從一個校園觀察開始，探索可能的改變方向。</p>
-      <a class="button" href="/">開始新任務</a>
+      <a class="button" href="/">描述想解決的問題</a>
     </div>
   {% endif %}
 </section>
